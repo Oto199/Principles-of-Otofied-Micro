@@ -1,0 +1,19 @@
+{
+  "name": "microeconomics-international-trade-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive 3D slides for Chapter 9: International Trade and Trade Restrictions (tariffs and quotas).",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/styles.css -o ./assets/styles.css --minify",
+    "watch:css": "tailwindcss -i ./src/styles.css -o ./assets/styles.css --watch",
+    "vendor": "cp node_modules/three/build/three.module.js node_modules/three/examples/jsm/controls/OrbitControls.js node_modules/three/examples/jsm/renderers/CSS2DRenderer.js node_modules/gsap/dist/gsap.min.js vendor/",
+    "start": "python3 -m http.server 8080"
+  },
+  "dependencies": {
+    "gsap": "3.12.5",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}
