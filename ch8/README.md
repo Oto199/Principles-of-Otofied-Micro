@@ -17,7 +17,7 @@ An interactive, slide-based 3D web app for a one-hour microeconomics recitation 
 
 **Easiest:** download `index.html` and double-click it. It is fully self-contained (Three.js, OrbitControls and GSAP are bundled in), so it works offline in Chrome, Edge, Firefox or Safari.
 
-**Online:** enable GitHub Pages (Settings → Pages → Deploy from branch → `main` / root) and open `https://oto199.github.io/PrinciplesofOtofiedMicro/ch8/`.
+**Online:** enable GitHub Pages (Settings → Pages → Deploy from branch → `main` / root) and open `https://oto199.github.io/Principles-of-Otofied-Micro/ch8/`.
 
 **Controls:** ← / → switch slides · Space runs the slide's animation · drag to orbit, scroll to zoom · ◎ resets the camera · `#slide-3` in the URL opens a slide directly.
 
