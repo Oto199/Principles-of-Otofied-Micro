@@ -12,7 +12,9 @@ Serve the folder with any static server. ES modules don't load from `file://`, s
 python3 -m http.server 8080
 ```
 
-Then open <http://localhost:8080>. The site also works as-is on **GitHub Pages**: Settings → Pages → deploy from `main`, root folder.
+Then open <http://localhost:8080>.
+
+**Live site:** https://oto199.github.io/MircoeconomicsInternationalTrade3Dpresentation/ The site also works as-is on **GitHub Pages**: Settings → Pages → deploy from `main`, root folder.
 
 ## Slides
 
