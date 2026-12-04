@@ -12,14 +12,14 @@
 export const SITES = {
   externalities: {
     title: 'Externalities',
-    url: 'https://oto199.github.io/PrinciplesofOtofiedMicro/ch8/',
-    short: 'oto199.github.io/PrinciplesofOtofiedMicro/ch8',
+    url: 'https://oto199.github.io/Principles-of-Otofied-Micro/ch8/',
+    short: 'oto199.github.io/Principles-of-Otofied-Micro/ch8',
     c1: 0x22d3ee, c2: 0xf472b6, theme: 'smoke',
   },
   trade: {
     title: 'International Trade',
-    url: 'https://oto199.github.io/PrinciplesofOtofiedMicro/ch9/',
-    short: 'oto199.github.io/PrinciplesofOtofiedMicro/ch9',
+    url: 'https://oto199.github.io/Principles-of-Otofied-Micro/ch9/',
+    short: 'oto199.github.io/Principles-of-Otofied-Micro/ch9',
     c1: 0x818cf8, c2: 0xd946ef, theme: 'containers',
   },
 };

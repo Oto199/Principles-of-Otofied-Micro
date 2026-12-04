@@ -2,16 +2,25 @@
 
 Interactive 3D microeconomics, one planet per chapter.
 
-**Live:** https://oto199.github.io/PrinciplesofOtofiedMicro/
+**Live:** https://oto199.github.io/Principles-of-Otofied-Micro/
 
 The home page is a small 3D solar system. Hover over a planet to see what the chapter covers, and click it to fly into that chapter. The bar at the bottom lists the same chapters for phones, or when WebGL is off.
 
 | Chapter | Topic | Folder | Link |
 |---|---|---|---|
-| 8 | Externalities | [`ch8/`](ch8/) | [/ch8/](https://oto199.github.io/PrinciplesofOtofiedMicro/ch8/) (quiz: [/ch8/quiz.html](https://oto199.github.io/PrinciplesofOtofiedMicro/ch8/quiz.html)) |
-| 9 | International Trade & Trade Restrictions | [`ch9/`](ch9/) | [/ch9/](https://oto199.github.io/PrinciplesofOtofiedMicro/ch9/) |
+| 8 | Externalities | [`ch8/`](ch8/) | [/ch8/](https://oto199.github.io/Principles-of-Otofied-Micro/ch8/) (quiz: [/ch8/quiz.html](https://oto199.github.io/Principles-of-Otofied-Micro/ch8/quiz.html)) |
+| 9 | International Trade & Trade Restrictions | [`ch9/`](ch9/) | [/ch9/](https://oto199.github.io/Principles-of-Otofied-Micro/ch9/) |
 | 10 | Coming soon | | |
 | 11 | Coming soon | | |
+
+## Exercise PDFs
+
+Exercise statements to project before revealing each answer slide, plus answer keys for the TA.
+
+| Chapter | Exercises (no answers) | Answer key |
+|---|---|---|
+| 8 Externalities | coming soon | coming soon |
+| 9 International Trade | [Ch9_International_Trade_Exercises.pdf](materials/ch9/Ch9_International_Trade_Exercises.pdf) | [Ch9_International_Trade_Answer_Key.pdf](materials/ch9/Ch9_International_Trade_Answer_Key.pdf) |
 
 ## Layout
 
@@ -19,6 +28,7 @@ The home page is a small 3D solar system. Hover over a planet to see what the ch
 index.html        home page (3D chapter planets + contact)
 home/             home page script and styles
 ch8/              Externalities: source in src/, `npm run build` writes index.html and quiz.html
+materials/         exercise PDFs and answer keys, one folder per chapter
 ch9/              International Trade: runs straight from src/, `npm run build:css` rebuilds Tailwind
 ```
 
