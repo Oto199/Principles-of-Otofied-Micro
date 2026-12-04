@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Externalities 3D Recitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: a confident classroom instrument, numbers first, calm prose
+   IDEA: an economist's model bench at night: each concept is a working 3D model
+   PICTURE: the live Three.js scene fills the screen; glass panels float over it
+   COLOUR and TYPE: night #070b14; blue = private/demand, orange = external cost, green = external benefit, gold = policy, red = DWL; Sora + Inter
+   LAYOUT: thumbnails left, scene centre, lesson panel right; on phones a top strip and bottom sheet */
+:root{color-scheme:dark;--bg:#070b14;--glass:rgba(14,20,36,.66);--line:rgba(255,255,255,.09);--ink:#e8edf7;--mut:#93a0b8;
+--blue:#5aa9ff;--sup:#cfd8e6;--orange:#ff8a3d;--green:#3ddc97;--gold:#ffcc4d;--red:#ff4d6d;--purple:#b57cff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:28px}h2{font-size:24px}h3{font-size:15px;font-weight:600}
+p{margin:.5em 0}
+#side{position:fixed;left:16px;top:16px;bottom:84px;width:150px;padding:10px;display:flex;flex-direction:column;gap:8px;overflow:auto;z-index:5}
+.th{all:unset;cursor:pointer;display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:center;padding:9px 8px;border-radius:12px;border:1px solid transparent;color:var(--mut);font-size:12.5px;line-height:1.25;min-height:44px}
+.th svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.th b{display:block;color:var(--ink);font:600 13px Sora,Inter,sans-serif}
+.th:hover{background:rgba(255,255,255,.05)}
+.th:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.th[aria-current=true]{background:rgba(90,169,255,.14);border-color:rgba(90,169,255,.45);color:var(--ink)}
+#panel{position:fixed;right:16px;top:16px;bottom:84px;width:min(460px,38vw);padding:22px 22px 26px;overflow:auto;z-index:5}
+.slide{display:none}.slide.on{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kick{color:var(--mut);font-size:13px;margin-bottom:6px}
+.card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;background:rgba(255,255,255,.03)}
+.eq{font:600 15px Sora,Inter,sans-serif;padding:10px 12px;border-radius:12px;background:rgba(255,204,77,.08);border:1px solid rgba(255,204,77,.25);margin-top:10px;text-align:center}
+.c-blue{color:var(--blue)}.c-or{color:var(--orange)}.c-gr{color:var(--green)}.c-gold{color:var(--gold)}.c-red{color:var(--red)}.c-pur{color:var(--purple)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:rgba(255,255,255,.03)}
+.kpi span{display:block;color:var(--mut);font-size:12px}
+.kpi strong{font:600 19px Sora,Inter,sans-serif;white-space:nowrap}
+.ctrl{margin-top:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.ctrl label output{color:var(--gold);font:600 15px Sora,Inter,sans-serif}
+input[type=range]{width:100%;accent-color:var(--gold);height:30px;margin:4px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button.b{font:600 13.5px Inter,sans-serif;color:var(--ink);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:44px;cursor:pointer}
+button.b:hover{background:rgba(255,255,255,.12)}
+button.b.pri{background:var(--gold);color:#1a1405;border-color:transparent}
+button.b[aria-pressed=true]{background:rgba(90,169,255,.22);border-color:rgba(90,169,255,.6)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.fig{position:relative;height:230px;margin-top:12px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.2)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+details{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:rgba(255,255,255,.03)}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+ol,ul{padding-left:1.2em;margin:.4em 0}li{margin:.25em 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.best td{color:var(--green)}
+.bar{height:26px;border-radius:8px;display:flex;align-items:center;padding:0 10px;font:600 13px Inter,sans-serif;white-space:nowrap;transition:width .6s ease;margin-top:6px;color:#0b0f18}
+.note{font-size:12.5px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fld label{display:block;font-size:12px;color:var(--mut)}
+.fld input,.fld select{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+#bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 10px;z-index:6;white-space:nowrap}
+#bar .b{min-width:44px}
+#count{font:600 14px Sora,Inter,sans-serif;min-width:52px;text-align:center}
+#hint{color:var(--mut);font-size:12.5px}
+a.b.home{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font:600 12.5px Inter,sans-serif;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:44px;box-sizing:border-box}a.b.home:hover{background:rgba(255,255,255,.14)}
+#wm{color:var(--mut);opacity:.7;font:500 12px Inter,sans-serif;padding-left:10px;border-left:1px solid var(--line)}
+kbd{font:600 11px Inter,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--ink)}
+.qrrow{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center;margin-top:12px}
+.qrrow canvas{width:132px;height:132px;border-radius:12px;background:#fff;image-rendering:pixelated}
+.qrrow a{color:var(--gold);word-break:break-all;font-size:13px}
+.qhead{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:12.5px}
+.qtext{font:600 15.5px/1.45 Inter,sans-serif;margin:8px 0}
+.qopt{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:7px 10px;margin-top:6px;border:1px solid var(--line);border-radius:10px;font-size:14px}
+.qopt b{font-family:Sora,Inter,sans-serif}
+.qopt.right{border-color:var(--green);background:rgba(61,220,151,.12)}
+.qans{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(61,220,151,.08);border:1px solid rgba(61,220,151,.35);font-size:14px}
+.qfig{margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:4px;background:rgba(0,0,0,.2)}
+a.card.link{display:block;color:inherit;text-decoration:none;transition:background .2s,border-color .2s}
+a.card.link:hover{background:rgba(255,255,255,.07);border-color:rgba(181,124,255,.5)}
+.contact{display:flex;align-items:center;gap:8px;margin:.35em 0}
+.contact a{color:var(--ink)}
+.fb,.env{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:800 14px Arial,sans-serif}
+.fb{background:#1877f2;color:#fff}.env{background:rgba(255,255,255,.1);font-size:12px}
+#load{position:fixed;inset:0;display:grid;place-items:center;z-index:10;background:var(--bg);transition:opacity .6s}
+#load div{text-align:center;color:var(--mut)}#load h1{color:var(--ink);margin-bottom:8px}
+@media (max-width:900px){
+ #side{left:8px;right:8px;top:8px;bottom:auto;width:auto;height:62px;flex-direction:row;padding:6px}
+ .th{flex:none;grid-template-columns:24px auto;min-height:48px}.th span{display:none}
+ #panel{left:8px;right:8px;top:auto;bottom:70px;width:auto;height:46vh;padding:16px}
+ #bar{bottom:8px;gap:6px}a.b.home span{display:none}#hint{display:none}#wm{font-size:11px;padding-left:6px}
+ h1{font-size:23px}h2{font-size:20px}
+}
+@media (max-width:420px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.bar{transition:none}}
+</style>
+</head>
+<body>
+<div id="load"><div><h1>Externalities in 3D</h1><p id="loadmsg">Recitation 8 · loading the 3D models…</p></div></div>
+<canvas id="gl" tabindex="-1" aria-label="Interactive 3D scene for the current slide"></canvas>
+
+<nav id="side" class="glass" aria-label="Slides"></nav>
+
+<main id="panel" class="glass">
+<!-- 1 -->
+<section class="slide" data-title="Foundations">
+ <div class="kick">Recitation 8 · Chapter 8 · Problem Set 08</div>
+ <h1>Externalities: when prices leave part of the cost out</h1>
+ <p>The scale weighs what the producer pays against what society pays. The <span class="c-or">orange block</span> is the cost that lands on bystanders and never enters the price.</p>
+ <div class="btns"><button class="b pri" id="s1drop">Add the external cost <kbd>Space</kbd></button></div>
+ <div class="eq"><span class="c-or">Social cost</span> = <span class="c-blue">Private cost</span> + <span class="c-or">External cost</span></div>
+ <div class="card"><h3 class="c-or">Negative externality</h3><p>An activity imposes an uncompensated cost on people outside the transaction: a paper mill's emissions downstream, a club's noise next door. The market produces <b>too much</b>.</p></div>
+ <div class="card"><h3 class="c-gr">Positive externality</h3><p>An activity creates an uncompensated benefit for others: trees that clean the air and cool nearby homes. The market produces <b>too little</b>.</p><p class="note">Social value = Private benefit + External benefit</p></div>
+ <div class="card"><h3 class="c-red">Market failure</h3><p>Buyers and sellers set private benefit equal to private cost. When social cost or benefit differs, the equilibrium quantity is not the efficient one, and the gap shows up as deadweight loss (DWL).</p></div>
+</section>
+<!-- 2 -->
+<section class="slide" data-title="Pigouvian tax">
+ <div class="kick">Negative externality · PS08 Paper mill</div>
+ <h2>A $24 tax moves the mill from 30 to 24 tonnes</h2>
+ <p class="note">Demand <b class="c-blue">P = 120 − 2Q</b> · Private supply <b>P = 2Q</b> · Damage <b class="c-or">$24 per tonne</b>, so social cost <b class="c-or">P = 2Q + 24</b>.</p>
+ <div class="ctrl"><label for="tax">Tax per tonne (t) <output id="taxv">$0</output></label><input type="range" id="tax" min="0" max="40" step="1" value="0"></div>
+ <div class="btns"><button class="b pri" id="taxgo">Apply t = $24 <kbd>Space</kbd></button><button class="b" id="tax0">Remove tax</button></div>
+ <div class="kpis">
+  <div class="kpi"><span>Output Q</span><strong id="k2q">30</strong></div>
+  <div class="kpi"><span>Buyers pay</span><strong id="k2pb">$60</strong></div>
+  <div class="kpi"><span>Mill keeps</span><strong id="k2ps">$60</strong></div>
+  <div class="kpi"><span>Tax revenue</span><strong id="k2rev" class="c-gold">$0</strong></div>
+  <div class="kpi"><span>Pollution damage</span><strong id="k2dmg" class="c-or">$720</strong></div>
+  <div class="kpi"><span>DWL left</span><strong id="k2dwl" class="c-red">$72</strong></div>
+ </div>
+ <div class="fig"><svg id="f2" role="img" aria-label="Paper mill supply and demand chart"></svg></div>
+ <details><summary>Worked solution</summary><ol>
+  <li>Market: 120 − 2Q = 2Q → <b>Q = 30</b>, P = $60.</li>
+  <li>Efficient: 120 − 2Q = 2Q + 24 → <b>Q* = 24</b>, P = $72.</li>
+  <li>DWL = ½ × 24 × (30 − 24) = <b class="c-red">$72</b>.</li>
+  <li>Pigouvian tax = marginal damage = <b class="c-gold">$24</b>. Buyers pay $72, mill keeps $48, revenue 24 × 24 = <b>$576</b>.</li></ol></details>
+</section>
+<!-- 3 -->
+<section class="slide" data-title="Subsidy">
+ <div class="kick">Positive externality · Tree planting</div>
+ <h2>A $30 subsidy grows the canopy from 30 to 45 trees</h2>
+ <p class="note">Private benefit <b class="c-blue">P = 60 − Q</b> · Supply <b>P = Q</b> · External benefit <b class="c-gr">$30 per tree</b>, so social value <b class="c-gr">P = 90 − Q</b>.</p>
+ <div class="ctrl"><label for="sub">Subsidy per tree (s) <output id="subv">$0</output></label><input type="range" id="sub" min="0" max="40" step="1" value="0"></div>
+ <div class="btns"><button class="b pri" id="subgo">Apply s = $30 <kbd>Space</kbd></button><button class="b" id="sub0">Remove subsidy</button></div>
+ <div class="kpis">
+  <div class="kpi"><span>Trees Q</span><strong id="k3q">30</strong></div>
+  <div class="kpi"><span>Planters pay</span><strong id="k3pb">$30</strong></div>
+  <div class="kpi"><span>Nurseries get</span><strong id="k3ps">$30</strong></div>
+  <div class="kpi"><span>Cost to city</span><strong id="k3cost" class="c-gold">$0</strong></div>
+  <div class="kpi"><span>Benefit to neighbours</span><strong id="k3ben" class="c-gr">$900</strong></div>
+  <div class="kpi"><span>DWL left</span><strong id="k3dwl" class="c-red">$225</strong></div>
+ </div>
+ <div class="fig"><svg id="f3" role="img" aria-label="Tree planting supply and demand chart"></svg></div>
+ <details><summary>Worked solution</summary><ol>
+  <li>Market: 60 − Q = Q → <b>Q = 30</b>.</li>
+  <li>Efficient: 90 − Q = Q → <b>Q* = 45</b>.</li>
+  <li>DWL = ½ × 30 × (45 − 30) = <b class="c-red">$225</b>.</li>
+  <li>Subsidy = marginal external benefit = <b class="c-gold">$30</b>. City pays 30 × 45 = <b>$1,350</b>.</li></ol>
+  <p class="note">The equations are a linear model chosen to match the problem's numbers (Q 30 → 45, cost $1,350).</p></details>
+</section>
+<!-- 4 -->
+<section class="slide" data-title="Coase theorem">
+ <div class="kick">Coase theorem · Club noise vs. hotel</div>
+ <h2>Whoever holds the right, they end up soundproofing</h2>
+ <p>With low bargaining costs the cheapest fix wins. The legal right only decides <b>who pays whom</b>.</p>
+ <div class="ctrl"><label for="dmg">Noise damage to the hotel (per year) <output id="dmgv">$6,000</output></label><input type="range" id="dmg" min="1000" max="10000" step="500" value="6000"></div>
+ <div class="seg" role="group" aria-label="Legal right"><button class="b" id="rH" aria-pressed="true">Hotel has the right</button><button class="b" id="rC" aria-pressed="false">Club has the right</button></div>
+ <div class="seg"><button class="b" id="oS" aria-pressed="false">Soundproof club ($3,000)</button><button class="b" id="oW" aria-pressed="false">Special windows ($4,500)</button></div>
+ <div class="btns"><button class="b pri" id="bargain">Let them bargain <kbd>Space</kbd></button><button class="b" id="creset">Reset</button></div>
+ <table><thead><tr><th>Option</th><th class="n">Cost to society</th></tr></thead><tbody id="ctab"></tbody></table>
+ <div class="card" id="cout"></div>
+ <p class="note">The damage figure is a classroom assumption: any value above $3,000 gives the same answer.</p>
+</section>
+<!-- 5 -->
+<section class="slide" data-title="Cap-and-trade">
+ <div class="kick">Command and control vs. tradable permits</div>
+ <h2>Trading permits cuts the same 100 tons for $1,500 less</h2>
+ <p class="note">Each plant emits 100 tons. The regulator wants total emissions down to 100 tons, so 100 tons must be cut. Plant A abates at <b class="c-gr">$20/ton</b>, Plant B at <b class="c-or">$50/ton</b>.</p>
+ <div class="seg" role="group" aria-label="Policy"><button class="b" id="mC" aria-pressed="true">Command and control</button><button class="b" id="mT" aria-pressed="false">Tradable permits</button></div>
+ <div class="btns"><button class="b pri" id="trade">Run the permit trade <kbd>Space</kbd></button></div>
+ <div class="ctrl"><label for="pp">Permit price <output id="ppv">$35</output></label><input type="range" id="pp" min="20" max="50" step="1" value="35"></div>
+ <table><thead><tr><th></th><th class="n">Abates</th><th class="n">Emits</th><th class="n">Net cost</th></tr></thead><tbody id="ptab"></tbody></table>
+ <div class="card"><h3>Total abatement cost</h3>
+  <div class="bar" style="width:100%;background:var(--orange)">Command and control: $3,500</div>
+  <div class="bar" id="pbar" style="width:100%;background:var(--green)">Current: $3,500</div>
+  <p id="psave" class="note"></p></div>
+ <details><summary>Why it works</summary><p>Under command and control each plant cuts 50 tons: 50 × $20 + 50 × $50 = $3,500. With permits, B buys A's 50 permits at any price between $20 and $50, A cuts all 100 tons: 100 × $20 = $2,000. The cuts happen where they're cheapest; the permit price only splits the $1,500 gain.</p></details>
+</section>
+<!-- quiz -->
+<section class="slide" data-title="Quiz">
+ <div class="kick">Live quiz · 7 questions from the practice final</div>
+ <h2>Scan the code and answer on your phone</h2>
+ <div class="qrrow"><canvas id="qrc" width="264" height="264" aria-label="QR code for the quiz page"></canvas>
+  <div><p>Each student gets instant feedback and a score at the end. Then we go through each answer together.</p><a id="qurl" target="_blank" rel="noopener"></a></div></div>
+ <div class="btns"><button class="b" id="qprev" aria-label="Previous question">‹ Question</button><button class="b pri" id="qrev">Reveal answer <kbd>Space</kbd></button><button class="b" id="qnext" aria-label="Next question">Question ›</button></div>
+ <div class="card" id="qcard"></div>
+ <p class="note">Space reveals the answer, then moves to the next question. ← / → still change slides.</p>
+</section>
+<!-- 6 -->
+<section class="slide" data-title="Calculator">
+ <div class="kick">PS08 formula calculator</div>
+ <h2>Plug in any linear market</h2>
+ <div class="btns"><button class="b" data-pre="mill">Paper mill</button><button class="b" data-pre="trees">Trees</button><button class="b" data-pre="custom">Steel plant</button></div>
+ <div class="grid2" style="margin-top:10px">
+  <div class="fld"><label for="ia">Demand P = a − bQ: a</label><input id="ia" type="number" step="any" value="120"></div>
+  <div class="fld"><label for="ib">b</label><input id="ib" type="number" step="any" value="2"></div>
+  <div class="fld"><label for="ic">Supply P = c + dQ: c</label><input id="ic" type="number" step="any" value="0"></div>
+  <div class="fld"><label for="id">d</label><input id="id" type="number" step="any" value="2"></div>
+  <div class="fld"><label for="it">Externality</label><select id="it"><option value="neg">External harm (cost)</option><option value="pos">External benefit</option></select></div>
+  <div class="fld"><label for="ie">$ per unit</label><input id="ie" type="number" step="any" value="24"></div>
+ </div>
+ <p id="cerr" class="c-red note"></p>
+ <div class="kpis">
+  <div class="kpi"><span>Q market</span><strong id="k6qm">30</strong></div>
+  <div class="kpi"><span>Q efficient</span><strong id="k6qe">24</strong></div>
+  <div class="kpi"><span id="k6pl">Pigouvian tax</span><strong id="k6t" class="c-gold">$24</strong></div>
+  <div class="kpi"><span>P market</span><strong id="k6pm">$60</strong></div>
+  <div class="kpi"><span id="k6rl">Tax revenue</span><strong id="k6rev" class="c-gold">$576</strong></div>
+  <div class="kpi"><span>Deadweight loss</span><strong id="k6dwl" class="c-red">$72</strong></div>
+ </div>
+ <div class="fig"><svg id="f6" role="img" aria-label="Calculator chart"></svg></div>
+ <div class="card" id="steps"></div>
+</section>
+<!-- 7 -->
+<section class="slide" data-title="Keep exploring">
+ <div class="kick">Wrap-up · both lectures in 3D</div>
+ <h2>Thank you! Scan to keep exploring</h2>
+ <p>Two lectures, two interactive sites. Press <kbd>Space</kbd> and each planet's cloud of cubes locks into a QR code: <span class="c-or">factory smoke</span> condenses into the Externalities code, and <span class="c-pur">shipping containers</span> stack into the International Trade code.</p>
+ <div class="btns"><button class="b pri" id="fgo">Assemble <kbd>Space</kbd></button><button class="b" id="fscan" aria-pressed="false">Scan mode <kbd>Q</kbd></button></div>
+ <a class="card link" href="https://oto199.github.io/PrinciplesofOtofiedMicro/ch8/" target="_blank" rel="noopener"><h3><span class="c-gold">★ You are here</span> · Externalities</h3><p class="note">oto199.github.io/PrinciplesofOtofiedMicro/ch8/</p></a>
+ <a class="card link" href="https://oto199.github.io/PrinciplesofOtofiedMicro/ch9/" target="_blank" rel="noopener"><h3><span class="c-pur">Next</span> · International Trade</h3><p class="note">oto199.github.io/PrinciplesofOtofiedMicro/ch9/</p></a>
+ <div class="card"><h3>Questions? Get in touch</h3>
+  <p><b>Otar Kantidze</b></p>
+  <p class="contact"><span class="fb">f</span> Oto Kant</p>
+  <p class="contact"><span class="env">✉</span> <a id="fmail"></a></p></div>
+ <p class="note">If a phone won't read the glowing code, press <kbd>Q</kbd> for dark-on-white scan mode and keep the view facing the code (◎ resets the camera).</p>
+</section>
+</main>
+
+<div id="bar" class="glass">
+ <a class="b home" href="../" title="All chapters" aria-label="All chapters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>All chapters</span></a>
+ <button class="b" id="prev" aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+ <span id="count">1 / 8</span>
+ <button class="b" id="next" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
+ <button class="b" id="recenter" aria-label="Reset camera"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+ <span id="hint"><kbd>←</kbd> <kbd>→</kbd> slides · <kbd>Space</kbd> animate · drag to orbit</span>
+ <span id="wm">by Otar Kantidze</span>
+</div>
+
+<script>
+setTimeout(()=>{if(!window.__ready){const m=document.getElementById('loadmsg');m.textContent='The 3D engine could not load (WebGL may be disabled in this browser). Check the connection and reload.'}},12000);
+</script>
+<script>/*__APP__*/</script>
+</body>
+</html>

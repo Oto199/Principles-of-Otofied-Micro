@@ -1,0 +1,19 @@
+{
+  "name": "externalities-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive 3D slide deck for a microeconomics recitation on externalities (Chapter 8, Problem Set 08).",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "npm run build && npx --yes serve -l 8080 ."
+  },
+  "dependencies": {
+    "gsap": "3.12.5",
+    "qrcode-generator": "^1.4.4",
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0"
+  }
+}

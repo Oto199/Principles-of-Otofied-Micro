@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Externalities Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: quick, friendly in-class check; one question per screen
+   IDEA: the phone companion of the 3D deck: same night palette, same chart colours
+   PICTURE: the question card itself, with Figure 4 drawn in place
+   COLOUR and TYPE: night #070b14, gold for actions, green/red for feedback; Sora + Inter
+   LAYOUT: one calm column, progress dots on top, big tap targets */
+:root{color-scheme:dark;--bg:#070b14;--card:#0f1627;--line:rgba(255,255,255,.1);--ink:#e8edf7;--mut:#93a0b8;--gold:#ffcc4d;--green:#3ddc97;--red:#ff4d6d;--blue:#5aa9ff}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#14213d 0,var(--bg) 60%) fixed;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:18px 16px 40px}
+h1{font:700 22px/1.15 Sora,Inter,sans-serif;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.score{font:600 14px Inter,sans-serif;color:var(--gold);white-space:nowrap}
+.dots{display:flex;gap:6px;margin:14px 0}
+.dot{all:unset;cursor:pointer;flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.12)}
+.dot.ok{background:var(--green)}.dot.no{background:var(--red)}.dot.cur{outline:2px solid var(--gold);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.src{color:var(--mut);font-size:13px}
+.ctx{font-size:14.5px;color:#c9d3e6;background:rgba(255,255,255,.04);border-radius:12px;padding:10px 12px;margin:10px 0}
+.q{font:600 17.5px/1.4 Inter,sans-serif;margin:10px 0 14px}
+.fig{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:6px;margin:10px 0}
+.opt{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;width:100%;min-height:52px;padding:10px 12px;margin-top:8px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04);cursor:pointer}
+.opt b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);font:700 14px Sora,Inter,sans-serif}
+.opt.sel{border-color:var(--gold);background:rgba(255,204,77,.1)}
+.opt.right{border-color:var(--green);background:rgba(61,220,151,.12)}.opt.wrong{border-color:var(--red);background:rgba(255,77,109,.12)}
+.opt:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.opt[disabled]{cursor:default}
+label.f{display:block;margin-top:10px;font-size:14px;color:var(--mut)}
+label.f input{display:block;width:100%;margin-top:4px;font:600 18px Inter,sans-serif;color:var(--ink);background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:50px}
+label.f input.right{border-color:var(--green)}label.f input.wrong{border-color:var(--red)}
+.acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{font:600 16px Inter,sans-serif;min-height:50px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--gold);color:#1a1405;border-color:transparent;flex:1}
+.btn[disabled]{opacity:.45;cursor:default}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:15px}
+.fb.ok{background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.4)}.fb.no{background:rgba(255,77,109,.08);border:1px solid rgba(255,77,109,.4)}
+.fb h2{font:700 16px Sora,Inter,sans-serif;margin:0 0 4px}
+.res{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.big{font:700 56px/1 Sora,Inter,sans-serif;color:var(--gold);margin:10px 0}
+.foot{color:var(--mut);font-size:12.5px;text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><h1>Externalities quiz</h1><span class="score" id="score"></span></div>
+ <div class="dots" id="dots" aria-label="Questions"></div>
+ <div id="view" aria-live="polite"><p>Loading the questions…</p></div>
+ <p class="foot">Recitation 8 · Chapter 8 · by Otar Kantidze</p>
+</main>
+<script>/*__APP__*/</script>
+</body>
+</html>

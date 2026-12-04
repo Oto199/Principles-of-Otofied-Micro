@@ -17,6 +17,9 @@
     backdrop-filter: blur(18px) saturate(140%);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
   }
+  .home-link {
+    @apply inline-flex items-center gap-1 mb-2 px-2 py-1 -ml-1 rounded-lg text-[11px] font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white;
+  }
   .topbar { left: calc(228px + 24px); }
   .icon-btn {
     @apply grid place-items-center w-9 h-9 rounded-xl text-slate-200 transition hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent;

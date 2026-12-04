@@ -12,14 +12,14 @@
 export const SITES = {
   externalities: {
     title: 'Externalities',
-    url: 'https://oto199.github.io/MircoeconomicsExternalities3Dpresentation/',
-    short: 'oto199.github.io/MircoeconomicsExternalities3Dpresentation',
+    url: 'https://oto199.github.io/PrinciplesofOtofiedMicro/ch8/',
+    short: 'oto199.github.io/PrinciplesofOtofiedMicro/ch8',
     c1: 0x22d3ee, c2: 0xf472b6, theme: 'smoke',
   },
   trade: {
     title: 'International Trade',
-    url: 'https://oto199.github.io/MircoeconomicsInternationalTrade3Dpresentation/',
-    short: 'oto199.github.io/MircoeconomicsInternationalTrade3Dpresentation',
+    url: 'https://oto199.github.io/PrinciplesofOtofiedMicro/ch9/',
+    short: 'oto199.github.io/PrinciplesofOtofiedMicro/ch9',
     c1: 0x818cf8, c2: 0xd946ef, theme: 'containers',
   },
 };
