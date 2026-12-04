@@ -2,7 +2,7 @@
 
 Interactive 3D microeconomics, one planet per chapter.
 
-**Live:** https://oto199.github.io/Principles-of-Otofied-Micro/
+**Live:** https://microbyoto.me
 
 The home page is a small 3D solar system. Hover over a planet to see what the chapter covers, and click it to fly into that chapter. The bar at the bottom lists the same chapters for phones, or when WebGL is off.
 
