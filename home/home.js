@@ -190,7 +190,7 @@ function scaffoldFx(body, c) {
 let moved = false;
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(-9, -9);
 const card = document.getElementById('card');
-const chips = [...document.querySelectorAll('.chip')];
+const chips = [...document.querySelectorAll('.chip[data-ch]')];
 let hovered = null, flying = false, down = null, chipHover = null, overCanvas = false;
 
 function setHover(p) {
