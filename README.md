@@ -19,7 +19,7 @@ Exercise statements to project before revealing each answer slide, plus answer k
 
 | Chapter | Exercises (no answers) | Answer key |
 |---|---|---|
-| 8 Externalities | coming soon | coming soon |
+| 8 Externalities | [Ch8_Externalities_Exercises.pdf](materials/ch8/Ch8_Externalities_Exercises.pdf) | [Ch8_Externalities_Answer_Key.pdf](materials/ch8/Ch8_Externalities_Answer_Key.pdf) |
 | 9 International Trade | [Ch9_International_Trade_Exercises.pdf](materials/ch9/Ch9_International_Trade_Exercises.pdf) | [Ch9_International_Trade_Answer_Key.pdf](materials/ch9/Ch9_International_Trade_Answer_Key.pdf) |
 
 ## Layout
