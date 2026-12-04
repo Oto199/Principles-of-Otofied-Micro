@@ -21,7 +21,9 @@
   <!-- side navigation -->
   <aside id="sidebar" class="glass fixed left-3 top-3 bottom-3 w-[228px] z-20 flex flex-col p-3">
     <div class="px-1 pb-3 border-b border-white/10">
-      <a href="../" class="home-link"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>All chapters</a>
+      <div class="flex items-center gap-1 mb-2"><a href="../" class="home-link"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>All chapters</a><details class="mat"><summary class="home-link mat-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>Materials</summary>
+        <div class="mat-menu glass"><div class="mat-h">Chapter 9 · International Trade</div><a href="../materials/ch9/Ch9_International_Trade_Exercises.pdf" target="_blank" rel="noopener"><b>Exercises</b><span>Questions only · PDF</span></a><a href="../materials/ch9/Ch9_International_Trade_Answer_Key.pdf" target="_blank" rel="noopener"><b>Answer key</b><span>Worked answers · PDF</span></a></div>
+      </details></div>
       <div class="text-[10px] uppercase tracking-[0.25em] text-cyan-300/80">Microeconomics · Office Hour</div>
       <div class="text-[11px] italic text-slate-400/80 mt-0.5">by Otar Kantidze</div>
       <div class="font-bold text-[15px] leading-tight mt-1">Ch. 9: International Trade &amp; Trade Restrictions</div>
@@ -59,6 +61,11 @@
   </section>
 
   <noscript><div class="fixed inset-0 grid place-items-center">This presentation needs JavaScript and WebGL.</div></noscript>
+<script>/* materials menu: close on outside click / Escape, never steal Space */
+  document.addEventListener('click',e=>{document.querySelectorAll('details.mat[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.mat[open]').forEach(d=>d.open=false)});
+  document.querySelectorAll('details.mat summary').forEach(s=>s.addEventListener('click',()=>setTimeout(()=>s.blur())));
+  </script>
   <script type="module" src="src/main.js"></script>
 </body>
 </html>

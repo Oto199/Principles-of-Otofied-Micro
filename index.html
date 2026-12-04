@@ -30,6 +30,13 @@
     <a class="chip open" data-ch="9" href="ch9/"><span class="dot" style="--c:#818cf8"></span><b>Ch. 9</b> International Trade</a>
     <button class="chip soon" data-ch="10" type="button"><span class="lock">🔒</span><b>Ch. 10</b> Coming soon</button>
     <button class="chip soon" data-ch="11" type="button"><span class="lock">🔒</span><b>Ch. 11</b> Coming soon</button>
+    <details class="mat">
+      <summary class="chip mat-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg><b>Materials</b></summary>
+      <div class="mat-menu glass">
+        <div class="mat-h">Chapter 8 · Externalities</div><a href="materials/ch8/Ch8_Externalities_Exercises.pdf" target="_blank" rel="noopener"><b>Exercises</b><span>Questions only · PDF</span></a><a href="materials/ch8/Ch8_Externalities_Answer_Key.pdf" target="_blank" rel="noopener"><b>Answer key</b><span>Worked answers · PDF</span></a>
+        <div class="mat-h">Chapter 9 · International Trade</div><a href="materials/ch9/Ch9_International_Trade_Exercises.pdf" target="_blank" rel="noopener"><b>Exercises</b><span>Questions only · PDF</span></a><a href="materials/ch9/Ch9_International_Trade_Answer_Key.pdf" target="_blank" rel="noopener"><b>Answer key</b><span>Worked answers · PDF</span></a>
+      </div>
+    </details>
   </nav>
 
   <aside class="contact glass" aria-label="Contact">
@@ -40,6 +47,11 @@
 
   <div id="fade"></div>
   <noscript><style>#scene{display:none}</style></noscript>
+<script>/* materials menu: close on outside click / Escape, never steal Space */
+document.addEventListener('click',e=>{document.querySelectorAll('details.mat[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.mat[open]').forEach(d=>d.open=false)});
+document.querySelectorAll('details.mat summary').forEach(s=>s.addEventListener('click',()=>setTimeout(()=>s.blur())));
+</script>
   <script type="module" src="home/home.js"></script>
 </body>
 </html>

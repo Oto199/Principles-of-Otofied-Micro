@@ -18,8 +18,17 @@
     -webkit-backdrop-filter: blur(18px) saturate(140%);
   }
   .home-link {
-    @apply inline-flex items-center gap-1 mb-2 px-2 py-1 -ml-1 rounded-lg text-[11px] font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white;
+    @apply inline-flex items-center gap-1 cursor-pointer px-2 py-1 -ml-1 rounded-lg text-[11px] font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white;
   }
+  details.mat { position: relative; }
+  details.mat > summary { list-style: none; }
+  details.mat > summary::-webkit-details-marker { display: none; }
+  .mat-btn { @apply text-amber-200; }
+  details.mat[open] .mat-btn { @apply bg-amber-400/15 text-amber-100; }
+  .mat-menu { @apply absolute left-0 top-full mt-2 w-[270px] p-3 z-40; background: rgba(15, 23, 42, .98) !important; }
+  .mat-h { @apply text-[10px] uppercase tracking-[0.2em] text-slate-400 mx-1 mb-2; }
+  .mat-menu a { @apply flex justify-between items-baseline gap-2 px-2.5 py-2 rounded-lg text-[13px] text-slate-100 hover:bg-white/10; }
+  .mat-menu a span { @apply text-[11px] text-slate-400; }
   .topbar { left: calc(228px + 24px); }
   .icon-btn {
     @apply grid place-items-center w-9 h-9 rounded-xl text-slate-200 transition hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent;
