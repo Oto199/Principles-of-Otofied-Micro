@@ -25,6 +25,7 @@ Then open <http://localhost:8080>.
 | 3 | Tariffs vs. Import Quotas | Port with cargo ship, gantry crane, customs gate and treasury | Tariff / Quota / Auctioned-quota toggle. "Unload" shows 3 of 7 containers admitted and where the $600M of Area C ends up |
 | 4 | Arguments Against Trade | 3D decision matrix (claim → economics → better policy) with argument-strength pillars | Click a tile or press Space to step through Jobs, Child Labor and National Security |
 | 5 | Live Calculator | Auto-scaling 3D diagram of your market | Enter Q<sub>D</sub> = a − bP, Q<sub>S</sub> = c + dP, P<sub>W</sub> and t. Get autarky, free trade, post-tariff results, A/B/C/D, total DWL and the worked steps |
+| 6 | Thank you: keep exploring | Two planets (Trade and Externalities) whose cubes assemble into real QR codes for both lecture sites, plus a contact card | Space assembles or scatters the codes; Q switches to dark-on-white scan mode. `src/finale.js` is shared with the Externalities repo |
 
 ## Controls
 
@@ -32,7 +33,8 @@ Then open <http://localhost:8080>.
 |-----|--------|
 | ← / → | Previous / next slide (smooth camera flight) |
 | Space | Run the slide's animation |
-| 1–5 | Jump to slide |
+| 1–6 | Jump to slide |
+| Q | Scan mode on the last slide (dark-on-white QR codes) |
 | R | Reset camera |
 | F | Fullscreen |
 | Mouse | Drag to orbit, scroll to zoom, right-drag to pan |

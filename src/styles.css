@@ -84,6 +84,9 @@
   .field { @apply flex flex-col gap-1; }
   .num { @apply w-full rounded-lg bg-black/40 border border-white/15 px-2 py-1.5 font-mono text-sm text-white outline-none transition focus:border-cyan-400/70 focus:ring-2 focus:ring-cyan-400/20; }
   .sect { @apply text-[10px] uppercase tracking-[0.2em] text-slate-400 mb-1 mt-1; }
+  .link-card { @apply block rounded-xl px-3 py-2.5 bg-black/25 border border-white/10 transition hover:bg-white/10; box-shadow: inset 3px 0 0 var(--c1); }
+  .link-card:hover { border-color: var(--c2); }
+  .contact { @apply rounded-xl p-3 bg-black/25 border border-white/10; }
   .work summary { @apply cursor-pointer text-[12px] text-cyan-300 flex items-center gap-1.5 select-none; }
 
   /* range slider */

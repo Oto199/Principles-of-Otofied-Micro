@@ -7,6 +7,7 @@ import slide2 from './slides/s2-tariff.js';
 import slide3 from './slides/s3-quota.js';
 import slide4 from './slides/s4-matrix.js';
 import slide5 from './slides/s5-calculator.js';
+import slide6 from './slides/s6-finale.js';
 
 const gsap = window.gsap;
 const SPACING = 70;
@@ -44,7 +45,7 @@ scene.add(starfield());
 
 // ---------- slides ----------
 const ctx = { THREE, scene, gsap, camera, controls, renderer, canvas };
-const slides = [slide1, slide2, slide3, slide4, slide5].map((make, i) => {
+const slides = [slide1, slide2, slide3, slide4, slide5, slide6].map((make, i) => {
   const s = make({ ...ctx, index: i + 1 });
   s.group.position.x += i * SPACING;
   scene.add(s.group);
@@ -130,7 +131,7 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === ' ' || e.code === 'Space') { e.preventDefault(); slides[current]?.space?.(); flash(); }
   else if (e.key === 'r' || e.key === 'R') flyTo(current, 1.2);
   else if (e.key === 'f' || e.key === 'F') document.getElementById('full').click();
-  else if (/^[1-5]$/.test(e.key)) go(+e.key - 1);
+  else if (/^[1-6]$/.test(e.key)) go(+e.key - 1);
 });
 // Keep arrow keys for slide navigation even when a range slider has focus.
 document.addEventListener('keydown', (e) => {
