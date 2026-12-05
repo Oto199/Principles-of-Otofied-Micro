@@ -24,6 +24,8 @@ a { color: inherit; }
 .plabel .t { font-size: 14px; font-weight: 700; color: #f1f5f9; text-shadow: 0 2px 10px #000; }
 .plabel.soon .t { color: #fbbf24; font-weight: 600; font-size: 13px; }
 
+.rlabel { font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; text-shadow: 0 0 12px currentColor, 0 2px 6px #000; }
+
 /* hover card */
 .card { position: fixed; z-index: 10; width: 270px; padding: 14px 16px; pointer-events: none; transition: opacity .2s; }
 .card .n { font-size: 10px; letter-spacing: .25em; text-transform: uppercase; color: var(--c, #67e8f9); }

@@ -1,8 +1,8 @@
 // The 7 quiz questions (practice final: Q7, Q8, Q16, Q31a–d).
 // Shared by the deck's quiz slide (app.js) and the students' phone page (quiz.js).
 
-export const QUIZ_URL = 'https://oto199.github.io/Principles-of-Otofied-Micro/ch8/quiz.html';
-export const QUIZ_SHORT = 'oto199.github.io/Principles-of-Otofied-Micro/ch8/quiz.html';
+export const QUIZ_URL = 'https://microbyoto.me/ch8/quiz.html';
+export const QUIZ_SHORT = 'microbyoto.me/ch8/quiz.html';
 
 // Figure 4, redrawn: Demand P = 145 − 2Q, private cost P = 0.5Q, social cost P = 45 + 0.5Q
 // (external cost $45). Q_soc = 40 at P = 65; Q_mkt = 58 at P = 29.
