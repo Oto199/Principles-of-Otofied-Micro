@@ -55,7 +55,7 @@ function glowTex(inner, outer) {
   g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
-// A real 3D sun: animated plasma (3D noise) with limb darkening, a fresnel corona and a soft halo.
+// The sun: a stylized, softly shaded 3D ball (gentle slow swirl, soft rim) in the site's amber palette.
 const NOISE = `
 vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}
 vec4 permute(vec4 x){return mod289(((x*34.)+1.)*x);}vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-.85373472095314*r;}
@@ -70,7 +70,7 @@ vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=
 vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
 vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;
 return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}`;
-const SUN_R = 2.1;
+const SUN_R = 1.45;
 const sunMat = new THREE.ShaderMaterial({
   uniforms: { uTime: { value: 0 } },
   vertexShader: `varying vec3 vPos; varying vec3 vN; varying vec3 vView;
@@ -79,17 +79,15 @@ const sunMat = new THREE.ShaderMaterial({
   fragmentShader: NOISE + `
     uniform float uTime; varying vec3 vPos; varying vec3 vN; varying vec3 vView;
     void main(){
-      vec3 p = normalize(vPos) * 2.2;
-      float n = snoise(p + vec3(0., uTime*.12, 0.)) * .5
-              + snoise(p*2.3 - vec3(uTime*.18)) * .3
-              + snoise(p*5.1 + vec3(uTime*.25, 0., uTime*.1)) * .2;
-      float cells = smoothstep(-.3, .7, n);
-      vec3 deep = vec3(.85,.22,.03), mid = vec3(1.,.55,.08), hot = vec3(1.,.93,.62);
-      vec3 col = mix(deep, mid, cells); col = mix(col, hot, smoothstep(.55, 1., cells));
+      vec3 p = normalize(vPos) * 1.4;
+      float n = snoise(p + vec3(0., uTime*.06, 0.)) * .6 + snoise(p*2.2 - vec3(uTime*.05)) * .4;
       float mu = clamp(dot(vN, vView), 0., 1.);
-      col *= .45 + .75 * pow(mu, .45);                         // limb darkening
-      col += vec3(1.,.5,.12) * pow(1. - mu, 3.) * .9;            // hot rim
-      gl_FragColor = vec4(col * 1.35, 1.);
+      // soft two-tone shading: warm orange at the edge, light amber in the middle
+      vec3 edge = vec3(.93,.45,.12), core = vec3(.99,.80,.36);
+      vec3 col = mix(edge, core, smoothstep(.05, .95, mu));
+      col += n * .035;                                           // a barely-there swirl
+      col += vec3(.98,.62,.25) * pow(1. - mu, 4.) * .25;           // gentle rim
+      gl_FragColor = vec4(col * .92, 1.);
     }`,
 });
 const sun = new THREE.Mesh(new THREE.SphereGeometry(SUN_R, 96, 64), sunMat);
@@ -100,50 +98,28 @@ const corona = new THREE.Mesh(new THREE.SphereGeometry(SUN_R * 1.22, 64, 48), ne
     vec4 mv = modelViewMatrix*vec4(position,1.); vView = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`,
   fragmentShader: `varying vec3 vN; varying vec3 vView; void main(){
     float f = pow(clamp(1. - abs(dot(vN, vView)), 0., 1.), 2.2);
-    gl_FragColor = vec4(vec3(1.,.55,.15) * f * 1.6, f); }`,
+    gl_FragColor = vec4(vec3(1.,.6,.25) * f * .45, f * .4); }`,
 }));
 scene.add(corona);
-const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('rgba(255,200,120,.55)', 'rgba(251,146,60,.18)'), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
-halo.scale.set(11, 11, 1); scene.add(halo);
+const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('rgba(255,190,110,.22)', 'rgba(251,146,60,.07)'), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+halo.scale.set(7, 7, 1); scene.add(halo);
 
 // Saturn-style rings: Demand (blue, sloping down) and Supply (pink, sloping up) cross at the sun,
 // the equilibrium of micro. The ring system turns to face the camera so the X always reads.
-function ringTex(c1, c2) {
-  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 4;
-  const g = cv.getContext('2d');
-  const grd = g.createLinearGradient(0, 0, 512, 0); grd.addColorStop(0, c1); grd.addColorStop(1, c2);
-  g.fillStyle = grd; g.fillRect(0, 0, 512, 4);
-  // bands and gaps, like Saturn's
-  const img = g.getImageData(0, 0, 512, 4); let s = 7;
-  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  const alpha = new Float32Array(512);
-  for (let x = 0; x < 512; x++) {
-    const u = x / 511;
-    let a = 0.55 + 0.35 * Math.sin(u * 38) * Math.sin(u * 11 + 1.3) + (rnd() - 0.5) * 0.25;
-    if (u > 0.58 && u < 0.63) a *= 0.12;                       // the big gap
-    a *= Math.min(1, u / 0.06) * Math.min(1, (1 - u) / 0.08);  // soft edges
-    alpha[x] = Math.max(0, Math.min(1, a));
-  }
-  for (let y = 0; y < 4; y++) for (let x = 0; x < 512; x++) img.data[(y * 512 + x) * 4 + 3] = alpha[x] * 235;
-  g.putImageData(img, 0, 0);
-  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
-}
 const ringsRoot = new THREE.Group(); scene.add(ringsRoot);
 const ringDots = [];
-for (const [name, tilt, c1, c2, side] of [['Demand', -0.52, '#0ea5e9', '#a5f3fc', -1], ['Supply', 0.52, '#db2777', '#fbcfe8', 1]]) {
-  const IN = SUN_R * 1.45, OUT = SUN_R * 2.15;
-  const geo = new THREE.RingGeometry(IN, OUT, 160, 1);
-  const pos = geo.attributes.position, uv = geo.attributes.uv;
-  for (let k = 0; k < pos.count; k++) uv.setXY(k, (Math.hypot(pos.getX(k), pos.getY(k)) - IN) / (OUT - IN), 0.5);
-  const ring = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: ringTex(c1, c2), transparent: true, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
+for (const [name, tilt, c1, c2, side] of [['Demand', -0.52, '#38bdf8', '#e0f2fe', -1], ['Supply', 0.52, '#f472b6', '#fce7f3', 1]]) {
+  const R = SUN_R * 1.9;
+  // one clean line per curve
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(R, 0.045, 10, 200), new THREE.MeshBasicMaterial({ color: c1, toneMapped: false }));
   ring.rotation.x = -Math.PI / 2;
   const tiltG = new THREE.Group(); tiltG.rotation.z = tilt; tiltG.rotation.x = 0.18; tiltG.add(ring); ringsRoot.add(tiltG);
   // a glowing "price" bead running round each ring
-  const dot = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), new THREE.MeshBasicMaterial({ color: c2, toneMapped: false }));
-  tiltG.add(dot); ringDots.push({ dot, r: (IN + OUT) / 2, ph: side > 0 ? 0 : Math.PI });
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 12), new THREE.MeshBasicMaterial({ color: c2, toneMapped: false }));
+  tiltG.add(dot); ringDots.push({ dot, r: R, ph: side > 0 ? 0 : Math.PI });
   // label at the high end of the curve
-  const el = document.createElement('div'); el.className = 'rlabel'; el.style.color = c2; el.textContent = name;
-  const lab = new CSS2DObject(el); lab.position.set(side * (OUT + 0.35), 0.15, 0); tiltG.add(lab);
+  const el = document.createElement('div'); el.className = 'rlabel'; el.style.color = c1; el.textContent = name;
+  const lab = new CSS2DObject(el); lab.position.set(side * (R + 0.45), 0.15, 0); tiltG.add(lab);
 }
 
 // ---------- planets ----------
@@ -400,7 +376,7 @@ function frame() {
   sun.rotation.y += dt * 0.05;
   sunMat.uniforms.uTime.value = t;
   halo.material.rotation += dt * 0.03;
-  halo.scale.setScalar(11 + Math.sin(t * 1.5) * 0.4);
+  halo.scale.setScalar(7 + Math.sin(t * 1.5) * 0.25);
   ringsRoot.rotation.y = Math.atan2(camera.position.x, camera.position.z);   // keep the D/S cross facing you
   ringDots.forEach((d) => { const a = t * 0.5 + d.ph; d.dot.position.set(Math.cos(a) * d.r, 0, Math.sin(a) * d.r); });
   controls.update();
