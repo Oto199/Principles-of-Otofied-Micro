@@ -8,8 +8,8 @@ The home page is a small 3D solar system. Hover over a planet to see what the ch
 
 | Chapter | Topic | Folder | Link |
 |---|---|---|---|
-| 8 | Externalities | [`ch8/`](ch8/) | [/ch8/](https://oto199.github.io/Principles-of-Otofied-Micro/ch8/) (quiz: [/ch8/quiz.html](https://oto199.github.io/Principles-of-Otofied-Micro/ch8/quiz.html)) |
-| 9 | International Trade & Trade Restrictions | [`ch9/`](ch9/) | [/ch9/](https://oto199.github.io/Principles-of-Otofied-Micro/ch9/) |
+| 8 | Externalities | [`ch8/`](ch8/) | [/ch8/](https://microbyoto.me/ch8/) (quiz: [/ch8/quiz.html](https://microbyoto.me/ch8/quiz.html)) |
+| 9 | International Trade & Trade Restrictions | [`ch9/`](ch9/) | [/ch9/](https://microbyoto.me/ch9/) |
 | 10 | Coming soon | | |
 | 11 | Coming soon | | |
 

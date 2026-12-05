@@ -14,7 +14,7 @@ python3 -m http.server 8080
 
 Then open <http://localhost:8080>.
 
-**Live site:** https://oto199.github.io/Principles-of-Otofied-Micro/ch9/ The site also works as-is on **GitHub Pages**: Settings → Pages → deploy from `main`, root folder.
+**Live site:** https://microbyoto.me/ch9/ The site also works as-is on **GitHub Pages**: Settings → Pages → deploy from `main`, root folder.
 
 ## Slides
 
