@@ -72,12 +72,12 @@ vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;
 return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}`;
 const SUN_R = 1.45;
 const sunMat = new THREE.ShaderMaterial({
-  uniforms: { uTime: { value: 0 } },
+  uniforms: { uTime: { value: 0 }, uHeat: { value: 0 } },
   vertexShader: `varying vec3 vPos; varying vec3 vN; varying vec3 vView;
     void main(){ vPos = position; vN = normalize(normalMatrix * normal);
       vec4 mv = modelViewMatrix * vec4(position,1.); vView = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
   fragmentShader: NOISE + `
-    uniform float uTime; varying vec3 vPos; varying vec3 vN; varying vec3 vView;
+    uniform float uTime; uniform float uHeat; varying vec3 vPos; varying vec3 vN; varying vec3 vView;
     void main(){
       vec3 p = normalize(vPos) * 1.4;
       float n = snoise(p + vec3(0., uTime*.06, 0.)) * .6 + snoise(p*2.2 - vec3(uTime*.05)) * .4;
@@ -87,6 +87,9 @@ const sunMat = new THREE.ShaderMaterial({
       vec3 col = mix(edge, core, smoothstep(.05, .95, mu));
       col += n * .035;                                           // a barely-there swirl
       col += vec3(.98,.62,.25) * pow(1. - mu, 4.) * .25;           // gentle rim
+      // overheating (easter egg): redder, then white-hot flicker
+      col = mix(col, vec3(1., .3, .12), uHeat * .6);
+      col += vec3(1., .85, .6) * uHeat * uHeat * (.25 + .2 * sin(uTime * 40.));
       gl_FragColor = vec4(col * .92, 1.);
     }`,
 });
@@ -287,6 +290,7 @@ canvas.addEventListener('pointerup', (e) => {
   mouse.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
   const p = pick();
   if (p) choose(p);
+  else if (overSun()) pokeSun();
 });
 
 function pick() {
@@ -357,14 +361,176 @@ function resize() {
 }
 addEventListener('resize', resize); resize();
 
+
+// ---------- easter egg: spam-click the sun, the market overheats and explodes ----------
+const sunHit = new THREE.Mesh(new THREE.SphereGeometry(SUN_R * 1.25, 16, 12), new THREE.MeshBasicMaterial({ visible: false }));
+sun.add(sunHit);
+function overSun() {
+  ray.setFromCamera(mouse, camera);
+  return ray.intersectObject(sunHit, false).length > 0;
+}
+const ringParts = ringsRoot.children.map((g) => ({ g, rx: g.rotation.x, rz: g.rotation.z }));
+const ringMats = [], ringLabelEls = [];
+ringsRoot.traverse((o) => {
+  if (o.isMesh) { o.material.transparent = true; ringMats.push(o.material); }
+  if (o.isCSS2DObject) ringLabelEls.push(o.element);
+});
+function showToast(msg, ms = 2200) {
+  toast.textContent = msg; toast.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), ms);
+}
+
+const HEAT_MAX = 7;
+const QUIPS = ['☀️ Hey, careful!', '📈 Demand is rising…', '⚠️ Excess demand!', '🔥 Prices are overheating!', '🫧 A bubble is forming…', '😬 The market can\'t take much more!'];
+const boom = { heat: 0, quip: 0, state: 'idle', shake: 0, spin: 1, count: 0, grow: 1, squash: 0 };
+
+// debris: chunks of sun (and a few bits of the D/S rings)
+const N = 240;
+const debris = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.13, 0), new THREE.MeshBasicMaterial({ toneMapped: false }), N);
+debris.visible = false; debris.frustumCulled = false; scene.add(debris);
+const palette = ['#fbbf24', '#f59e0b', '#fb923c', '#ef4444', '#fde68a', '#fbbf24', '#38bdf8', '#f472b6'].map((c) => new THREE.Color(c));
+const dPos = Array.from({ length: N }, () => new THREE.Vector3()), dVel = dPos.map(() => new THREE.Vector3()), dFrom = dPos.map(() => new THREE.Vector3());
+const dRot = dPos.map(() => new THREE.Euler()), dScale = new Float32Array(N);
+for (let i = 0; i < N; i++) debris.setColorAt(i, palette[i % palette.length]);
+const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), s4 = new THREE.Vector3();
+function writeDebris() {
+  for (let i = 0; i < N; i++) {
+    q4.setFromEuler(dRot[i]); s4.setScalar(dScale[i]);
+    debris.setMatrixAt(i, m4.compose(dPos[i], q4, s4));
+  }
+  debris.instanceMatrix.needsUpdate = true;
+}
+
+// money flying out: $, €, ₾, ¥, %
+const symTex = {};
+function symbolSprite(ch, color) {
+  if (!symTex[ch]) {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+    const g = cv.getContext('2d'); g.font = '800 96px ui-sans-serif, system-ui, sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = color; g.shadowBlur = 18;
+    g.fillStyle = color; g.fillText(ch, 64, 70);
+    symTex[ch] = new THREE.CanvasTexture(cv); symTex[ch].colorSpace = THREE.SRGBColorSpace;
+  }
+  return new THREE.Sprite(new THREE.SpriteMaterial({ map: symTex[ch], transparent: true, depthWrite: false }));
+}
+const money = [['$', '#86efac'], ['€', '#93c5fd'], ['₾', '#fde68a'], ['¥', '#f9a8d4'], ['%', '#fdba74']].flatMap(([ch, col]) =>
+  Array.from({ length: 6 }, () => { const sp = symbolSprite(ch, col); sp.visible = false; scene.add(sp); return { sp, vel: new THREE.Vector3(), spin: 0 }; }));
+
+// shockwaves: one flat across the orbits, one facing the camera
+const waveMat = () => new THREE.MeshBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
+const waveFlat = new THREE.Mesh(new THREE.RingGeometry(0.92, 1, 128), waveMat()); waveFlat.rotation.x = -Math.PI / 2; scene.add(waveFlat);
+const waveFace = new THREE.Mesh(new THREE.RingGeometry(0.8, 1, 128), waveMat()); scene.add(waveFace);
+const flash = document.createElement('div');
+flash.style.cssText = 'position:fixed;inset:0;z-index:15;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 46%,#fff 0%,#fde68a 22%,rgba(251,146,60,.5) 45%,rgba(6,9,19,0) 75%)';
+document.body.appendChild(flash);
+
+function pokeSun() {
+  if (boom.state !== 'idle') return;
+  boom.heat += 1;
+  gsap.fromTo(boom, { squash: 0.22 }, { squash: 0, duration: 0.6, ease: 'elastic.out(1, 0.35)' });
+  const lvl = Math.floor(boom.heat);
+  if (boom.heat >= HEAT_MAX) return explode();
+  if (lvl > boom.quip) { boom.quip = lvl; showToast(QUIPS[Math.min(lvl, QUIPS.length) - 1], 1400); }
+}
+
+function explode() {
+  boom.state = 'exploding'; boom.count += 1; boom.heat = 0; boom.quip = 0;
+  sun.visible = corona.visible = halo.visible = false;
+  sunMat.uniforms.uHeat.value = 0;
+  const dir = new THREE.Vector3();
+  for (let i = 0; i < N; i++) {
+    dir.randomDirection();
+    dPos[i].copy(dir).multiplyScalar(Math.random() * SUN_R);
+    dVel[i].copy(dir).multiplyScalar(5 + Math.random() * 14);
+    dRot[i].set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
+    dScale[i] = 0.6 + Math.random() * 1.6;
+  }
+  writeDebris(); debris.visible = true;
+  money.forEach((m) => {
+    m.sp.position.copy(dir.randomDirection()).multiplyScalar(0.5);
+    m.vel.copy(dir).multiplyScalar(4 + Math.random() * 7); m.vel.y += 3;
+    m.spin = (Math.random() - 0.5) * 6; m.sp.material.opacity = 1; m.sp.scale.setScalar(1.5 + Math.random() * 0.9); m.sp.visible = true;
+  });
+  for (const w of [waveFlat, waveFace]) {
+    w.scale.setScalar(1); w.material.opacity = 1;
+    gsap.to(w.scale, { x: 26, y: 26, z: 26, duration: 1.5, ease: 'power2.out' });
+    gsap.to(w.material, { opacity: 0, duration: 1.5, ease: 'power1.in' });
+  }
+  gsap.fromTo(flash, { opacity: 0 }, { keyframes: [{ opacity: reduced ? 0.4 : 0.95, duration: 0.08 }, { opacity: 0, duration: 0.7 }] });
+  boom.shake = reduced ? 0 : 1; boom.spin = 16;
+  ringParts.forEach(({ g }, k) => {
+    gsap.to(g.scale, { x: 3.2, y: 3.2, z: 3.2, duration: 1.2, ease: 'power3.out' });
+    gsap.to(g.rotation, { x: g.rotation.x + (k ? 2.4 : -2.1), z: g.rotation.z + (k ? -1.7 : 1.9), duration: 1.4, ease: 'power2.out' });
+  });
+  ringMats.forEach((m) => gsap.to(m, { opacity: 0, duration: 1.1 }));
+  ringLabelEls.forEach((el) => { el.style.opacity = 0; });
+  showToast(boom.count === 1 ? '💥 MARKET CRASH! The equilibrium collapsed.'
+    : boom.count === 2 ? '💥 Again?! Economists did warn you.'
+    : `💥 Crash #${boom.count}. Maybe try some regulation?`, 2600);
+  setTimeout(reform, 2900);
+}
+
+function reform() {
+  boom.state = 'reforming';
+  for (let i = 0; i < N; i++) dFrom[i].copy(dPos[i]);
+  const k = { t: 0 };
+  gsap.to(k, { t: 1, duration: 1.3, ease: 'power3.in', onUpdate: () => {
+    for (let i = 0; i < N; i++) { dPos[i].lerpVectors(dFrom[i], new THREE.Vector3(), k.t); dRot[i].x += 0.1; }
+    writeDebris();
+  }, onComplete: () => {
+    debris.visible = false;
+    money.forEach((m) => { m.sp.visible = false; });
+    sun.visible = corona.visible = halo.visible = true;
+    gsap.fromTo(boom, { grow: 0.05 }, { grow: 1, duration: 1.4, ease: 'elastic.out(1, 0.45)' });
+    gsap.fromTo(flash, { opacity: 0 }, { keyframes: [{ opacity: 0.35, duration: 0.06 }, { opacity: 0, duration: 0.5 }] });
+    ringParts.forEach(({ g, rx, rz }) => {
+      gsap.to(g.scale, { x: 1, y: 1, z: 1, duration: 1.2, ease: 'back.out(1.6)' });
+      gsap.to(g.rotation, { x: rx, z: rz, duration: 1.2, ease: 'power3.out' });
+    });
+    ringMats.forEach((m) => gsap.to(m, { opacity: 1, duration: 0.8 }));
+    ringLabelEls.forEach((el) => { el.style.opacity = ''; });
+    showToast('✅ Equilibrium restored. The invisible hand fixed it.', 2600);
+    setTimeout(() => { boom.state = 'idle'; }, 900);
+  } });
+  money.forEach((m) => gsap.to(m.sp.material, { opacity: 0, duration: 0.9 }));
+}
+
+function updateBoom(dt) {
+  if (boom.state === 'idle') boom.heat = Math.max(0, boom.heat - dt * 0.75);
+  if (Math.floor(boom.heat) < boom.quip) boom.quip = Math.floor(boom.heat);
+  const h = boom.heat / HEAT_MAX;
+  sunMat.uniforms.uHeat.value = h;
+  const k = boom.grow * (1 + h * 0.12);
+  sun.scale.set(k * (1 + boom.squash), k * (1 - boom.squash), k * (1 + boom.squash));
+  const j = reduced ? 0 : h * h * 0.18;
+  sun.position.set((Math.random() - 0.5) * j, (Math.random() - 0.5) * j, (Math.random() - 0.5) * j);
+  corona.position.copy(sun.position); corona.scale.setScalar(k);
+  halo.material.opacity = 1 + h * 2;
+  if (boom.state === 'exploding') {
+    for (let i = 0; i < N; i++) {
+      dPos[i].addScaledVector(dVel[i], dt); dVel[i].multiplyScalar(1 - Math.min(1, dt * 1.4));
+      dRot[i].x += dt * 3; dRot[i].y += dt * 2;
+    }
+    writeDebris();
+  }
+  if (boom.state !== 'idle') money.forEach((m) => {
+    m.sp.position.addScaledVector(m.vel, dt); m.vel.multiplyScalar(1 - Math.min(1, dt * 0.9)); m.sp.material.rotation += m.spin * dt;
+  });
+  waveFace.quaternion.copy(camera.quaternion);
+  boom.shake *= Math.exp(-dt * 2.5);
+  boom.spin = 1 + (boom.spin - 1) * Math.exp(-dt * 1.2);
+}
+
 const clock = new THREE.Clock();
 controls.addEventListener('start', () => { moved = true; });
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
   if (!flying) setHover(chipHover || (overCanvas ? pick() : null));
+  const sunHover = !flying && !hovered && overCanvas && boom.state === 'idle' && overSun();
+  document.body.classList.toggle('picking', !!hovered || sunHover);
   const paused = !!hovered || flying || reduced;
   planets.forEach((p) => {
-    if (!paused) p.angle += p.speed * dt * 0.35;
+    if (!paused || boom.spin > 1.05) p.angle += p.speed * dt * 0.35 * boom.spin;
     p.holder.position.set(Math.cos(p.angle) * p.c.r, 0, Math.sin(p.angle) * p.c.r);
     p.globe.rotation.y += dt * 0.25;
     const k = p === hovered ? 1 : 0;
@@ -379,9 +545,13 @@ function frame() {
   halo.scale.setScalar(7 + Math.sin(t * 1.5) * 0.25);
   ringsRoot.rotation.y = Math.atan2(camera.position.x, camera.position.z);   // keep the D/S cross facing you
   ringDots.forEach((d) => { const a = t * 0.5 + d.ph; d.dot.position.set(Math.cos(a) * d.r, 0, Math.sin(a) * d.r); });
+  updateBoom(dt);
   controls.update();
   placeCard();
+  const shake = new THREE.Vector3().randomDirection().multiplyScalar(boom.shake * 0.7);
+  camera.position.add(shake);
   renderer.render(scene, camera);
+  camera.position.sub(shake);
   labels.render(scene, camera);
   requestAnimationFrame(frame);
 }
