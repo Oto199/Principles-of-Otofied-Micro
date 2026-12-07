@@ -326,7 +326,7 @@ function choose(p) {
   tl.to(controls.target, { x: target.x, y: target.y, z: target.z, duration: 0.7, ease: 'power2.inOut' }, 0);
   tl.to(camera.position, { x: end.x, y: end.y, z: end.z, duration: 1.3, ease: 'power3.in' }, 0.15);
   tl.to(p.body.scale, { x: 1.6, y: 1.6, z: 1.6, duration: 1.2, ease: 'power2.in' }, 0.2);
-  tl.to('#labels, .hero, .chapters, .contact', { opacity: 0, duration: 0.5 }, 0.1);
+  tl.to('#labels, .hero, .chapters, .contact, .switch', { opacity: 0, duration: 0.5 }, 0.1);
   tl.to('#fade', { opacity: 1, duration: 0.35 }, 1.15);
 }
 
@@ -336,7 +336,7 @@ addEventListener('pageshow', (e) => {
   flying = false; moved = false; controls.enabled = true; controls.autoRotate = !reduced;
   camera.position.copy(HOME.pos); controls.target.copy(HOME.tgt);
   planets.forEach((p) => p.body.scale.setScalar(1));
-  gsap.set('#labels, .hero, .chapters, .contact', { opacity: 1 }); gsap.set('#fade', { opacity: 0 });
+  gsap.set('#labels, .hero, .chapters, .contact, .switch', { opacity: 1 }); gsap.set('#fade', { opacity: 0 });
 });
 
 if (matchMedia('(pointer: coarse)').matches) document.querySelector('.sub').textContent = 'Every planet is a chapter. Tap one to fly in.';

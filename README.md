@@ -13,6 +13,16 @@ The home page is a small 3D solar system. Hover over a planet to see what the ch
 | 10 | Coming soon | | |
 | 11 | Coming soon | | |
 
+## Micro 1 (intermediate microeconomics)
+
+A second course lives at **https://microbyoto.me/micro1/**: the *Utility Mountain*. Its contour lines are indifference curves, and each chapter is a camp on the trail to the summit. A switch in the top-left corner of both home pages jumps between the two courses.
+
+| Chapter | Topic | Folder | Link |
+|---|---|---|---|
+| 8 | The Slutsky Equation (Varian ch. 8, Lecture 7, Problem set 7) | [`micro1/ch8/`](micro1/ch8/) | [/micro1/ch8/](https://microbyoto.me/micro1/ch8/) |
+| 9 | Coming soon | | |
+| 10 | Coming soon | | |
+
 ## Exercise PDFs
 
 Exercise statements to project before revealing each answer slide, plus answer keys for the TA.
@@ -30,6 +40,9 @@ home/             home page script and styles
 ch8/              Externalities: source in src/, `npm run build` writes index.html and quiz.html
 materials/         exercise PDFs and answer keys, one folder per chapter
 ch9/              International Trade: runs straight from src/, `npm run build:css` rebuilds Tailwind
+micro1/           Micro 1 course: home page (index.html, home.js, home.css)
+micro1/shared/    the utility-mountain mesh, shared by the home page and the slides
+micro1/ch8/       Slutsky slides: main.js, map.js (diagram helpers), slides/ (one module per step), no build step
 ```
 
 The home page borrows three.js, OrbitControls, CSS2DRenderer and GSAP from `ch9/vendor/`, so no build step is needed.

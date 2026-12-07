@@ -1,0 +1,207 @@
+// Micro 1 home: the utility mountain. Contours are indifference curves of u = √(xy);
+// chapters are camps on the trail to the summit.
+import * as THREE from 'three';
+import { OrbitControls } from '../ch9/vendor/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from '../ch9/vendor/CSS2DRenderer.js';
+import { makeMountain } from './shared/mountain.js';
+
+const gsap = window.gsap;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CHAPTERS = [
+  { ch: 8, t: 0.34, open: true, url: 'ch8/', title: 'The Slutsky Equation',
+    pts: ['Pivot and shift: substitution vs. income effect', 'Normal, inferior and Giffen goods', 'Slutsky vs. Hicks, real-time pricing', 'Every Problem set 7 question'] },
+  { ch: 9, t: 0.6, open: false },
+  { ch: 10, t: 0.82, open: false },
+];
+
+// ---------- renderer / scene ----------
+const canvas = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const labels = new CSS2DRenderer({ element: document.getElementById('labels') });
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
+const HOME = { pos: new THREE.Vector3(0, 19, 44), tgt: new THREE.Vector3(0, 6.8, -3) };
+camera.position.copy(HOME.pos);
+const controls = new OrbitControls(camera, canvas);
+controls.target.copy(HOME.tgt);
+Object.assign(controls, { enableDamping: true, dampingFactor: 0.06, enablePan: false, minDistance: 18, maxDistance: 60,
+  maxPolarAngle: 1.35, autoRotate: !reduced, autoRotateSpeed: 0.35 });
+
+scene.add(new THREE.HemisphereLight(0xc7d2fe, 0x1f2937, 1.1));
+const sun = new THREE.DirectionalLight(0xffd7a8, 1.6); sun.position.set(-20, 25, 10); scene.add(sun);
+
+// ---------- the mountain ----------
+const world = new THREE.Group(); world.rotation.y = Math.PI / 4; scene.add(world);   // peak (1,1) faces away from the camera
+const M = makeMountain(THREE, { size: 34, seg: 220, H: 9.5, a: 0.5, extend: 0.22, rugged: 0.35, contourStep: 0.1 });
+world.add(M.mesh);
+const at = (x, y, up = 0) => M.toWorld(x, y, M.heightAt(x, y) + up);
+
+// trail from the foot of the mountain to the summit
+const trailPt = (t) => [t + 0.05 * Math.sin(t * 11), t - 0.05 * Math.sin(t * 11)];
+const pts = [];
+for (let i = 0; i <= 260; i++) { const t = -0.16 + 1.14 * i / 260; const [x, y] = trailPt(Math.min(t, 0.985)); pts.push(at(x, y, 0.22)); }
+const trail = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 400, 0.09, 6), new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.85 }));
+world.add(trail);
+// little dashes of light walking up the trail
+const walkers = new THREE.InstancedMesh(new THREE.SphereGeometry(0.16, 10, 8), new THREE.MeshBasicMaterial({ color: 0xfff3c4 }), 6);
+world.add(walkers);
+
+// ---------- camps ----------
+function label(html, cls) { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; return new CSS2DObject(d); }
+function flagMesh(color) {
+  const g = new THREE.Group();
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.2, 6), new THREE.MeshStandardMaterial({ color: 0xe5e7eb }));
+  pole.position.y = 1.1; g.add(pole);
+  const cloth = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.55, 8, 2), new THREE.MeshStandardMaterial({ color, side: THREE.DoubleSide, emissive: color, emissiveIntensity: 0.35 }));
+  cloth.geometry.translate(0.45, 0, 0); cloth.position.y = 1.9; g.add(cloth);
+  g.userData.cloth = cloth;
+  return g;
+}
+const camps = CHAPTERS.map((c) => {
+  const [x, y] = trailPt(c.t);
+  const p = at(x, y, 0);
+  const g = new THREE.Group(); g.position.copy(p); world.add(g);
+  const col = c.open ? 0x34d399 : 0x64748b;
+  const tent = new THREE.Mesh(new THREE.ConeGeometry(0.8, 1.15, 4), new THREE.MeshStandardMaterial({ color: col, flatShading: true, emissive: col, emissiveIntensity: c.open ? 0.25 : 0.05 }));
+  tent.position.y = 0.55; tent.rotation.y = Math.PI / 4; g.add(tent);
+  const flag = flagMesh(c.open ? 0x34d399 : 0xfbbf24); flag.position.set(0.9, 0, 0.2); g.add(flag);
+  if (c.open) {
+    const glow = new THREE.PointLight(0x6ee7b7, 6, 6); glow.position.y = 1.2; g.add(glow);
+  }
+  const hit = new THREE.Mesh(new THREE.SphereGeometry(1.6, 8, 6), new THREE.MeshBasicMaterial({ visible: false }));
+  hit.position.y = 0.9; g.add(hit);
+  const lab = label(c.open ? `<div class="n">Camp · Ch. ${c.ch}</div><div class="t">${c.title}</div>` : `<div class="t">🔒 Ch. ${c.ch} · coming soon</div>`, 'clabel' + (c.open ? '' : ' soon'));
+  lab.position.y = 2.6; g.add(lab);
+  const camp = { c, g, tent, flag, hit };
+  hit.userData.camp = camp;
+  return camp;
+});
+// the summit: the highest indifference curve you can reach
+const summit = flagMesh(0xe0f2fe); summit.position.copy(at(1, 1, -0.2)); summit.scale.setScalar(1.15); world.add(summit);
+const sl = label('<div class="t">summit · max utility</div>', 'clabel peak'); sl.position.y = 3.2; summit.add(sl);
+
+// ---------- sky: stars + gentle snow ----------
+function points(n, spread, fn, size, color, opacity) {
+  const a = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) fn(a, i * 3);
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(a, 3));
+  return new THREE.Points(geo, new THREE.PointsMaterial({ size, color, transparent: true, opacity, sizeAttenuation: true, depthWrite: false }));
+}
+const stars = points(900, 0, (a, i) => {
+  const th = Math.random() * Math.PI * 2, ph = Math.random() * 0.45 * Math.PI, r = 160;
+  a[i] = r * Math.cos(th) * Math.cos(ph); a[i + 1] = 10 + r * Math.sin(ph); a[i + 2] = r * Math.sin(th) * Math.cos(ph);
+}, 0.7, 0xffffff, 0.8);
+scene.add(stars);
+const snow = points(700, 0, (a, i) => { a[i] = (Math.random() - 0.5) * 60; a[i + 1] = Math.random() * 30; a[i + 2] = (Math.random() - 0.5) * 60; }, 0.12, 0xffffff, 0.7);
+scene.add(snow);
+
+// ---------- hover / click ----------
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+const card = document.getElementById('card');
+const chips = [...document.querySelectorAll('.chip[data-ch]')];
+let hover = null, chipHover = null, flying = false, moved = false, downAt = null;
+
+function setHover(camp, ev) {
+  if (camp !== hover) {
+    hover = camp;
+    chips.forEach((ch) => ch.classList.toggle('hot', !!camp && +ch.dataset.ch === camp.c.ch));
+    document.body.classList.toggle('picking', !!camp);
+    if (camp) {
+      const c = camp.c;
+      card.className = 'card' + (c.open ? '' : ' soon');
+      card.innerHTML = c.open
+        ? `<div class="n">Chapter ${c.ch} · open</div><h3>${c.title}</h3><ul>${c.pts.map((p) => `<li>${p}</li>`).join('')}</ul><span class="go">Click to climb →</span>`
+        : `<div class="n">Chapter ${c.ch}</div><h3>Coming soon</h3><p>This camp is still being set up. Check back later in the semester.</p><span class="go">🔒 Locked</span>`;
+    }
+    card.hidden = !camp;
+  }
+  if (camp && ev) {
+    const x = Math.min(ev.clientX + 18, innerWidth - 300), y = Math.min(ev.clientY + 18, innerHeight - card.offsetHeight - 12);
+    card.style.left = x + 'px'; card.style.top = y + 'px';
+  }
+}
+function pick(ev) {
+  mouse.set((ev.clientX / innerWidth) * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const h = ray.intersectObjects(camps.map((c) => c.hit))[0];
+  return h ? h.object.userData.camp : null;
+}
+canvas.addEventListener('pointermove', (ev) => {
+  if (downAt && Math.hypot(ev.clientX - downAt[0], ev.clientY - downAt[1]) > 6) moved = true;
+  if (!flying && ev.pointerType !== 'touch') setHover(pick(ev), ev);
+});
+canvas.addEventListener('pointerdown', (ev) => { downAt = [ev.clientX, ev.clientY]; moved = false; });
+canvas.addEventListener('pointerup', (ev) => {
+  const wasDrag = moved; downAt = null; moved = false;
+  if (wasDrag || flying) return;
+  const c = pick(ev); if (c) choose(c);
+});
+chips.forEach((chip) => {
+  const camp = camps.find((q) => q.c.ch === +chip.dataset.ch);
+  chip.addEventListener('mouseenter', () => { chipHover = camp; });
+  chip.addEventListener('mouseleave', () => { chipHover = null; });
+  chip.addEventListener('click', (e) => { e.preventDefault(); choose(camp); });
+});
+
+const toast = document.getElementById('toast');
+let toastTimer;
+function choose(camp) {
+  if (flying) return;
+  const c = camp.c;
+  if (!c.open) {
+    gsap.fromTo(camp.tent.rotation, { z: 0 }, { keyframes: [{ z: 0.3 }, { z: -0.25 }, { z: 0.15 }, { z: -0.08 }, { z: 0 }], duration: 0.6, ease: 'power1.out' });
+    toast.textContent = `🏕️ Camp ${c.ch} is still being set up. Coming soon!`;
+    toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    return;
+  }
+  flying = true; setHover(null);
+  controls.enabled = false; controls.autoRotate = false;
+  if (reduced) { location.href = c.url; return; }
+  const target = camp.g.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 0.8, 0));
+  const dir = camera.position.clone().sub(target).setY(0).normalize();
+  const end = target.clone().add(dir.multiplyScalar(4)).add(new THREE.Vector3(0, 1.6, 0));
+  const tl = gsap.timeline({ onComplete: () => { location.href = c.url; } });
+  tl.to(controls.target, { x: target.x, y: target.y, z: target.z, duration: 0.8, ease: 'power2.inOut' }, 0);
+  tl.to(camera.position, { x: end.x, y: end.y, z: end.z, duration: 1.5, ease: 'power3.inOut' }, 0.1);
+  tl.to('#labels, .hero, .chapters, .contact, .switch', { opacity: 0, duration: 0.5 }, 0.1);
+  tl.to('#fade', { opacity: 1, duration: 0.4 }, 1.25);
+}
+addEventListener('pageshow', (e) => {
+  if (!e.persisted) return;
+  flying = false; controls.enabled = true; controls.autoRotate = !reduced;
+  camera.position.copy(HOME.pos); controls.target.copy(HOME.tgt);
+  gsap.set('#labels, .hero, .chapters, .contact, .switch', { opacity: 1 }); gsap.set('#fade', { opacity: 0 });
+});
+if (matchMedia('(pointer: coarse)').matches) document.querySelector('.sub').textContent = 'Every contour is an indifference curve. Tap a camp to start climbing.';
+
+const mail = document.getElementById('mail');
+const addr = ['otar.kantidze', 'iset.ge'].join('@');
+mail.textContent = addr; mail.href = 'mailto:' + addr;
+
+// ---------- layout + loop ----------
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); labels.setSize(w, h);
+  camera.aspect = w / h;
+  camera.fov = w < 700 ? 60 : 42;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+const clock = new THREE.Clock(), m4 = new THREE.Matrix4(), curve = trail.geometry.parameters.path;
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  controls.update();
+  for (let i = 0; i < 6; i++) walkers.setMatrixAt(i, m4.makeTranslation(curve.getPointAt(((t * 0.03) + i / 6) % 1)));
+  walkers.instanceMatrix.needsUpdate = true;
+  [...camps.map((c) => c.flag), summit].forEach((f, i) => { f.userData.cloth.rotation.y = Math.sin(t * 2.2 + i) * 0.35; });
+  const active = hover || chipHover;
+  camps.forEach((c) => { const s = c === active ? 1.25 : 1; c.g.scale.lerp(new THREE.Vector3(s, s, s), 0.15); });
+  if (!reduced) {
+    const a = snow.geometry.attributes.position;
+    for (let i = 0; i < a.count; i++) { let y = a.getY(i) - dt * 1.2; if (y < 0) y += 30; a.setY(i, y); a.setX(i, a.getX(i) + Math.sin(t + i) * dt * 0.2); }
+    a.needsUpdate = true;
+  }
+  renderer.render(scene, camera); labels.render(scene, camera);
+});
