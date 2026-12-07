@@ -140,3 +140,4 @@ Check with a headless browser (Playwright + SwiftShader works: `--use-gl=angle -
 ## 8. Working style the TA expects
 - Ask before big redesigns; small polish can just be done. Explain changes briefly in plain language.
 - Deploy = commit and push to `main` (GitHub Pages rebuilds in ~1 min). Keep commits focused so a change is easy to revert.
+- Commit as the owner (`Oto199 <91625542+Oto199@users.noreply.github.com>`), with no AI co-author or session lines.
