@@ -3,6 +3,40 @@
 Read this file first. It explains what this repository is, how it is built, and the quality bar the existing work meets,
 so new chapters look and behave like the old ones. Keep it up to date when you change conventions.
 
+## 0. Our way of building (applies to any course, chapter or subject)
+
+This is the general method. Sections 1–8 show how it is applied in this repository.
+
+**The idea:** each course is a small interactive 3D *world* whose metaphor *is* a core idea of the subject
+(solar system with supply and demand rings; a mountain whose height is utility). Chapters are places in that world.
+Each chapter is a 3D slide deck the TA presents live, which students can also open on their phones afterwards.
+
+**Workflow**
+1. The TA supplies the content: lecture notes or a NotebookLM summary with notation, definitions, worked examples, and the problem set with solutions.
+   Use **only** that content and its exact numbers and notation. Anything invented (an application, an example) is labelled "illustrative".
+2. Before building, propose the world/metaphor, the step list and one or two "wow" moments; wait for the TA's OK on big decisions.
+   Small polish can be done without asking.
+3. Build, then check every step yourself in a real browser (screenshots at laptop and phone size, no console errors), fix, and only then deploy.
+4. Explain what changed in short, plain language. Keep commits small so any change can be reverted.
+
+**A good deck**
+- 6–9 steps. Each step has one idea: a short text card (2–4 sentences), a 3D visual that *shows* the idea, and something to interact with
+  (a button that animates the next stage, a slider, presets, a toggle). Space runs that step's main animation.
+- Typical arc: intuition in 3D → the core mechanism animated in stages → interpretation/classification → special cases →
+  a calculator with a preset for every problem-set question → comparison/extension → a real-world application → wrap-up map
+  (every problem-set question → the step that answers it).
+- Numbers always visible and exact; colours mean the same thing on every step and in the text.
+- Works as a static projection too (readable without touching anything), and on a phone.
+
+**A good home page**
+- 3D world + a chapter bar (works without WebGL), locked/coming chapters shown minimally (🔒 + number), contact card, no byline.
+- One tasteful, subject-themed easter egg that also teaches something.
+- A switch between courses when there is more than one.
+
+**Style**
+- Each course gets its own visual identity (palette, fonts, panel style) so courses feel different, while the layout and controls stay familiar.
+- English on screen; concise; no clutter; nothing overlapping.
+
 ## 1. What this is
 
 Interactive 3D slide sites for microeconomics recitations at ISET, built by the TA (Otar Kantidze).
