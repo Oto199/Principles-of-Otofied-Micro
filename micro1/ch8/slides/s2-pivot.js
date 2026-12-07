@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Diagram, Decomp, cd, fmt, sgn, COL } from '../map.js';
+import { Diagram, Decomp, cd, fmt, sgn, COL } from '../../shared/map.js';
 
 // Lecture 7 example: U = xy, m = 100, py = 1, px rises from 1 to px'.
 export default function create({ gsap }) {

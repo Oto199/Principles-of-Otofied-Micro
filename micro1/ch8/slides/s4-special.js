@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Diagram, COL, fmt, sgn } from '../map.js';
+import { Diagram, COL, fmt, sgn } from '../../shared/map.js';
 
 // Corner cases from Problem set 7: cigarettes (P3), Maude's flowers (P6).
 const CASES = {

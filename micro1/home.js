@@ -10,7 +10,9 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CHAPTERS = [
   { ch: 8, t: 0.13, open: true, url: 'ch8/', title: 'The Slutsky Equation', short: 'Slutsky',
     pts: ['Pivot and shift: substitution vs. income effect', 'Normal, inferior and Giffen goods', 'Slutsky vs. Hicks, real-time pricing', 'Every Problem set 7 question'] },
-  ...[[9, 0.28], [10, 0.42], [12, 0.55], [14, 0.67], [15, 0.79], [16, 0.9]].map(([ch, t]) => ({ ch, t, open: false })),
+  { ch: 9, t: 0.28, open: true, url: 'ch9/', title: 'Buying and Selling', short: 'Buying & Selling',
+    pts: ['Endowments: gross and net demand', 'Three effects: substitution, ordinary and endowment income', 'Who wins: net buyers vs net sellers', 'Labor supply, overtime and welfare kinks', 'Every Problem set 8 question'] },
+  ...[[10, 0.42], [12, 0.55], [14, 0.67], [15, 0.79], [16, 0.9]].map(([ch, t]) => ({ ch, t, open: false })),
 ];
 
 // ---------- renderer / scene ----------

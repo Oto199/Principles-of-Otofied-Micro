@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { makeMountain } from '../../shared/mountain.js';
-import { Diagram, COL, label } from '../map.js';
+import { Diagram, COL, label } from '../../shared/map.js';
 
 // Lecture 7 example: U = xy, m = 100, px = py = 1. Height = sqrt(xy) (same contours as xy).
 export default function create({ gsap }) {

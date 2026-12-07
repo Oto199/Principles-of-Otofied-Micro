@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Diagram, COL, icPoints, fmt } from '../map.js';
+import { Diagram, COL, icPoints, fmt } from '../../shared/map.js';
 
 // Voluntary real-time pricing: illustrative numbers with U = xy, m = 100, p = 1 → 2 at the peak.
 export default function create() {

@@ -1,24 +1,25 @@
-// Three 3D bars, substitution effect, income effect and total change, growing up
-// (positive) or down (negative) from a zero plane.
+// 3D effect bars (default: substitution, income, total) growing up (positive) or down
+// (negative) from a zero plane. Pass names + colors for any number of bars.
 import * as THREE from 'three';
 import { COL, label, sgn } from './map.js';
 
 export class EffectBars {
-  constructor({ names = ['Substitution Δx<sup>s</sup>', 'Income Δx<sup>n</sup>', 'Total Δx'], gap = 4.6, unit = 'x' } = {}) {
+  constructor({ names = ['Substitution Δx<sup>s</sup>', 'Income Δx<sup>n</sup>', 'Total Δx'], colors = [COL.se, COL.ie, COL.te], gap = 4.6, unit = 'x' } = {}) {
+    const n = names.length, mid = (n - 1) / 2;
     this.group = new THREE.Group();
     this.unit = unit;
-    const plate = new THREE.Mesh(new THREE.BoxGeometry(gap * 3 + 1, 0.12, 4.2),
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(gap * n + 1, 0.12, 4.2),
       new THREE.MeshStandardMaterial({ color: 0x14302a, roughness: 0.8, transparent: true, opacity: 0.85 }));
     plate.position.y = -0.06; this.group.add(plate);
-    const zero = new THREE.Mesh(new THREE.PlaneGeometry(gap * 3 + 1.6, 4.6),
+    const zero = new THREE.Mesh(new THREE.PlaneGeometry(gap * n + 1.6, 4.6),
       new THREE.MeshBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.08, side: THREE.DoubleSide, depthWrite: false }));
     zero.rotation.x = -Math.PI / 2; zero.position.y = 0.01; this.group.add(zero);
-    const z0 = label('0', 'tick'); z0.position.set(-(gap * 1.5 + 1.1), 0, 0); this.group.add(z0);
-    this.bars = [COL.se, COL.ie, COL.te].map((c, i) => {
+    const z0 = label('0', 'tick'); z0.position.set(-(gap * n / 2 + 1.1), 0, 0); this.group.add(z0);
+    this.bars = colors.map((c, i) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1, 2.3),
         new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.35, roughness: 0.4, transparent: true, opacity: 0.92 }));
-      m.position.x = (i - 1) * gap; this.group.add(m);
-      const name = label(names[i], 'barname', c); name.position.set((i - 1) * gap, 0, 2.6); this.group.add(name);
+      m.position.x = (i - mid) * gap; this.group.add(m);
+      const name = label(names[i], 'barname', c); name.position.set((i - mid) * gap, 0, 2.6); this.group.add(name);
       const val = label('', 'barval', c); this.group.add(val);
       return { m, val, h: 0 };
     });

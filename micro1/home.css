@@ -80,4 +80,5 @@ body.picking #scene { cursor: pointer; }
   .card { display: none; }
   .chapters { flex-wrap: nowrap; gap: 4px; padding: 4px; bottom: 12px; }
   .chip { padding: 7px 10px; font-size: 12px; gap: 6px; }
+  .chip .ct { display: none; }
 }

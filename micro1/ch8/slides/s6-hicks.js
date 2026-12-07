@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Diagram, Decomp, cd, fmt, sgn } from '../map.js';
+import { Diagram, Decomp, cd, fmt, sgn } from '../../shared/map.js';
 
 // PS 7, Problem 5 (Charlie): U = xA·xB, bananas on the x-axis, pA = 1, pB 2 → 1, m = 40.
 export default function create({ gsap }) {

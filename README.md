@@ -20,7 +20,7 @@ A second course lives at **https://microbyoto.me/micro1/**: the *Utility Mountai
 | Chapter | Topic | Folder | Link |
 |---|---|---|---|
 | 8 | The Slutsky Equation (Varian ch. 8, Lecture 7, Problem set 7) | [`micro1/ch8/`](micro1/ch8/) | [/micro1/ch8/](https://microbyoto.me/micro1/ch8/) |
-| 9 | 🔒 | | |
+| 9 | Buying and Selling (Varian ch. 9, Lecture 8, Problem set 8) | [`micro1/ch9/`](micro1/ch9/) | [/micro1/ch9/](https://microbyoto.me/micro1/ch9/) |
 | 10 | 🔒 | | |
 | 12 | 🔒 | | |
 | 14 | 🔒 | | |
@@ -45,8 +45,9 @@ ch8/              Externalities: source in src/, `npm run build` writes index.ht
 materials/         exercise PDFs and answer keys, one folder per chapter
 ch9/              International Trade: runs straight from src/, `npm run build:css` rebuilds Tailwind
 micro1/           Micro 1 course: home page (index.html, home.js, home.css)
-micro1/shared/    the utility-mountain mesh, shared by the home page and the slides
-micro1/ch8/       Slutsky slides: main.js, map.js (diagram helpers), slides/ (one module per step), no build step
+micro1/shared/    shared by all Micro 1 chapters: deck runner, diagram helpers, effect bars, slide theme, the utility-mountain mesh
+micro1/ch8/       Slutsky slides: main.js + slides/ (one module per step), no build step
+micro1/ch9/       Buying and Selling slides: main.js, econ.js (endowment decomposition), slides/
 ```
 
 The home page borrows three.js, OrbitControls, CSS2DRenderer and GSAP from `ch9/vendor/`, so no build step is needed.

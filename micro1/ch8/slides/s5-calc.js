@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { Diagram, Decomp, cd, fmt, sgn } from '../map.js';
-import { EffectBars } from '../bars.js';
+import { Diagram, Decomp, cd, fmt, sgn } from '../../shared/map.js';
+import { EffectBars } from '../../shared/bars.js';
 import { classify } from './s3-types.js';
 
 const PRESETS = {

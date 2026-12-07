@@ -48,7 +48,7 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
 | Course | Home | World / metaphor | Chapters |
 |---|---|---|---|
 | **Principles of Otofied Micro** (intro micro) | `/` → `index.html`, `home/` | Space: solar system. Sun = stylized star with thin **Demand (blue) / Supply (pink)** Saturn-style rings; planets = chapters | Ch. 8 Externalities (`ch8/`), Ch. 9 International Trade (`ch9/`), Ch. 10, 11 coming soon |
-| **Micro 1** (intermediate, Varian) | `/micro1/` → `micro1/index.html` | **The Utility Mountain**: terrain height = Cobb-Douglas utility, contour lines = indifference curves; chapters = camps on a trail to the summit | Ch. 8 Slutsky Equation (`micro1/ch8/`); locked: 9, 10, 12, 14, 15, 16 |
+| **Micro 1** (intermediate, Varian) | `/micro1/` → `micro1/index.html` | **The Utility Mountain**: terrain height = Cobb-Douglas utility, contour lines = indifference curves; chapters = camps on a trail to the summit | Ch. 8 Slutsky Equation (`micro1/ch8/`), Ch. 9 Buying and Selling (`micro1/ch9/`); locked: 10, 12, 14, 15, 16 |
 
 ## 2. Tech stack and rules
 
@@ -60,26 +60,30 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
   (`cd ch8 && npm run build` writes `index.html` + `quiz.html` from `src/`); `ch9` Tailwind CSS is rebuilt with `npm run build:css`.
 - Labels are HTML via `CSS2DRenderer` (crisp text, KaTeX-free math using `<sub>/<sup>`).
   Gotcha: when you remove a group that contains `CSS2DObject`s, also call `obj.element.remove()` on each, or the labels stay on screen
-  (see `Diagram.clear()` in `micro1/ch8/map.js`). Hidden ancestors hide labels correctly.
+  (see `Diagram.clear()` in `micro1/shared/map.js`). Hidden ancestors hide labels correctly.
 - Respect `prefers-reduced-motion` (skip fly-in animations, no autorotate).
 - Contact email is assembled at runtime (`['otar.kantidze','iset.ge'].join('@')`) to avoid scrapers. Contact card shows "Oto Kant" (Facebook) + email.
   Home pages have **no "by Otar Kantidze" byline**; slides have a small "by Otar Kantidze" watermark in the footer.
 
 ## 3. Slide-deck architecture (Micro 1 pattern; Principles ch9 is the same idea)
 
-`micro1/ch8/` is the reference implementation for new Micro 1 chapters:
+Micro 1 chapters share their engine in `micro1/shared/`; a chapter folder only holds its page and its slides
+(`micro1/ch8/` and `micro1/ch9/` are the reference implementations):
 
 ```
-index.html   top bar (back link "Micro 1", crumb, step trail markers, prev/next, Space action button, reset, fullscreen),
-             #card side panel (text + controls), footer with key hints and watermark
-main.js      one scene; slides are laid out along x every SPACING=80 units; camera flies between them (GSAP);
-             only the current slide's group is visible after a flight; keys ← → Space R F 1–8; URL hash = step number;
-             setViewOffset shifts the 3D view right by half the card width on desktop
-map.js       COL palette, fmt/sgn number formatting, Diagram class (3D indifference-map diagram: axes, budget lines,
-             polylines, flags with labels, effect arrows), cd() = Cobb-Douglas Slutsky/Hicks maths, Decomp view
-bars.js      3D effect bars (substitution / income / total)
-slides/sN-*.js  one module per step
-style.css    topographic theme
+shared/deck.js    startDeck([...slide makers]): one scene; slides are laid out along x every SPACING=80 units; camera flies
+                  between them (GSAP); only the current slide's group is visible after a flight; keys ← → Space R F 1–9;
+                  URL hash = step number; setViewOffset shifts the 3D view right by half the card width on desktop
+shared/map.js     COL palette, fmt/sgn number formatting, Diagram class (3D indifference-map diagram: axes, budget lines,
+                  polylines, flags with labels, effect arrows), cd() = Cobb-Douglas Slutsky/Hicks maths, Decomp view
+shared/bars.js    3D effect bars: default substitution / income / total, or any names + colors (ch9 uses four)
+shared/slides.css topographic theme for all chapter decks
+shared/mountain.js the utility-mountain mesh (home page and slides)
+chN/index.html    top bar (back link "Micro 1", crumb, step trail markers, prev/next, Space action button, reset, fullscreen),
+                  #card side panel (text + controls), footer with key hints and watermark; links ../shared/slides.css
+                  plus an optional chN/style.css for chapter-only classes
+chN/main.js       imports the slide modules and calls startDeck([...])
+chN/slides/sN-*.js one module per step; chapter-only maths in chN/econ.js (e.g. ch9's endowment decomposition)
 ```
 
 A slide module exports `default function create({ gsap })` returning:
@@ -94,6 +98,8 @@ Typical step list for a chapter (what the Slutsky deck does):
 ### Economics conventions (Varian, Lecture/PS numbering from the course)
 - Slutsky: compensated income m′ = p_x′·x* + p_y·y*; Δx^s = x_s − x*; Δx^n = x** − x_s; Δx = Δx^s + Δx^n.
 - Hicks: m_h keeps utility constant. Cobb-Douglas demand x = a·m/p_x.
+- Endowments (ch9): m = p₁ω₁ + p₂ω₂; m′ = m + x₁Δp₁; m″ = m + ω₁Δp₁. Δx^s = x(p′,m′) − x(p,m); ordinary
+  Δx^n = x(p′,m) − x(p′,m′); endowment Δx^w = x(p′,m″) − x(p′,m); total = sum of the three. Points A, B, D, C in that order.
 - Always show the worked numbers from the problem set/lecture exactly (students check them), and label any invented
   illustrative numbers as "illustrative".
 
@@ -120,9 +126,10 @@ the card or top bar at 1440×860 and at phone width (390px: card becomes a botto
 ## 6. How to add things
 
 **New Micro 1 chapter N**
-1. Copy `micro1/ch8/` to `micro1/chN/`; replace `slides/` with the new steps; update the title/crumb in `index.html` and the imports in `main.js`.
+1. Copy `micro1/ch9/index.html` and `main.js` to `micro1/chN/`; write `slides/` for the new steps (reuse `../../shared/map.js`
+   and `bars.js`); update the title/crumb/step count in `index.html` and the imports in `main.js`.
 2. In `micro1/home.js` `CHAPTERS`, set that chapter `open: true` with `url: 'chN/'`, `title`, `short` (label on the mountain) and `pts` (hover bullets).
-3. In `micro1/index.html`, add an open chip `<a class="chip open" data-ch="N" href="chN/">…` and update the locked chip text (e.g. `Ch. 10–16`).
+3. In `micro1/index.html`, add an open chip `<a class="chip open" data-ch="N" href="chN/">…` and update the locked chip text (e.g. `Ch. 12–16`). Chip titles sit in `<span class="ct">`, hidden on phones.
 4. Update the README tables.
 
 **New Principles chapter**: see "Adding a chapter" in `README.md` (planet entry in `home/home.js`, chip in `index.html`, optional QR in both `finale.js`).

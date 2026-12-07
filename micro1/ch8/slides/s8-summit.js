@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { makeMountain } from '../../shared/mountain.js';
-import { label } from '../map.js';
+import { label } from '../../shared/map.js';
 
 export default function create({ go }) {
   const group = new THREE.Group();

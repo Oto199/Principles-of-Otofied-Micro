@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { EffectBars } from '../bars.js';
-import { fmt, sgn } from '../map.js';
+import { EffectBars } from '../../shared/bars.js';
+import { fmt, sgn } from '../../shared/map.js';
 
 // Classify a good from the price change and its effects (course sign convention).
 export function classify(dp, IE, TE) {
