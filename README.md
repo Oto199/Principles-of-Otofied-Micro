@@ -10,7 +10,7 @@ The home page is a small 3D solar system. Hover over a planet to see what the ch
 |---|---|---|---|
 | 8 | Externalities | [`ch8/`](ch8/) | [/ch8/](https://microbyoto.me/ch8/) (quiz: [/ch8/quiz.html](https://microbyoto.me/ch8/quiz.html)) |
 | 9 | International Trade & Trade Restrictions | [`ch9/`](ch9/) | [/ch9/](https://microbyoto.me/ch9/) |
-| 10 | Coming soon | | |
+| 10 | 🔒 | | |
 | 11 | Coming soon | | |
 
 ## Micro 1 (intermediate microeconomics)
@@ -20,12 +20,12 @@ A second course lives at **https://microbyoto.me/micro1/**: the *Utility Mountai
 | Chapter | Topic | Folder | Link |
 |---|---|---|---|
 | 8 | The Slutsky Equation (Varian ch. 8, Lecture 7, Problem set 7) | [`micro1/ch8/`](micro1/ch8/) | [/micro1/ch8/](https://microbyoto.me/micro1/ch8/) |
-| 9 | Coming soon | | |
-| 10 | Coming soon | | |
-| 12 | Coming soon | | |
-| 14 | Coming soon | | |
-| 15 | Coming soon | | |
-| 16 | Coming soon | | |
+| 9 | 🔒 | | |
+| 10 | 🔒 | | |
+| 12 | 🔒 | | |
+| 14 | 🔒 | | |
+| 15 | 🔒 | | |
+| 16 | 🔒 | | |
 
 ## Exercise PDFs
 

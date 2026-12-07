@@ -112,7 +112,7 @@ function setHover(camp, ev) {
       card.className = 'card' + (c.open ? '' : ' soon');
       card.innerHTML = c.open
         ? `<div class="n">Chapter ${c.ch} · open</div><h3>${c.title}</h3><ul>${c.pts.map((p) => `<li>${p}</li>`).join('')}</ul><span class="go">Click to climb →</span>`
-        : `<div class="n">Chapter ${c.ch}</div><h3>Coming soon</h3><p>This camp is still being set up. Check back later in the semester.</p><span class="go">🔒 Locked</span>`;
+        : `<div class="n">Chapter ${c.ch}</div><h3>🔒 Locked</h3><p>This camp opens later in the semester.</p>`;
     }
     card.hidden = !camp;
   }
@@ -153,14 +153,14 @@ more.addEventListener('mouseenter', () => { chipHover = locked; });
 more.addEventListener('mouseleave', () => { chipHover = null; });
 more.addEventListener('click', () => {
   locked.forEach((q, i) => gsap.fromTo(q.tent.rotation, { z: 0 }, { keyframes: [{ z: 0.3 }, { z: -0.25 }, { z: 0.12 }, { z: 0 }], duration: 0.5, delay: i * 0.08 }));
-  say(`🏕️ Camps ${locked.map((q) => q.c.ch).join(', ')} are still being set up. Coming soon!`);
+  say(`🔒 Ch. ${locked.map((q) => q.c.ch).join(", ")}: locked for now`);
 });
 function choose(camp) {
   if (flying) return;
   const c = camp.c;
   if (!c.open) {
     gsap.fromTo(camp.tent.rotation, { z: 0 }, { keyframes: [{ z: 0.3 }, { z: -0.25 }, { z: 0.15 }, { z: -0.08 }, { z: 0 }], duration: 0.6, ease: 'power1.out' });
-    say(`🏕️ Camp ${c.ch} is still being set up. Coming soon!`);
+    say(`🔒 Ch. ${c.ch}: locked for now`);
     return;
   }
   flying = true; setHover(null);
