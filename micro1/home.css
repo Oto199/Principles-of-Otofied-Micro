@@ -64,7 +64,7 @@ a { color: inherit; }
 .ico { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.1); font-size: 12px; }
 .ico.fb { background: #1877f2; color: #fff; font-weight: 800; font-size: 13px; }
 
-.toast { position: fixed; left: 50%; bottom: 90px; transform: translate(-50%, 20px); z-index: 12; opacity: 0; pointer-events: none;
+.toast { position: fixed; left: 50%; bottom: 90px; max-width: calc(100vw - 32px); width: max-content; text-align: center; transform: translate(-50%, 20px); z-index: 12; opacity: 0; pointer-events: none;
   padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; color: #1c1917; background: var(--amber); box-shadow: 0 10px 30px rgba(0,0,0,.4);
   transition: opacity .25s, transform .25s; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -78,7 +78,6 @@ body.picking #scene { cursor: pointer; }
   .contact { left: 50%; right: auto; transform: translateX(-50%); bottom: auto; top: 190px; min-width: 0; padding: 8px 12px; display: flex; gap: 12px; align-items: center; }
   .contact-title { display: none; } .contact .row { margin: 0; }
   .card { display: none; }
-  .chapters { display: grid; grid-template-columns: 1fr; width: calc(100vw - 24px); }
-  .chip { padding: 7px 8px; font-size: 12px; }
-  .chip { justify-content: center; }
+  .chapters { flex-wrap: nowrap; gap: 4px; padding: 4px; bottom: 12px; }
+  .chip { padding: 7px 10px; font-size: 12px; gap: 6px; }
 }

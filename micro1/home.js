@@ -8,7 +8,7 @@ import { makeMountain } from './shared/mountain.js';
 const gsap = window.gsap;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CHAPTERS = [
-  { ch: 8, t: 0.13, open: true, url: 'ch8/', title: 'The Slutsky Equation',
+  { ch: 8, t: 0.13, open: true, url: 'ch8/', title: 'The Slutsky Equation', short: 'Slutsky',
     pts: ['Pivot and shift: substitution vs. income effect', 'Normal, inferior and Giffen goods', 'Slutsky vs. Hicks, real-time pricing', 'Every Problem set 7 question'] },
   ...[[9, 0.28], [10, 0.42], [12, 0.55], [14, 0.67], [15, 0.79], [16, 0.9]].map(([ch, t]) => ({ ch, t, open: false })),
 ];
@@ -38,8 +38,15 @@ const at = (x, y, up = 0) => M.toWorld(x, y, M.heightAt(x, y) + up);
 
 // trail from the foot of the mountain to the summit
 const trailPt = (t) => [t + 0.05 * Math.sin(t * 11), t - 0.05 * Math.sin(t * 11)];
-const pts = [];
-for (let i = 0; i <= 260; i++) { const t = -0.16 + 1.14 * i / 260; const [x, y] = trailPt(Math.min(t, 0.985)); pts.push(at(x, y, 0.22)); }
+let peak = [1, 1], best = -1;
+for (let i = 0; i <= 60; i++) for (let j = 0; j <= 60; j++) {
+  const x = 0.8 + 0.3 * i / 60, y = 0.8 + 0.3 * j / 60, h = M.heightAt(x, y);
+  if (h > best) { best = h; peak = [x, y]; }
+}
+const pts = [], T_END = 0.92;
+for (let i = 0; i <= 240; i++) { const t = -0.16 + (T_END + 0.16) * i / 240; const [x, y] = trailPt(t); pts.push(at(x, y, 0.22)); }
+const [ex, ey] = trailPt(T_END);
+for (let i = 1; i <= 40; i++) { const k = i / 40, x = ex + (peak[0] - ex) * k, y = ey + (peak[1] - ey) * k; pts.push(at(x, y, 0.22)); }
 const trail = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 400, 0.09, 6), new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.85 }));
 world.add(trail);
 // little dashes of light walking up the trail
@@ -70,14 +77,14 @@ const camps = CHAPTERS.map((c) => {
   }
   const hit = new THREE.Mesh(new THREE.SphereGeometry(1.6, 8, 6), new THREE.MeshBasicMaterial({ visible: false }));
   hit.position.y = 0.9; g.add(hit);
-  const lab = label(c.open ? `<div class="n">Camp · Ch. ${c.ch}</div><div class="t">${c.title}</div>` : `<div class="t">🔒 ${c.ch}</div>`, 'clabel' + (c.open ? '' : ' soon'));
-  lab.position.y = c.open ? 2.6 : 1.9; g.add(lab);
+  const lab = label(c.open ? `<div class="t">Ch. ${c.ch} · ${c.short}</div>` : `<div class="t">🔒 ${c.ch}</div>`, 'clabel' + (c.open ? '' : ' soon'));
+  lab.position.y = c.open ? 2.3 : 1.9; g.add(lab);
   const camp = { c, g, tent, flag, hit };
   hit.userData.camp = camp;
   return camp;
 });
 // the summit: the highest indifference curve you can reach
-const summit = flagMesh(0xe0f2fe); summit.position.copy(at(1, 1, -0.2)); summit.scale.setScalar(1.15); world.add(summit);
+const summit = flagMesh(0xe0f2fe); summit.position.copy(at(peak[0], peak[1], 0)); summit.scale.setScalar(1.15); world.add(summit);
 const sl = label('<div class="t">summit · max utility</div>', 'clabel peak'); sl.position.y = 3.2; summit.add(sl);
 
 // ---------- sky: stars + gentle snow ----------
@@ -135,7 +142,8 @@ canvas.addEventListener('pointerdown', (ev) => { downAt = [ev.clientX, ev.client
 canvas.addEventListener('pointerup', (ev) => {
   const wasDrag = moved; downAt = null; moved = false;
   if (wasDrag || flying) return;
-  const c = pick(ev); if (c) choose(c);
+  const c = pick(ev); if (c) { choose(c); return; }
+  pokeMountain(ev);
 });
 chips.forEach((chip) => {
   const camp = camps.find((q) => q.c.ch === +chip.dataset.ch);
@@ -183,6 +191,61 @@ addEventListener('pageshow', (e) => {
 });
 if (matchMedia('(pointer: coarse)').matches) document.querySelector('.sub').textContent = 'Every contour is an indifference curve. Tap a camp to start climbing.';
 
+// ---------- easter egg: poke the mountain too often and it avalanches ----------
+const NB = 260, balls = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.28, 1), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.9 }), NB);
+balls.count = 0; world.add(balls);
+const B = Array.from({ length: NB }, () => ({ x: 0, y: 0, vx: 0, vy: 0, s: 1, life: 0 }));
+let heat = 0, boom = null, rumble = 0;
+const HEAT_MAX = 6;
+function pokeMountain(ev) {
+  if (boom || flying) return;
+  ray.setFromCamera(mouse.set((ev.clientX / innerWidth) * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1), camera);
+  if (!ray.intersectObject(M.mesh)[0]) return;
+  heat += 1; rumble = Math.min(1, rumble + 0.35);
+  if (heat === 3) say('🏔️ *rumble*… the mountain is getting annoyed');
+  if (heat >= HEAT_MAX) avalanche();
+}
+function avalanche() {
+  heat = 0; rumble = 1.6;
+  say('❄️ AVALANCHE! Diminishing marginal utility of clicking 📉');
+  B.forEach((b) => {
+    const r = Math.sqrt(Math.random()) * 0.32, a = Math.random() * Math.PI * 2;
+    b.x = peak[0] - 0.12 + Math.cos(a) * r; b.y = peak[1] - 0.12 + Math.sin(a) * r; b.vx = 0; b.vy = 0;
+    b.s = 0.5 + Math.random() * 1.3; b.life = -Math.random() * 1.2;          // staggered start
+  });
+  balls.count = NB;
+  boom = { t: 0 };
+  gsap.to(M.material.uniforms.uSnow, { value: 0, duration: 1.6, ease: 'power2.in' });
+}
+const m4b = new THREE.Matrix4(), qb = new THREE.Quaternion(), sb = new THREE.Vector3(), pb = new THREE.Vector3();
+function updateBoom(dt) {
+  heat = Math.max(0, heat - dt * 0.7);
+  if (!boom) return;
+  boom.t += dt;
+  const e = 0.004; let alive = 0;
+  B.forEach((b, i) => {
+    b.life += dt;
+    if (b.life < 0) { m4b.makeScale(0, 0, 0); balls.setMatrixAt(i, m4b); alive++; return; }
+    const gx = (M.heightAt(b.x + e, b.y) - M.heightAt(b.x - e, b.y)) / (2 * e);
+    const gy = (M.heightAt(b.x, b.y + e) - M.heightAt(b.x, b.y - e)) / (2 * e);
+    b.vx = (b.vx - gx * 0.0009 - 0.00035) * 0.985; b.vy = (b.vy - gy * 0.0009 - 0.00035) * 0.985;   // downhill, drifting toward the viewer
+    b.x += b.vx * dt * 60; b.y += b.vy * dt * 60;
+    if (b.x < -0.2 || b.y < -0.2 || b.x > 1.15 || b.y > 1.15) b.life = Math.max(b.life, 4.2);   // left the map: fade out
+    b.s *= 1 + dt * 0.25;                                                     // snowballs grow as they roll
+    const fade = Math.max(0, 1 - Math.max(0, b.life - 3) / 1.2);
+    if (fade > 0) alive++;
+    const sc = b.s * fade;
+    pb.copy(at(b.x, b.y, 0.2 * sc)); qb.setFromAxisAngle(sb.set(b.vy, 0, -b.vx).normalize(), b.life * 8);
+    balls.setMatrixAt(i, m4b.compose(pb, qb, sb.set(sc, sc, sc)));
+  });
+  balls.instanceMatrix.needsUpdate = true;
+  if (!alive) {
+    boom = null; balls.count = 0;
+    gsap.to(M.material.uniforms.uSnow, { value: 1, duration: 3, ease: 'power1.out' });
+    say('🌨️ …and the snow grows back. Utility restored.');
+  }
+}
+
 const mail = document.getElementById('mail');
 const addr = ['otar.kantidze', 'iset.ge'].join('@');
 mail.textContent = addr; mail.href = 'mailto:' + addr;
@@ -201,6 +264,9 @@ const clock = new THREE.Clock(), m4 = new THREE.Matrix4(), curve = trail.geometr
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
   controls.update();
+  updateBoom(dt);
+  rumble = Math.max(0, rumble - dt * 0.9);
+  world.position.set(rumble ? (Math.random() - 0.5) * 0.25 * rumble : 0, rumble ? (Math.random() - 0.5) * 0.15 * rumble : 0, 0);
   for (let i = 0; i < 6; i++) walkers.setMatrixAt(i, m4.makeTranslation(curve.getPointAt(((t * 0.03) + i / 6) % 1)));
   walkers.instanceMatrix.needsUpdate = true;
   [...camps.map((c) => c.flag), summit].forEach((f, i) => { f.userData.cloth.rotation.y = Math.sin(t * 2.2 + i) * 0.35; });
