@@ -66,3 +66,11 @@ Then open http://localhost:8000/.
 2. In `home/home.js`, change that chapter's `CHAPTERS` entry from `kind: 'soon'` to an open chapter with `title`, `url: 'chN/'`, colours and `topics`.
 3. In `index.html`, change its chip in the chapter bar from a "Coming soon" button to a link.
 4. To give it a QR code on the closing slides, add it to `SITES` in `ch8/src/finale.js` and `ch9/src/finale.js`; the two files are kept identical.
+
+## For contributors and AI assistants
+
+Read [`AGENTS.md`](AGENTS.md): it describes the architecture, conventions, visual style and how to add a chapter.
+
+## License
+
+MIT, see [`LICENSE`](LICENSE). Bundled third-party libraries keep their own licenses.

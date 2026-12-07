@@ -1,0 +1,108 @@
+# Project guide (for any AI assistant or developer continuing this work)
+
+Read this file first. It explains what this repository is, how it is built, and the quality bar the existing work meets,
+so new chapters look and behave like the old ones. Keep it up to date when you change conventions.
+
+## 1. What this is
+
+Interactive 3D slide sites for microeconomics recitations at ISET, built by the TA (Otar Kantidze).
+The TA presents in Georgian; **all on-screen text is English** (students study in English).
+Live at **https://microbyoto.me** (GitHub Pages, repo `Oto199/Principles-of-Otofied-Micro`, branch `main`, root folder, `CNAME` file).
+
+Two courses, each with its own 3D home page and a **course switch** (top-left pill: 🚀 Principles | 🏔️ Micro 1) on both homes:
+
+| Course | Home | World / metaphor | Chapters |
+|---|---|---|---|
+| **Principles of Otofied Micro** (intro micro) | `/` → `index.html`, `home/` | Space: solar system. Sun = stylized star with thin **Demand (blue) / Supply (pink)** Saturn-style rings; planets = chapters | Ch. 8 Externalities (`ch8/`), Ch. 9 International Trade (`ch9/`), Ch. 10, 11 coming soon |
+| **Micro 1** (intermediate, Varian) | `/micro1/` → `micro1/index.html` | **The Utility Mountain**: terrain height = Cobb-Douglas utility, contour lines = indifference curves; chapters = camps on a trail to the summit | Ch. 8 Slutsky Equation (`micro1/ch8/`); locked: 9, 10, 12, 14, 15, 16 |
+
+## 2. Tech stack and rules
+
+- Plain **ES modules + three.js r170 + GSAP 3.12**, no framework. Libraries are vendored in `ch9/vendor/`
+  (`three.module.js`, `OrbitControls.js`, `CSS2DRenderer.js`, `gsap.min.js`, `qrcode.js`). Pages load three via an import map
+  (`{"imports":{"three":"<relative path>/ch9/vendor/three.module.js"}}`) and GSAP as a classic `<script>` (`window.gsap`).
+- **Everything uses relative paths** so it works in a subfolder and on the custom domain. Never use absolute `/...` paths.
+- **No build step** for the homes, `ch9/` and `micro1/`. Exceptions: `ch8/` (Principles) is bundled with esbuild
+  (`cd ch8 && npm run build` writes `index.html` + `quiz.html` from `src/`); `ch9` Tailwind CSS is rebuilt with `npm run build:css`.
+- Labels are HTML via `CSS2DRenderer` (crisp text, KaTeX-free math using `<sub>/<sup>`).
+  Gotcha: when you remove a group that contains `CSS2DObject`s, also call `obj.element.remove()` on each, or the labels stay on screen
+  (see `Diagram.clear()` in `micro1/ch8/map.js`). Hidden ancestors hide labels correctly.
+- Respect `prefers-reduced-motion` (skip fly-in animations, no autorotate).
+- Contact email is assembled at runtime (`['otar.kantidze','iset.ge'].join('@')`) to avoid scrapers. Contact card shows "Oto Kant" (Facebook) + email.
+  Home pages have **no "by Otar Kantidze" byline**; slides have a small "by Otar Kantidze" watermark in the footer.
+
+## 3. Slide-deck architecture (Micro 1 pattern; Principles ch9 is the same idea)
+
+`micro1/ch8/` is the reference implementation for new Micro 1 chapters:
+
+```
+index.html   top bar (back link "Micro 1", crumb, step trail markers, prev/next, Space action button, reset, fullscreen),
+             #card side panel (text + controls), footer with key hints and watermark
+main.js      one scene; slides are laid out along x every SPACING=80 units; camera flies between them (GSAP);
+             only the current slide's group is visible after a flight; keys ← → Space R F 1–8; URL hash = step number;
+             setViewOffset shifts the 3D view right by half the card width on desktop
+map.js       COL palette, fmt/sgn number formatting, Diagram class (3D indifference-map diagram: axes, budget lines,
+             polylines, flags with labels, effect arrows), cd() = Cobb-Douglas Slutsky/Hicks maths, Decomp view
+bars.js      3D effect bars (substitution / income / total)
+slides/sN-*.js  one module per step
+style.css    topographic theme
+```
+
+A slide module exports `default function create({ gsap })` returning:
+`{ group, title, kicker, view: { pos:[x,y,z], target:[x,y,z] }, html, mount(el), enter(), leave(), update?(dt,t,active), space?(), spaceLabel? }`.
+`html` is the card content; `mount` wires its buttons/sliders; `space` is what Space (and the green button) does on that step.
+
+Typical step list for a chapter (what the Slutsky deck does):
+1. Intuition in 3D (the mountain) → 2. core mechanism animated in stages → 3. classification / interpretation →
+4. special cases from the problem set → 5. **calculator** with presets for every problem-set question → 6. comparison
+(e.g. Slutsky vs Hicks) → 7. real-world application → 8. **summit / wrap-up**: map of every problem-set question → the step that solves it, links back to homes.
+
+### Economics conventions (Varian, Lecture/PS numbering from the course)
+- Slutsky: compensated income m′ = p_x′·x* + p_y·y*; Δx^s = x_s − x*; Δx^n = x** − x_s; Δx = Δx^s + Δx^n.
+- Hicks: m_h keeps utility constant. Cobb-Douglas demand x = a·m/p_x.
+- Always show the worked numbers from the problem set/lecture exactly (students check them), and label any invented
+  illustrative numbers as "illustrative".
+
+## 4. Visual identity
+
+| | Principles | Micro 1 |
+|---|---|---|
+| Background | deep space `#060913`, stars | alpine dusk gradient (navy → plum → rose), dark green `#0a1512` in slides with faint contour-line SVG pattern |
+| Accent | cyan `#22d3ee`, violet, amber `#fbbf24`, pink `#f472b6` | mint `#34d399`, amber `#fbbf24`, lavender contour `#c4b5fd` |
+| Type | system sans, heavy bold titles | serif headings (`Iowan Old Style/Palatino/Georgia`), system sans body, monospace numbers |
+| Panels | glass cards, blur | `rgba(11,26,22,.82)` panels with mint hairline borders |
+
+Effect colours (Micro 1): substitution = mint `#34d399`, income = sky `#60a5fa`, total = amber `#fbbf24`, Hicks = pink `#f472b6`,
+old budget = `#e2e8f0`, new budget = amber, pivoted/compensated = mint dashed.
+
+Quality bar: every slide is interactive (buttons, sliders, presets) **and** readable as a static projection; nothing overlaps
+the card or top bar at 1440×860 and at phone width (390px: card becomes a bottom sheet at ≤980px); no console errors.
+
+## 5. Easter eggs (keep one per home, keep them tasteful and econ-themed)
+- Principles home: spam-click the sun → it heats up, explodes into debris, then reforms (`pokeSun`/`explode`/`reform` in `home/home.js`).
+- Micro 1 home: click the mountain → jelly bounce; 6 clicks in 2.5 s → squash flat (shockwave + light ripple), stretch tall
+  (rainbow contours + sparkles), wobble back: "Utility is ordinal…" (`pokeMountain`/`jellyShow` in `micro1/home.js`).
+
+## 6. How to add things
+
+**New Micro 1 chapter N**
+1. Copy `micro1/ch8/` to `micro1/chN/`; replace `slides/` with the new steps; update the title/crumb in `index.html` and the imports in `main.js`.
+2. In `micro1/home.js` `CHAPTERS`, set that chapter `open: true` with `url: 'chN/'`, `title`, `short` (label on the mountain) and `pts` (hover bullets).
+3. In `micro1/index.html`, add an open chip `<a class="chip open" data-ch="N" href="chN/">…` and update the locked chip text (e.g. `Ch. 10–16`).
+4. Update the README tables.
+
+**New Principles chapter**: see "Adding a chapter" in `README.md` (planet entry in `home/home.js`, chip in `index.html`, optional QR in both `finale.js`).
+
+**Materials (PDFs)**: `materials/chN/` and the Materials menu on the Principles home + chapter pages. Micro 1 currently has no PDFs or quiz (TA's choice).
+
+## 7. Run and check
+
+```bash
+python3 -m http.server 8140      # from the repo root, then open http://localhost:8140/ and /micro1/
+```
+Check with a headless browser (Playwright + SwiftShader works: `--use-gl=angle --use-angle=swiftshader`): screenshot every step at
+1440×860 and 390×844, and fail on any `pageerror`.
+
+## 8. Working style the TA expects
+- Ask before big redesigns; small polish can just be done. Explain changes briefly in plain language.
+- Deploy = commit and push to `main` (GitHub Pages rebuilds in ~1 min). Keep commits focused so a change is easy to revert.
