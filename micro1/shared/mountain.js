@@ -44,19 +44,20 @@ export function makeMountain(THREE, {
     uniforms: {
       uLift: { value: 1 }, uStep: { value: contourStep }, uHmax: { value: H }, uSnow: { value: snow ? 1 : 0 },
       uLine: { value: new THREE.Color(lineColor) }, uOpacity: { value: 1 }, uGlow: { value: 0 },
+      uWave: { value: -100 }, uWaveC: { value: new THREE.Vector2() }, uWaveCol: { value: new THREE.Color(0x67e8f9) },
     },
     vertexShader: `
       attribute float aH; attribute float aU; attribute float aIn;
       uniform float uLift;
-      varying float vH; varying float vU; varying float vIn; varying vec3 vN;
+      varying float vH; varying float vU; varying float vIn; varying vec3 vN; varying vec2 vXZ;
       void main(){
-        vH = aH; vU = aU; vIn = aIn; vN = normal;
+        vXZ = position.xz; vH = aH; vU = aU; vIn = aIn; vN = normal;
         vec3 p = position; p.y = aH * uLift;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.);
       }`,
     fragmentShader: `
-      uniform float uLift, uStep, uHmax, uSnow, uOpacity, uGlow; uniform vec3 uLine;
-      varying float vH; varying float vU; varying float vIn; varying vec3 vN;
+      uniform float uLift, uStep, uHmax, uSnow, uOpacity, uGlow, uWave; uniform vec3 uLine, uWaveCol; uniform vec2 uWaveC;
+      varying float vH; varying float vU; varying float vIn; varying vec3 vN; varying vec2 vXZ;
       void main(){
         float t = vH / uHmax;
         vec3 low = vec3(.08,.22,.16), mid = vec3(.22,.40,.22), rock = vec3(.42,.40,.37), snowc = vec3(.92,.95,.98);
@@ -72,6 +73,9 @@ export function makeMountain(THREE, {
         float f = abs(fract(c - .5) - .5) / max(fwidth(c), 1e-4);
         float line = (1. - min(f / (1.2 + 1.6 * uGlow), 1.)) * vIn * step(.02, vU);
         col = mix(col, uLine * (1. + 1.3 * uGlow), line * (.75 + .25 * uGlow));
+        // an expanding ring of light (easter egg on the home page)
+        float d = length(vXZ - uWaveC), ring = exp(-pow((d - uWave) / 1.4, 2.));
+        col += uWaveCol * ring * (.35 + 1.2 * line);
         gl_FragColor = vec4(col, uOpacity);
       }`,
   });

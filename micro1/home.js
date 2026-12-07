@@ -212,21 +212,79 @@ function pokeMountain(ev) {
   gsap.timeline().to(...squash(k, 0.09, 'power2.out')).to(...squash(1, 0.9, 'elastic.out(1.1, 0.28)'));
   if (heat === 3) say('🍮 Hey! The mountain is wobbly…');
 }
+// --- eye candy for the show ---
+const U = M.material.uniforms, LAV = new THREE.Color(0xc4b5fd);
+const peakLocal = M.toWorld(peak[0], peak[1], 0);
+U.uWaveC.value.set(peakLocal.x, peakLocal.z);
+const dotTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+  const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, '#fff'); r.addColorStop(0.35, 'rgba(255,255,255,.8)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
+})();
+// sparkles bursting from the summit
+const NS = 420, spPos = new Float32Array(NS * 3), spCol = new Float32Array(NS * 3), spVel = [];
+const spGeo = new THREE.BufferGeometry();
+spGeo.setAttribute('position', new THREE.BufferAttribute(spPos, 3)); spGeo.setAttribute('color', new THREE.BufferAttribute(spCol, 3));
+const sparks = new THREE.Points(spGeo, new THREE.PointsMaterial({ size: 1.4, map: dotTex, vertexColors: true, transparent: true, opacity: 0,
+  blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false }));
+sparks.frustumCulled = false; scene.add(sparks);
+let sparkT = -1;
+function burst() {
+  const o = summit.getWorldPosition(new THREE.Vector3()), col = new THREE.Color();
+  for (let i = 0; i < NS; i++) {
+    spPos.set([o.x, o.y + 1, o.z], i * 3);
+    const th = Math.random() * Math.PI * 2, up = 0.15 + Math.random() * 0.6, sp = 7 + Math.random() * 9;
+    spVel[i] = new THREE.Vector3(Math.cos(th) * Math.sqrt(1 - up * up * 0.5), up, Math.sin(th) * Math.sqrt(1 - up * up * 0.5)).multiplyScalar(sp);
+    col.setHSL(Math.random(), 0.9, 0.65); spCol.set([col.r, col.g, col.b], i * 3);
+  }
+  spGeo.attributes.color.needsUpdate = true; sparkT = 0;
+}
+function updateSparks(dt) {
+  if (sparkT < 0) return;
+  sparkT += dt;
+  for (let i = 0; i < NS; i++) {
+    const v = spVel[i]; v.y -= 9 * dt; v.multiplyScalar(1 - 0.6 * dt);
+    spPos[i * 3] += v.x * dt; spPos[i * 3 + 1] += v.y * dt; spPos[i * 3 + 2] += v.z * dt;
+  }
+  spGeo.attributes.position.needsUpdate = true;
+  sparks.material.opacity = Math.max(0, 1 - Math.max(0, sparkT - 1.2) / 1.3);
+  if (sparkT > 2.6) { sparkT = -1; sparks.material.opacity = 0; }
+}
+// shockwave ring on the ground
+const shock = new THREE.Mesh(new THREE.RingGeometry(0.92, 1, 96), new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0,
+  side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
+shock.rotation.x = -Math.PI / 2; shock.position.y = 0.3; scene.add(shock);
+function slam() {
+  gsap.fromTo(shock.scale, { x: 1, y: 1 }, { x: 34, y: 34, duration: 1.3, ease: 'power2.out' });
+  gsap.fromTo(shock.material, { opacity: 0.9 }, { opacity: 0, duration: 1.3, ease: 'power1.in' });
+  gsap.fromTo(U.uWave, { value: 0 }, { value: 40, duration: 1.8, ease: 'power1.out' });
+  shake(0.9, 0.5);
+}
+let shakeAmt = 0;
+function shake(a, d) { gsap.fromTo({ v: a }, { v: a }, { v: 0, duration: d, onUpdate() { shakeAmt = this.targets()[0].v; } }); }
+// rainbow indifference curves
+const hue = { h: 0, k: 0 };
+function paintLines() { U.uLine.value.setHSL(hue.h % 1, 0.85, 0.7).lerp(LAV, 1 - hue.k); }
+
 function jellyShow() {
   pokes = []; show = true;
   gsap.killTweensOf(world.scale);
   const prevAuto = controls.autoRotate; controls.autoRotate = false;
-  const tl = gsap.timeline({ onComplete: () => { show = false; controls.autoRotate = prevAuto; } });
+  const tl = gsap.timeline({ onComplete: () => { show = false; controls.autoRotate = prevAuto; U.uLine.value.copy(LAV); } });
   tl.add(() => say('🫓 Squashed flat: now it is just the indifference map.'))
-    .to(...squash(0.04, 0.45, 'power3.in'))
-    .to(glow, { value: 1, duration: 0.3 }, '<0.2')
-    .to({}, { duration: 0.7 })
-    .add(() => say('🗼 Stretched tall: u → u³. Same curves!'))
-    .to(...squash(1.9, 0.55, 'back.out(2)'))
-    .to({}, { duration: 0.6 })
+    .to(...squash(0.04, 0.4, 'power4.in'))
+    .add(slam)
+    .to(U.uGlow, { value: 1, duration: 0.3 }, '<')
+    .to({}, { duration: 0.8 })
+    .add(() => { say('🗼 Stretched tall: u → u³. Same curves!'); gsap.delayedCall(0.3, burst); shake(0.5, 0.4); })
+    .to(...squash(1.65, 0.55, 'back.out(2)'))
+    .to(hue, { k: 1, duration: 0.3 }, '<')
+    .to(hue, { h: 2, duration: 3.2, ease: 'none', onUpdate: paintLines }, '<')
+    .to({}, { duration: 0.5 }, '<0.55')
     .add(() => say('🤷 Utility is ordinal: squash it or stretch it, the indifference curves never move.'))
     .to(...squash(1, 1.8, 'elastic.out(1, 0.25)'))
-    .to(glow, { value: 0, duration: 0.8 }, '<0.6');
+    .to(hue, { k: 0, duration: 1.2, onUpdate: paintLines }, '<0.8')
+    .to(U.uGlow, { value: 0, duration: 0.8 }, '<0.3');
 }
 
 const mail = document.getElementById('mail');
@@ -247,6 +305,7 @@ const clock = new THREE.Clock(), m4 = new THREE.Matrix4(), curve = trail.geometr
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
   controls.update();
+  updateSparks(dt);
   for (let i = 0; i < 6; i++) walkers.setMatrixAt(i, m4.makeTranslation(curve.getPointAt(((t * 0.03) + i / 6) % 1)));
   walkers.instanceMatrix.needsUpdate = true;
   [...camps.map((c) => c.flag), summit].forEach((f, i) => { f.userData.cloth.rotation.y = Math.sin(t * 2.2 + i) * 0.35; });
@@ -257,5 +316,6 @@ renderer.setAnimationLoop(() => {
     for (let i = 0; i < a.count; i++) { let y = a.getY(i) - dt * 1.2; if (y < 0) y += 30; a.setY(i, y); a.setX(i, a.getX(i) + Math.sin(t + i) * dt * 0.2); }
     a.needsUpdate = true;
   }
+  if (shakeAmt) camera.position.add(new THREE.Vector3((Math.random() - 0.5) * shakeAmt, (Math.random() - 0.5) * shakeAmt, 0));
   renderer.render(scene, camera); labels.render(scene, camera);
 });
