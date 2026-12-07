@@ -8,10 +8,9 @@ import { makeMountain } from './shared/mountain.js';
 const gsap = window.gsap;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CHAPTERS = [
-  { ch: 8, t: 0.34, open: true, url: 'ch8/', title: 'The Slutsky Equation',
+  { ch: 8, t: 0.13, open: true, url: 'ch8/', title: 'The Slutsky Equation',
     pts: ['Pivot and shift: substitution vs. income effect', 'Normal, inferior and Giffen goods', 'Slutsky vs. Hicks, real-time pricing', 'Every Problem set 7 question'] },
-  { ch: 9, t: 0.6, open: false },
-  { ch: 10, t: 0.82, open: false },
+  ...[[9, 0.28], [10, 0.42], [12, 0.55], [14, 0.67], [15, 0.79], [16, 0.9]].map(([ch, t]) => ({ ch, t, open: false })),
 ];
 
 // ---------- renderer / scene ----------

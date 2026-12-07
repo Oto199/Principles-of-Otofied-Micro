@@ -22,6 +22,10 @@ A second course lives at **https://microbyoto.me/micro1/**: the *Utility Mountai
 | 8 | The Slutsky Equation (Varian ch. 8, Lecture 7, Problem set 7) | [`micro1/ch8/`](micro1/ch8/) | [/micro1/ch8/](https://microbyoto.me/micro1/ch8/) |
 | 9 | Coming soon | | |
 | 10 | Coming soon | | |
+| 12 | Coming soon | | |
+| 14 | Coming soon | | |
+| 15 | Coming soon | | |
+| 16 | Coming soon | | |
 
 ## Exercise PDFs
 

@@ -54,6 +54,7 @@ a { color: inherit; }
 .chip.soon { color: var(--mut); } .chip.soon b { color: #cbd5e1; }
 .chip.soon:hover, .chip.soon.hot { background: rgba(251,191,36,.08); border-color: rgba(251,191,36,.25); }
 .lock, .tent { font-size: 13px; }
+.chip .cs { display: none; }
 
 /* contact */
 .contact { position: fixed; right: 18px; bottom: 18px; z-index: 6; padding: 12px 14px; font-size: 13px; min-width: 210px; }
@@ -77,6 +78,9 @@ body.picking #scene { cursor: pointer; }
   .contact { left: 50%; right: auto; transform: translateX(-50%); bottom: auto; top: 190px; min-width: 0; padding: 8px 12px; display: flex; gap: 12px; align-items: center; }
   .contact-title { display: none; } .contact .row { margin: 0; }
   .card { display: none; }
-  .chapters { display: grid; grid-template-columns: 1fr; width: calc(100vw - 24px); }
+  .chapters { display: grid; grid-template-columns: 1fr 1fr; width: calc(100vw - 24px); }
+  .chip.open { grid-column: 1 / -1; }
+  .chip .cs { display: inline; }
+  .chip { padding: 7px 8px; font-size: 12px; }
   .chip { justify-content: center; }
 }
