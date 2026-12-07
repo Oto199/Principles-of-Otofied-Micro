@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Diagram, COL, icPoints, fmt } from '../../shared/map.js';
-import { C9, sideOf } from '../econ.js';
+import { C9, sideOf } from '../../shared/endow.js';
 
 // Who gains from a price change? U = x1·x2, p2 = 1, p1 = 1 → p1′. The consumer's endowment
 // ω slides along the original budget line x1 + x2 = 100, so the starting choice A = (50, 50)

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { makeMountain } from '../../shared/mountain.js';
 import { Diagram, COL, label, fmt } from '../../shared/map.js';
-import { C9, sideOf } from '../econ.js';
+import { C9, sideOf } from '../../shared/endow.js';
 
 // Lecture 7 consumer with an endowment: U = x1·x2, ω = (80, 20), p2 = 1. The budget fence
 // always runs through the backpack ω, so a price change swings it AROUND ω.

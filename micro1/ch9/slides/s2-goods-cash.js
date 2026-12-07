@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Diagram, COL, icPoints, fmt } from '../../shared/map.js';
-import { C9, DEM } from '../econ.js';
+import { C9, DEM } from '../../shared/endow.js';
 
 // Holding goods vs holding cash when a price changes (PS 8, Problems 1 and 2).
 const EX = {

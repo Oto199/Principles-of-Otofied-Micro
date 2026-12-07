@@ -60,13 +60,14 @@ function dashPieces(P, dash, gap) {
 }
 
 export class Diagram {
-  constructor({ w = 20, d = 20, xMax = 100, yMax = 100, xLabel = 'x', yLabel = 'y', ticks = 5 } = {}) {
-    Object.assign(this, { w, d, xMax, yMax, xLabel, yLabel, ticks });
+  // yMin < 0 lets the diagram show negative values (the x-axis then runs through the middle)
+  constructor({ w = 20, d = 20, xMax = 100, yMax = 100, yMin = 0, xLabel = 'x', yLabel = 'y', ticks = 5 } = {}) {
+    Object.assign(this, { w, d, xMax, yMax, yMin, xLabel, yLabel, ticks });
     this.group = new THREE.Group();
     this.layers = {};
     this.drawAxes();
   }
-  toW(x, y, h = 0) { return new THREE.Vector3(-this.w / 2 + (x / this.xMax) * this.w, h, this.d / 2 - (y / this.yMax) * this.d); }
+  toW(x, y, h = 0) { return new THREE.Vector3(-this.w / 2 + (x / this.xMax) * this.w, h, this.d / 2 - ((y - this.yMin) / (this.yMax - this.yMin)) * this.d); }
   layer(id) {
     if (!this.layers[id]) { const g = new THREE.Group(); this.layers[id] = g; this.group.add(g); }
     return this.layers[id];
@@ -89,8 +90,8 @@ export class Diagram {
     const g = this.layer('axes');
     const axis = basic('#cbd5e1');
     const O = this.toW(0, 0, 0.02);
-    const X = this.toW(this.xMax * 1.06, 0, 0.02), Y = this.toW(0, this.yMax * 1.06, 0.02);
-    g.add(rod(O, X, 0.05, axis), rod(O, Y, 0.05, axis));
+    const X = this.toW(this.xMax * 1.06, 0, 0.02), Y = this.toW(0, this.yMax + (this.yMax - this.yMin) * 0.06, 0.02);
+    g.add(rod(O, X, 0.05, axis), rod(this.toW(0, this.yMin, 0.02), Y, 0.05, axis));
     const cone = (p, dir) => {
       const c = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.55, 14), axis);
       c.position.copy(p); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); g.add(c);
@@ -101,10 +102,12 @@ export class Diagram {
     floor.rotation.x = -Math.PI / 2; floor.position.set(0, -0.01, 0); g.add(floor);
     const grid = [], sx = niceStep(this.xMax, this.ticks), sy = niceStep(this.yMax, this.ticks);
     for (let v = sx; v <= this.xMax + 1e-9; v += sx) {
-      grid.push(this.toW(v, 0, 0.005), this.toW(v, this.yMax, 0.005));
-      const l = label(fmt(v, 2), 'tick'); l.position.copy(this.toW(v, 0, 0)).add(new THREE.Vector3(0, 0, 0.75)); g.add(l);
+      grid.push(this.toW(v, this.yMin, 0.005), this.toW(v, this.yMax, 0.005));
+      const l = label(fmt(v, 2), 'tick'); l.position.copy(this.toW(v, this.yMin, 0)).add(new THREE.Vector3(0, 0, 0.75)); g.add(l);
     }
-    for (let v = sy; v <= this.yMax + 1e-9; v += sy) {
+    const sy0 = niceStep(this.yMax - this.yMin, this.ticks);
+    for (let v = this.yMin < 0 ? -Math.floor(-this.yMin / sy0) * sy0 : sy; v <= this.yMax + 1e-9; v += (this.yMin < 0 ? sy0 : sy)) {
+      if (Math.abs(v) < 1e-9) continue;
       grid.push(this.toW(0, v, 0.005), this.toW(this.xMax, v, 0.005));
       const l = label(fmt(v, 2), 'tick'); l.position.copy(this.toW(0, v, 0)).add(new THREE.Vector3(-0.8, 0, 0)); g.add(l);
     }
@@ -118,7 +121,7 @@ export class Diagram {
   polyline(id, pts, { color = COL.ink, r = 0.07, h = 0.06, dashed = false, opacity = 1, keep = false } = {}) {
     if (!keep) this.clear(id);
     const g = this.layer(id);
-    const P = pts.filter(([x, y]) => x >= -1e-9 && y >= -1e-9 && x <= this.xMax * 1.0001 && y <= this.yMax * 1.0001)
+    const P = pts.filter(([x, y]) => x >= -1e-9 && y >= this.yMin - 1e-9 && x <= this.xMax * 1.0001 && y <= this.yMax * 1.0001)
       .map(([x, y]) => this.toW(x, y, h));
     if (P.length < 2) return g;
     const pieces = dashed ? dashPieces(P, 0.42, 0.28) : [P];

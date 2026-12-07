@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Diagram, COL, fmt, label } from '../../shared/map.js';
-import { C9 } from '../econ.js';
+import { C9 } from '../../shared/endow.js';
 
 // Labor supply: time is the endowment. Left: leisure R vs consumption C (p_c = 1); the budget
 // C = M + w(R̄ − R) swings around the endowment point (R̄, M). Right: the labor supply curve L(w).

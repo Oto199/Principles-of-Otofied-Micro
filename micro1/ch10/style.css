@@ -1,0 +1,17 @@
+/* Ch. 10 additions to the shared slide theme (same as ch9 plus a few) */
+:root { --cyan: #67e8f9; --eie: #fb7185; }
+.c-omega { color: var(--cyan); font-weight: 700; } .c-eie { color: var(--eie); font-weight: 700; } .c-cash { color: var(--sky); font-weight: 700; }
+tr.eie td:last-child { color: var(--eie); } tr.om td:last-child { color: var(--cyan); }
+.k-buy { background: rgba(251,191,36,.18); color: var(--amber); } .k-sell { background: rgba(52,211,153,.18); color: var(--mint); }
+.k-good { background: rgba(52,211,153,.18); color: var(--mint); } .k-bad { background: rgba(251,113,133,.2); color: #fb7185; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 4px 0 8px; }
+.qa { margin: 6px 0 10px; display: grid; gap: 5px; }
+.qa details { border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; background: rgba(255,255,255,.02); font-size: 13px; }
+.qa summary { cursor: pointer; color: var(--ink); font-weight: 600; line-height: 1.4; }
+.qa details p { margin: 6px 0 0; font-size: 13px; }
+.lbl.pack { font-size: 20px; text-shadow: 0 2px 6px #000; }
+.tf { display: grid; gap: 5px; margin: 6px 0 10px; }
+.tf button { text-align: left; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.03); cursor: pointer; font-size: 13px; line-height: 1.4; }
+.tf button b.v { float: right; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 11px; background: rgba(148,163,184,.15); color: var(--mut); }
+.tf button.open.t b.v { background: rgba(52,211,153,.18); color: var(--mint); } .tf button.open.f b.v { background: rgba(251,113,133,.2); color: #fb7185; }
+.tf button span { display: none; color: #cbd5e1; margin-top: 4px; font-size: 12.5px; } .tf button.open span { display: block; }

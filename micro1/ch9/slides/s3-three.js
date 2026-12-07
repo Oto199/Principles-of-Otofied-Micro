@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Diagram, COL, fmt, sgn } from '../../shared/map.js';
-import { C9, DEM, endow, drawEndow } from '../econ.js';
+import { C9, DEM, endow, drawEndow } from '../../shared/endow.js';
 
 // Lecture 7 with an endowment: U = x1·x2, ω = (80, 20), p2 = 1, p1: 1 → p1′.
 export default function create({ gsap }) {

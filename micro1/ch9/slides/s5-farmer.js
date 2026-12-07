@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { EffectBars } from '../../shared/bars.js';
 import { fmt, sgn } from '../../shared/map.js';
-import { DEM, endow, names4, colors4 } from '../econ.js';
+import { DEM, endow, names4, colors4 } from '../../shared/endow.js';
 
 // Producers who sell what they make: the endowment income effect can cancel or reverse
 // the usual response to a price change.

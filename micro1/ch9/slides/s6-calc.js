@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { Diagram, fmt, sgn } from '../../shared/map.js';
 import { EffectBars } from '../../shared/bars.js';
-import { DEM, endow, drawEndow, names4, colors4, sideOf } from '../econ.js';
+import { DEM, endow, drawEndow, names4, colors4, sideOf } from '../../shared/endow.js';
 
 const PRESETS = {
   lecture: { form: 'cd', a: 0.5, w1: 80, w2: 20, p1: 1, p2: 1, p1n: 2, label: 'Lecture 7' },

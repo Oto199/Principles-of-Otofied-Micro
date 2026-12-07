@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Diagram, COL, fmt } from '../../shared/map.js';
-import { C9 } from '../econ.js';
+import { C9 } from '../../shared/endow.js';
 
 // Kinked labor budgets, all with U = C·R and 80 hours (PS 8, Problems 3 and 7).
 // A budget is a list of pieces C = a − s·R on [r0, r1], plus single points.

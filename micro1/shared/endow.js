@@ -1,6 +1,6 @@
-// Ch. 9 economics: demand with an endowment, the three-effect Slutsky decomposition,
+// Endowment economics (Micro 1 Ch. 9, reused in Ch. 10): demand with an endowment, the three-effect Slutsky
 // and the drawing of it on a shared Diagram.
-import { COL, fmt, sgn, icPoints } from '../shared/map.js';
+import { COL, fmt, sgn, icPoints } from './map.js';
 
 // extra colours for this chapter
 export const C9 = { omega: '#67e8f9', eie: '#fb7185', cash: '#60a5fa', buy: '#fbbf24', sell: '#34d399', bad: '#fb7185' };
@@ -31,18 +31,20 @@ export const colors4 = [COL.se, COL.ie, C9.eie, COL.te];
 
 // draw the endowment decomposition for a Cobb-Douglas or 1:1-complements consumer
 // stage 0: start · 1: new price · 2: pivot (SE) · 3: hold cash (ordinary IE) · 4: back to goods (endowment IE)
-export function drawEndow(D, r, { stage = 4, kind = 'cd', a = 0.5, x1 = 'x₁' } = {}) {
+// pLab(p, isNew) labels a budget line (default 'p₁ = …'); wName names the endowment point (default ω)
+export function drawEndow(D, r, { stage = 4, kind = 'cd', a = 0.5, x1 = 'x₁', wName = 'ω',
+  pLab = (p, n) => `p₁${n ? '′' : ''} = ${fmt(p)}` } = {}) {
   const ic = (p, col, o = {}) => {
     if (kind === 'pc') { const v = Math.min(p[0], p[1]); return [[v, D.yMax], [v, v], [D.xMax, v]]; }
     return icPoints(a, p[0] ** a * p[1] ** (1 - a), D.xMax, D.yMax);
   };
   const show = (ids, on) => ids.forEach((id) => D.show(id, on));
-  D.budget('b0', r.p1, r.p2, r.m, { color: COL.old, text: `p₁ = ${fmt(r.p1)}`, at: 0.12 });
+  D.budget('b0', r.p1, r.p2, r.m, { color: COL.old, text: pLab(r.p1, false), at: 0.12 });
   D.polyline('icA', ic(r.A), { color: COL.ic, r: 0.05 });
-  D.flag('fW', r.w1, r.w2, { color: C9.omega, text: `ω (${fmt(r.w1)}, ${fmt(r.w2)})`, h: 2.4 });
+  D.flag('fW', r.w1, r.w2, { color: C9.omega, text: `${wName} (${fmt(r.w1)}, ${fmt(r.w2)})`, h: 2.4 });
   D.flag('fA', ...r.A, { color: COL.old, text: `A (${fmt(r.A[0])}, ${fmt(r.A[1])})`, side: -1 });
   if (stage >= 1) {
-    D.budget('b1', r.p1n, r.p2, r.m2, { color: COL.new, text: `p₁′ = ${fmt(r.p1n)}, m″ = ${fmt(r.m2)}`, at: 0.3 });
+    D.budget('b1', r.p1n, r.p2, r.m2, { color: COL.new, text: `${pLab(r.p1n, true)}, m″ = ${fmt(r.m2)}`, at: 0.3 });
     D.polyline('icC', ic(r.C), { color: COL.icNew, r: 0.04, opacity: 0.7 });
     D.flag('fC', ...r.C, { color: COL.new, text: `C (${fmt(r.C[0])}, ${fmt(r.C[1])})`, h: 2.1 });
     D.arrow('aTE', r.A[0], r.C[0], 3, { color: COL.te, text: `total Δ${x1} = ${sgn(r.TE)}` });
