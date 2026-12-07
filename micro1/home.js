@@ -154,7 +154,7 @@ chips.forEach((chip) => {
 
 const toast = document.getElementById('toast');
 let toastTimer;
-function say(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2400); }
+function say(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2600); }
 const locked = camps.filter((q) => !q.c.open);
 const more = document.getElementById('more');
 more.addEventListener('mouseenter', () => { chipHover = locked; });
@@ -191,59 +191,42 @@ addEventListener('pageshow', (e) => {
 });
 if (matchMedia('(pointer: coarse)').matches) document.querySelector('.sub').textContent = 'Every contour is an indifference curve. Tap a camp to start climbing.';
 
-// ---------- easter egg: poke the mountain too often and it avalanches ----------
-const NB = 260, balls = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.28, 1), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.9 }), NB);
-balls.count = 0; world.add(balls);
-const B = Array.from({ length: NB }, () => ({ x: 0, y: 0, vx: 0, vy: 0, s: 1, life: 0 }));
-let heat = 0, boom = null, rumble = 0;
-const HEAT_MAX = 6;
+// ---------- easter egg: poke the mountain and it turns to jelly ----------
+// Squashing or stretching utility is a monotonic transformation: the indifference curves don't move.
+let pokes = [], show = false;
+const HEAT_MAX = 6, glow = M.material.uniforms.uGlow;
+function squash(y, d, ease, at) {
+  const w = y < 1 ? 1 + (1 - y) * 0.15 : 1 / Math.pow(y, 0.3);   // cartoon squash-and-stretch
+  return [world.scale, { y, x: w, z: w, duration: d, ease }, at];
+}
 function pokeMountain(ev) {
-  if (boom || flying) return;
+  if (show || flying) return;
   ray.setFromCamera(mouse.set((ev.clientX / innerWidth) * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1), camera);
   if (!ray.intersectObject(M.mesh)[0]) return;
-  heat += 1; rumble = Math.min(1, rumble + 0.35);
-  if (heat === 3) say('🏔️ *rumble*… the mountain is getting annoyed');
-  if (heat >= HEAT_MAX) avalanche();
+  const now = performance.now();
+  pokes = pokes.filter((t) => now - t < 2500); pokes.push(now);
+  const heat = pokes.length;
+  if (heat >= HEAT_MAX) { jellyShow(); return; }
+  const k = 0.9 - heat * 0.03;                                  // each poke squishes a little deeper
+  gsap.killTweensOf(world.scale);
+  gsap.timeline().to(...squash(k, 0.09, 'power2.out')).to(...squash(1, 0.9, 'elastic.out(1.1, 0.28)'));
+  if (heat === 3) say('🍮 Hey! The mountain is wobbly…');
 }
-function avalanche() {
-  heat = 0; rumble = 1.6;
-  say('❄️ AVALANCHE! Diminishing marginal utility of clicking 📉');
-  B.forEach((b) => {
-    const r = Math.sqrt(Math.random()) * 0.32, a = Math.random() * Math.PI * 2;
-    b.x = peak[0] - 0.12 + Math.cos(a) * r; b.y = peak[1] - 0.12 + Math.sin(a) * r; b.vx = 0; b.vy = 0;
-    b.s = 0.5 + Math.random() * 1.3; b.life = -Math.random() * 1.2;          // staggered start
-  });
-  balls.count = NB;
-  boom = { t: 0 };
-  gsap.to(M.material.uniforms.uSnow, { value: 0, duration: 1.6, ease: 'power2.in' });
-}
-const m4b = new THREE.Matrix4(), qb = new THREE.Quaternion(), sb = new THREE.Vector3(), pb = new THREE.Vector3();
-function updateBoom(dt) {
-  heat = Math.max(0, heat - dt * 0.7);
-  if (!boom) return;
-  boom.t += dt;
-  const e = 0.004; let alive = 0;
-  B.forEach((b, i) => {
-    b.life += dt;
-    if (b.life < 0) { m4b.makeScale(0, 0, 0); balls.setMatrixAt(i, m4b); alive++; return; }
-    const gx = (M.heightAt(b.x + e, b.y) - M.heightAt(b.x - e, b.y)) / (2 * e);
-    const gy = (M.heightAt(b.x, b.y + e) - M.heightAt(b.x, b.y - e)) / (2 * e);
-    b.vx = (b.vx - gx * 0.0009 - 0.00035) * 0.985; b.vy = (b.vy - gy * 0.0009 - 0.00035) * 0.985;   // downhill, drifting toward the viewer
-    b.x += b.vx * dt * 60; b.y += b.vy * dt * 60;
-    if (b.x < -0.2 || b.y < -0.2 || b.x > 1.15 || b.y > 1.15) b.life = Math.max(b.life, 4.2);   // left the map: fade out
-    b.s *= 1 + dt * 0.25;                                                     // snowballs grow as they roll
-    const fade = Math.max(0, 1 - Math.max(0, b.life - 3) / 1.2);
-    if (fade > 0) alive++;
-    const sc = b.s * fade;
-    pb.copy(at(b.x, b.y, 0.2 * sc)); qb.setFromAxisAngle(sb.set(b.vy, 0, -b.vx).normalize(), b.life * 8);
-    balls.setMatrixAt(i, m4b.compose(pb, qb, sb.set(sc, sc, sc)));
-  });
-  balls.instanceMatrix.needsUpdate = true;
-  if (!alive) {
-    boom = null; balls.count = 0;
-    gsap.to(M.material.uniforms.uSnow, { value: 1, duration: 3, ease: 'power1.out' });
-    say('🌨️ …and the snow grows back. Utility restored.');
-  }
+function jellyShow() {
+  pokes = []; show = true;
+  gsap.killTweensOf(world.scale);
+  const prevAuto = controls.autoRotate; controls.autoRotate = false;
+  const tl = gsap.timeline({ onComplete: () => { show = false; controls.autoRotate = prevAuto; } });
+  tl.add(() => say('🫓 Squashed flat: now it is just the indifference map.'))
+    .to(...squash(0.04, 0.45, 'power3.in'))
+    .to(glow, { value: 1, duration: 0.3 }, '<0.2')
+    .to({}, { duration: 0.7 })
+    .add(() => say('🗼 Stretched tall: u → u³. Same curves!'))
+    .to(...squash(1.9, 0.55, 'back.out(2)'))
+    .to({}, { duration: 0.6 })
+    .add(() => say('🤷 Utility is ordinal: squash it or stretch it, the indifference curves never move.'))
+    .to(...squash(1, 1.8, 'elastic.out(1, 0.25)'))
+    .to(glow, { value: 0, duration: 0.8 }, '<0.6');
 }
 
 const mail = document.getElementById('mail');
@@ -264,9 +247,6 @@ const clock = new THREE.Clock(), m4 = new THREE.Matrix4(), curve = trail.geometr
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
   controls.update();
-  updateBoom(dt);
-  rumble = Math.max(0, rumble - dt * 0.9);
-  world.position.set(rumble ? (Math.random() - 0.5) * 0.25 * rumble : 0, rumble ? (Math.random() - 0.5) * 0.15 * rumble : 0, 0);
   for (let i = 0; i < 6; i++) walkers.setMatrixAt(i, m4.makeTranslation(curve.getPointAt(((t * 0.03) + i / 6) % 1)));
   walkers.instanceMatrix.needsUpdate = true;
   [...camps.map((c) => c.flag), summit].forEach((f, i) => { f.userData.cloth.rotation.y = Math.sin(t * 2.2 + i) * 0.35; });

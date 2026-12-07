@@ -70,8 +70,8 @@ export function makeMountain(THREE, {
         // contour lines = indifference curves (on the clean utility, inside the square only)
         float c = vU / uStep;
         float f = abs(fract(c - .5) - .5) / max(fwidth(c), 1e-4);
-        float line = (1. - min(f / 1.2, 1.)) * vIn * step(.02, vU);
-        col = mix(col, uLine, line * (.75 + .25 * uGlow));
+        float line = (1. - min(f / (1.2 + 1.6 * uGlow), 1.)) * vIn * step(.02, vU);
+        col = mix(col, uLine * (1. + 1.3 * uGlow), line * (.75 + .25 * uGlow));
         gl_FragColor = vec4(col, uOpacity);
       }`,
   });
