@@ -70,8 +70,8 @@ const camps = CHAPTERS.map((c) => {
   }
   const hit = new THREE.Mesh(new THREE.SphereGeometry(1.6, 8, 6), new THREE.MeshBasicMaterial({ visible: false }));
   hit.position.y = 0.9; g.add(hit);
-  const lab = label(c.open ? `<div class="n">Camp · Ch. ${c.ch}</div><div class="t">${c.title}</div>` : `<div class="t">🔒 Ch. ${c.ch} · coming soon</div>`, 'clabel' + (c.open ? '' : ' soon'));
-  lab.position.y = 2.6; g.add(lab);
+  const lab = label(c.open ? `<div class="n">Camp · Ch. ${c.ch}</div><div class="t">${c.title}</div>` : `<div class="t">🔒 ${c.ch}</div>`, 'clabel' + (c.open ? '' : ' soon'));
+  lab.position.y = c.open ? 2.6 : 1.9; g.add(lab);
   const camp = { c, g, tent, flag, hit };
   hit.userData.camp = camp;
   return camp;
@@ -105,6 +105,7 @@ function setHover(camp, ev) {
   if (camp !== hover) {
     hover = camp;
     chips.forEach((ch) => ch.classList.toggle('hot', !!camp && +ch.dataset.ch === camp.c.ch));
+    more.classList.toggle('hot', !!camp && !camp.c.open);
     document.body.classList.toggle('picking', !!camp);
     if (camp) {
       const c = camp.c;
@@ -145,13 +146,21 @@ chips.forEach((chip) => {
 
 const toast = document.getElementById('toast');
 let toastTimer;
+function say(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2400); }
+const locked = camps.filter((q) => !q.c.open);
+const more = document.getElementById('more');
+more.addEventListener('mouseenter', () => { chipHover = locked; });
+more.addEventListener('mouseleave', () => { chipHover = null; });
+more.addEventListener('click', () => {
+  locked.forEach((q, i) => gsap.fromTo(q.tent.rotation, { z: 0 }, { keyframes: [{ z: 0.3 }, { z: -0.25 }, { z: 0.12 }, { z: 0 }], duration: 0.5, delay: i * 0.08 }));
+  say(`🏕️ Camps ${locked.map((q) => q.c.ch).join(', ')} are still being set up. Coming soon!`);
+});
 function choose(camp) {
   if (flying) return;
   const c = camp.c;
   if (!c.open) {
     gsap.fromTo(camp.tent.rotation, { z: 0 }, { keyframes: [{ z: 0.3 }, { z: -0.25 }, { z: 0.15 }, { z: -0.08 }, { z: 0 }], duration: 0.6, ease: 'power1.out' });
-    toast.textContent = `🏕️ Camp ${c.ch} is still being set up. Coming soon!`;
-    toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    say(`🏕️ Camp ${c.ch} is still being set up. Coming soon!`);
     return;
   }
   flying = true; setHover(null);
@@ -196,7 +205,7 @@ renderer.setAnimationLoop(() => {
   walkers.instanceMatrix.needsUpdate = true;
   [...camps.map((c) => c.flag), summit].forEach((f, i) => { f.userData.cloth.rotation.y = Math.sin(t * 2.2 + i) * 0.35; });
   const active = hover || chipHover;
-  camps.forEach((c) => { const s = c === active ? 1.25 : 1; c.g.scale.lerp(new THREE.Vector3(s, s, s), 0.15); });
+  camps.forEach((c) => { const s = c === active || (Array.isArray(active) && active.includes(c)) ? 1.25 : 1; c.g.scale.lerp(new THREE.Vector3(s, s, s), 0.15); });
   if (!reduced) {
     const a = snow.geometry.attributes.position;
     for (let i = 0; i < a.count; i++) { let y = a.getY(i) - dt * 1.2; if (y < 0) y += 30; a.setY(i, y); a.setX(i, a.getX(i) + Math.sin(t + i) * dt * 0.2); }
