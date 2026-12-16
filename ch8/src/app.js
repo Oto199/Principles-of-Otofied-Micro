@@ -675,6 +675,7 @@ let hideT;
 function go(i, instant) {
  i = Math.max(0, Math.min(scenes.length - 1, i)); if (i === cur) return;
  const prev = cur; cur = i;
+ window.trackStep?.(i + 1, sections[i]?.dataset.title);
  scenes[prev]?.leave?.(); scenes[i].enter?.();
  sections.forEach((s, k) => s.classList.toggle('on', k === i));
  thumbs.forEach((t, k) => t.setAttribute('aria-current', k === i));

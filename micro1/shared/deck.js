@@ -63,6 +63,7 @@ export function startDeck(makers) {
     prev?.leave?.();
     current = i;
     const s = slides[i];
+    window.trackStep?.(i + 1, s.title);
     s.group.visible = true;
     document.body.dataset.s = String(i + 1);
     trail.querySelectorAll('.mk').forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); });

@@ -61,6 +61,10 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
 - Labels are HTML via `CSS2DRenderer` (crisp text, KaTeX-free math using `<sub>/<sup>`).
   Gotcha: when you remove a group that contains `CSS2DObject`s, also call `obj.element.remove()` on each, or the labels stay on screen
   (see `Diagram.clear()` in `micro1/shared/map.js`). Hidden ancestors hide labels correctly.
+- **Visitor statistics:** `analytics.js` (repo root) loads Umami Cloud (cookieless) on every page; each page includes it with a
+  relative `<script src=".../analytics.js">` in `<head>`. It sends nothing unless `ID` is set and the host is microbyoto.me.
+  The slide engines (`micro1/shared/deck.js`, `ch9/src/main.js`, `ch8/src/app.js`) call `window.trackStep?.(n, title)` on each
+  step change, giving events like `micro1/ch10 · step 5`. New pages must include the script; new engines must call `trackStep`.
 - Respect `prefers-reduced-motion` (skip fly-in animations, no autorotate).
 - Contact email is assembled at runtime (`['otar.kantidze','iset.ge'].join('@')`) to avoid scrapers. Contact card shows "Oto Kant" (Facebook) + email.
   Home pages have **no "by Otar Kantidze" byline**; slides have a small "by Otar Kantidze" watermark in the footer.

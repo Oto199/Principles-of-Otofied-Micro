@@ -93,6 +93,7 @@ function go(i) {
   i = Math.max(0, Math.min(slides.length - 1, i));
   if (i === current) return;
   const prev = slides[current];
+  window.trackStep?.(i + 1, slides[i].title);
   prev?.leave?.();
   current = i;
   document.body.dataset.slide = String(i + 1);

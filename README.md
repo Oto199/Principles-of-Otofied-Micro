@@ -40,6 +40,7 @@ Exercise statements to project before revealing each answer slide, plus answer k
 
 ```
 index.html        home page (3D chapter planets + contact)
+analytics.js      visitor statistics (Umami Cloud, cookieless): page views + which step people reach
 home/             home page script and styles
 ch8/              Externalities: source in src/, `npm run build` writes index.html and quiz.html
 materials/         exercise PDFs and answer keys, one folder per chapter
