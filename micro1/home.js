@@ -14,7 +14,10 @@ const CHAPTERS = [
     pts: ['Endowments: gross and net demand', 'Three effects: substitution, ordinary and endowment income', 'Who wins: net buyers vs net sellers', 'Labor supply, overtime and welfare kinks', 'Every Problem set 8 question'] },
   { ch: 10, t: 0.42, open: true, url: 'ch10/', title: 'Intertemporal Choice', short: 'Intertemporal',
     pts: ['Present and future value', 'Borrowers, lenders and the interest rate', 'Inflation and the real interest rate', 'What capital markets are worth', 'Every Problem set 9 question'] },
-  ...[[12, 0.55], [14, 0.67], [15, 0.79], [16, 0.9]].map(([ch, t]) => ({ ch, t, open: false })),
+  ...[[12, 0.55]].map(([ch, t]) => ({ ch, t, open: false })),
+  { ch: 14, t: 0.67, open: true, url: 'ch14/', title: "Consumer's Surplus", short: 'Surplus',
+    pts: ['Reservation prices and the area under demand', 'Compensating and equivalent variation', "Producer's surplus and deadweight loss", 'Every Problem set 11 question'] },
+  ...[[15, 0.79], [16, 0.9]].map(([ch, t]) => ({ ch, t, open: false })),
 ];
 
 // ---------- renderer / scene ----------

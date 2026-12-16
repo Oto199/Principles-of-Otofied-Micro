@@ -55,6 +55,9 @@ a { color: inherit; }
 .chip.soon { color: var(--mut); } .chip.soon b { color: #cbd5e1; }
 .chip.soon:hover, .chip.soon.hot { background: rgba(251,191,36,.08); border-color: rgba(251,191,36,.25); }
 .lock, .tent { font-size: 13px; }
+/* never run under the contact card: compact chips on laptop widths, wrap if still too wide */
+@media (min-width: 861px) { .chapters { max-width: calc(100vw - 2 * 262px); } }
+@media (min-width: 861px) and (max-width: 1640px) { .chip { padding: 8px 10px; gap: 6px; font-size: 12.5px; } }
 
 /* contact */
 .contact { position: fixed; right: 18px; bottom: 18px; z-index: 6; padding: 12px 14px; font-size: 13px; min-width: 210px; }

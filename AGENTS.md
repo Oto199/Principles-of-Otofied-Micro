@@ -48,7 +48,7 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
 | Course | Home | World / metaphor | Chapters |
 |---|---|---|---|
 | **Principles of Otofied Micro** (intro micro) | `/` → `index.html`, `home/` | Space: solar system. Sun = stylized star with thin **Demand (blue) / Supply (pink)** Saturn-style rings; planets = chapters | Ch. 8 Externalities (`ch8/`), Ch. 9 International Trade (`ch9/`), Ch. 10, 11 coming soon |
-| **Micro 1** (intermediate, Varian) | `/micro1/` → `micro1/index.html` | **The Utility Mountain**: terrain height = Cobb-Douglas utility, contour lines = indifference curves; chapters = camps on a trail to the summit | Ch. 8 Slutsky Equation (`micro1/ch8/`), Ch. 9 Buying and Selling (`micro1/ch9/`), Ch. 10 Intertemporal Choice (`micro1/ch10/`); locked: 12, 14, 15, 16 |
+| **Micro 1** (intermediate, Varian) | `/micro1/` → `micro1/index.html` | **The Utility Mountain**: terrain height = Cobb-Douglas utility, contour lines = indifference curves; chapters = camps on a trail to the summit | Ch. 8 Slutsky Equation (`micro1/ch8/`), Ch. 9 Buying and Selling (`micro1/ch9/`), Ch. 10 Intertemporal Choice (`micro1/ch10/`), Ch. 14 Consumer's Surplus (`micro1/ch14/`); locked: 12, 15, 16 |
 
 ## 2. Tech stack and rules
 
@@ -90,6 +90,8 @@ chN/main.js       imports the slide modules and calls startDeck([...])
 shared/endow.js   endowment maths (ch9, ch10): endow() = three-effect Slutsky (A, B, D, C), drawEndow() on a Diagram
 chN/slides/sN-*.js one module per step; chapter-only helpers in chN/kit.js (e.g. ch10's interest-rate labels)
 Diagram({ yMin: -k }) shows negative values (e.g. saving < 0); its x-axis then runs through the middle
+ch14/kit.js       slab(D, id, polygon): a filled area (CS, PS, R, T, DWL) raised as a translucent slab with a value label
+view.phone        optional camera { pos, target } used below 700 px wide (ch14 builds it with phoneView(view))
 ```
 
 A slide module exports `default function create({ gsap })` returning:
@@ -108,6 +110,9 @@ Typical step list for a chapter (what the Slutsky deck does):
   Δx^n = x(p′,m) − x(p′,m′); endowment Δx^w = x(p′,m″) − x(p′,m); total = sum of the three. Points A, B, D, C in that order.
 - Intertemporal (ch10): future-value form (1 + r)c₁ + c₂ = (1 + r)m₁ + m₂, so p₁ = 1 + r and the ch9 decomposition applies;
   real rate 1 + ρ = (1 + r)/(1 + π); threshold r* where saving is 0.
+- Consumer's surplus (ch14): ΔCS = R + T (R = rectangle on units still bought, T = units gained/lost). CV at the new prices,
+  EV at the old prices; price rise |EV| < |ΔCS| < |CV|, price fall CV < ΔCS < EV, quasilinear CV = EV = ΔCS.
+  Colours: CS mint, PS sky, R amber, T pink, DWL rose, tax amber, coupon rent violet; CV mint, EV sky.
 - Always show the worked numbers from the problem set/lecture exactly (students check them), and label any invented
   illustrative numbers as "illustrative".
 

@@ -23,7 +23,7 @@ A second course lives at **https://microbyoto.me/micro1/**: the *Utility Mountai
 | 9 | Buying and Selling (Varian ch. 9, Lecture 8, Problem set 8) | [`micro1/ch9/`](micro1/ch9/) | [/micro1/ch9/](https://microbyoto.me/micro1/ch9/) |
 | 10 | Intertemporal Choice (Varian ch. 10, Lecture 9, Problem set 9) | [`micro1/ch10/`](micro1/ch10/) | [/micro1/ch10/](https://microbyoto.me/micro1/ch10/) |
 | 12 | 🔒 | | |
-| 14 | 🔒 | | |
+| 14 | Consumer's Surplus (Varian ch. 14, Lecture 11, Problem set 11) | [`micro1/ch14/`](micro1/ch14/) | [/micro1/ch14/](https://microbyoto.me/micro1/ch14/) |
 | 15 | 🔒 | | |
 | 16 | 🔒 | | |
 
@@ -50,6 +50,7 @@ micro1/shared/    shared by all Micro 1 chapters: deck runner, diagram helpers, 
 micro1/ch8/       Slutsky slides: main.js + slides/ (one module per step), no build step
 micro1/ch9/       Buying and Selling slides: main.js + slides/ (endowment maths in micro1/shared/endow.js)
 micro1/ch10/      Intertemporal Choice slides: main.js, kit.js (interest-rate helpers), slides/
+micro1/ch14/      Consumer's Surplus slides: main.js, kit.js (surplus areas as slabs, welfare maths), slides/
 ```
 
 The home page borrows three.js, OrbitControls, CSS2DRenderer and GSAP from `ch9/vendor/`, so no build step is needed.

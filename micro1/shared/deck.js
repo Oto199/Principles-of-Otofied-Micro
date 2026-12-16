@@ -19,7 +19,7 @@ export function startDeck(makers) {
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 500);
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true; controls.dampingFactor = 0.08;
-  controls.minDistance = 8; controls.maxDistance = 70; controls.maxPolarAngle = Math.PI * 0.49;
+  controls.minDistance = 8; controls.maxDistance = innerWidth < 700 ? 120 : 70; controls.maxPolarAngle = Math.PI * 0.49;
   scene.add(new THREE.HemisphereLight(0xdbeafe, 0x0b1512, 1.4));
   const sun = new THREE.DirectionalLight(0xfff4e0, 1.6); sun.position.set(-20, 30, 20); scene.add(sun);
 
@@ -46,8 +46,9 @@ export function startDeck(makers) {
 
   function flyTo(i, dur = 1.6) {
     const s = slides[i];
-    const pos = s.origin.clone().add(new THREE.Vector3(...s.view.pos));
-    const tgt = s.origin.clone().add(new THREE.Vector3(...s.view.target));
+    const v = (innerWidth < 700 && s.view.phone) || s.view; // optional wider shot for phones
+    const pos = s.origin.clone().add(new THREE.Vector3(...v.pos));
+    const tgt = s.origin.clone().add(new THREE.Vector3(...v.target));
     gsap.killTweensOf(camera.position); gsap.killTweensOf(controls.target);
     controls.enabled = false;
     const mid = camera.position.clone().lerp(pos, 0.5); mid.y += dur > 1.2 ? 10 : 0;

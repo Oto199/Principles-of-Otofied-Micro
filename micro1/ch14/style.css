@@ -1,0 +1,30 @@
+/* Ch. 14 additions to the shared slide theme */
+:root { --cyan: #67e8f9; --eie: #fb7185; }
+.c-omega { color: var(--cyan); font-weight: 700; } .c-eie { color: var(--eie); font-weight: 700; } .c-cash { color: var(--sky); font-weight: 700; }
+tr.eie td:last-child { color: var(--eie); } tr.om td:last-child { color: var(--cyan); }
+.k-buy { background: rgba(251,191,36,.18); color: var(--amber); } .k-sell { background: rgba(52,211,153,.18); color: var(--mint); }
+.k-good { background: rgba(52,211,153,.18); color: var(--mint); } .k-bad { background: rgba(251,113,133,.2); color: #fb7185; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 4px 0 8px; }
+.qa { margin: 6px 0 10px; display: grid; gap: 5px; }
+.qa details { border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; background: rgba(255,255,255,.02); font-size: 13px; }
+.qa summary { cursor: pointer; color: var(--ink); font-weight: 600; line-height: 1.4; }
+.qa details p { margin: 6px 0 0; font-size: 13px; }
+.lbl.pack { font-size: 20px; text-shadow: 0 2px 6px #000; }
+.tf { display: grid; gap: 5px; margin: 6px 0 10px; }
+.tf button { text-align: left; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.03); cursor: pointer; font-size: 13px; line-height: 1.4; }
+.tf button b.v { float: right; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 11px; background: rgba(148,163,184,.15); color: var(--mut); }
+.tf button.open.t b.v { background: rgba(52,211,153,.18); color: var(--mint); } .tf button.open.f b.v { background: rgba(251,113,133,.2); color: #fb7185; }
+.tf button span { display: none; color: #cbd5e1; margin-top: 4px; font-size: 12.5px; } .tf button.open span { display: block; }
+.c-cs { color: #34d399; font-weight: 700; } .c-ps { color: #60a5fa; font-weight: 700; } .c-r { color: #fbbf24; font-weight: 700; }
+.c-t { color: #f472b6; font-weight: 700; } .c-dwl { color: #fb7185; font-weight: 700; } .c-cv { color: #34d399; font-weight: 700; } .c-ev { color: #60a5fa; font-weight: 700; }
+.c-paid { color: #93c5fd; font-weight: 700; } .c-rent { color: #a78bfa; font-weight: 700; }
+.hb { display: grid; gap: 5px; margin: 6px 0 10px; }
+.hb div { display: grid; grid-template-columns: 58px 1fr 52px; gap: 8px; align-items: center; font-size: 12.5px; }
+.hb i { display: block; height: 12px; border-radius: 6px; transition: width .5s; }
+.hb b { font: 600 12.5px ui-monospace, monospace; text-align: right; }
+.chk2 { display: flex; gap: 8px; align-items: center; font-size: 13px; color: #cbd5e1; cursor: pointer; margin: 4px 0 10px; }
+.chk2 input { accent-color: var(--amber); }
+.btns { display: flex; gap: 6px; flex-wrap: wrap; } .btns .btn { margin-bottom: 8px; }
+.btn.ghost { background: rgba(255,255,255,.08); color: var(--ink); }
+.lbl.area { font-size: 12.5px; font-weight: 800; padding: 1px 6px; border-radius: 6px; background: rgba(6,16,14,.6); }
+.lbl.col { font: 700 12px ui-monospace, monospace; }
