@@ -90,6 +90,7 @@ chN/main.js       imports the slide modules and calls startDeck([...])
 shared/endow.js   endowment maths (ch9, ch10): endow() = three-effect Slutsky (A, B, D, C), drawEndow() on a Diagram
 chN/slides/sN-*.js one module per step; chapter-only helpers in chN/kit.js (e.g. ch10's interest-rate labels)
 Diagram({ yMin: -k }) shows negative values (e.g. saving < 0); its x-axis then runs through the middle
+ch14/solutions.js every PS problem and part (a, b, c…) with the worked answer; step 9 lists them, [data-sol=n] buttons jump there
 ch14/kit.js       slab(D, id, polygon): a filled area (CS, PS, R, T, DWL) raised as a translucent slab with a value label
 view.phone        optional camera { pos, target } used below 700 px wide (ch14 builds it with phoneView(view))
 ```

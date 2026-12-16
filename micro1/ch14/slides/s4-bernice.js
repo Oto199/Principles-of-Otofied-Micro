@@ -47,6 +47,7 @@ export default function create() {
     group, title: 'Compensating vs equivalent variation', kicker: 'CV and EV',
     view: phoneView({ pos: [5, 27, 22], target: [1.5, 0, 0.8] }),
     html: `
+      <div><button class="sl" data-sol="2">Full solution: Problem 2 →</button></div>
       <p>Consumer's surplus is exact only without income effects. In general we measure a price change in <b>money</b> two ways:</p>
       <p><span class="c-ev">EV</span>, the <b>equivalent</b> variation: at the <b>old</b> prices, the income change that is as good as the price change.
       <span class="c-cv">CV</span>, the <b>compensating</b> variation: at the <b>new</b> prices, the income change that gets her back to her old utility.</p>

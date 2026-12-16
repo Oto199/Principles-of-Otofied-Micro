@@ -105,6 +105,7 @@ export default function create({ gsap }) {
     group, title: 'Taxes, floors and ceilings', kicker: 'Deadweight loss',
     view: phoneView({ pos: [3, 27, 27], target: [0.5, 0, 2] }),
     html: `
+      <div><button class="sl" data-sol="6">Full solution: Problem 6 →</button></div>
       <p>Every policy here cuts trade below 40. The red wedge is the <span class="c-dwl">deadweight loss</span>: units worth more to buyers than they
       cost sellers, which are no longer traded. The rest of the surplus is only <b>moved</b> between buyers, sellers and the state.</p>
       <div class="seg wrap">${Object.entries(MODES).map(([k, m]) => `<button data-m="${k}">${m.tab}</button>`).join('')}</div>

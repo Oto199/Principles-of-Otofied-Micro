@@ -28,3 +28,21 @@ tr.eie td:last-child { color: var(--eie); } tr.om td:last-child { color: var(--c
 .btn.ghost { background: rgba(255,255,255,.08); color: var(--ink); }
 .lbl.area { font-size: 12.5px; font-weight: 800; padding: 1px 6px; border-radius: 6px; background: rgba(6,16,14,.6); }
 .lbl.col { font: 700 12px ui-monospace, monospace; }
+.sols { display: grid; gap: 6px; margin: 4px 0 12px; }
+.sol { border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.02); }
+.sol[open] { border-color: rgba(52,211,153,.45); background: rgba(52,211,153,.04); }
+.sol summary { cursor: pointer; padding: 9px 11px; display: flex; gap: 8px; align-items: baseline; list-style: none; }
+.sol summary::-webkit-details-marker { display: none; }
+.sol summary::before { content: '▸'; color: var(--mint); } .sol[open] summary::before { content: '▾'; }
+.sol summary b { color: var(--mint); font-size: 13.5px; white-space: nowrap; } .sol summary span { font-size: 13px; color: var(--ink); font-weight: 600; flex: 1; }
+.sol summary i { font-style: normal; font-size: 11px; color: var(--mut); white-space: nowrap; }
+.sol .stmt { margin: 0 11px 8px; font-size: 12.5px; color: var(--mut); }
+.part { display: grid; grid-template-columns: 26px 1fr; gap: 4px; padding: 8px 11px; border-top: 1px solid rgba(255,255,255,.06); }
+.part > b { color: var(--amber); font-size: 13px; }
+.part em { display: block; font-style: normal; font-weight: 600; font-size: 12.5px; color: var(--ink); line-height: 1.4; }
+.part p { margin: 4px 0 2px; font-size: 12.5px; line-height: 1.5; color: #cbd5e1; }
+.part .to { font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--mut); cursor: pointer; }
+.part .to:hover { color: var(--mint); border-color: rgba(52,211,153,.5); }
+.sl { display: inline-block; margin: 2px 6px 8px 0; font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(52,211,153,.45);
+  background: rgba(52,211,153,.08); color: var(--mint); cursor: pointer; font-weight: 600; }
+.sl:hover { background: rgba(52,211,153,.18); }

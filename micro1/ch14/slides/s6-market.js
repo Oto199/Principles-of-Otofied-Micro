@@ -53,6 +53,7 @@ export default function create({ gsap }) {
     group, title: 'From one buyer to a whole market', kicker: 'CS + PS',
     view: phoneView({ pos: [3, 27, 27], target: [0.5, 0, 2] }),
     html: `
+      <div><button class="sl" data-sol="6">Full solution: Problem 6 →</button></div>
       <p>Stack every buyer's reservation price from high to low and you get the market demand curve. Each buyer's surplus is a green step; added up they make
       <b>consumers'</b> surplus (plural: all consumers). Each seller's cost is a step on the supply curve; price minus cost, added up, is
       <span class="c-ps">producers' surplus</span>.</p>

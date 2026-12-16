@@ -71,6 +71,7 @@ export default function create({ gsap }) {
     group, title: 'Three measures, one price change', kicker: 'CV vs ΔCS vs EV',
     view: phoneView({ pos: [1.5, 29, 29], target: [1.2, 0, 1.6] }),
     html: `
+      <div><button class="sl" data-sol="4">Full solution: Problem 4 →</button><button class="sl" data-sol="2">Full solution: Problem 2 →</button><button class="sl" data-sol="1">Full solution: Problem 1 →</button></div>
       <p>Pick a consumer and drag the new price. The bars show the size of the <span class="c-cv">CV</span>, the
       <span class="c-r">ΔCS</span> (the area left of demand) and the <span class="c-ev">EV</span>.</p>
       <div class="seg wrap">${Object.entries(PRE).map(([k, p]) => `<button data-k="${k}">${p.tab}</button>`).join('')}</div>

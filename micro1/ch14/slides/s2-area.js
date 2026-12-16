@@ -76,6 +76,7 @@ export default function create({ gsap }) {
     group, title: 'Surplus is an area', kicker: 'Area under demand',
     view: phoneView({ pos: [3, 27, 27], target: [0.5, 0, 2] }),
     html: `
+      <div><button class="sl" data-sol="1">Full solution: Problem 1 →</button></div>
       <p>With a smooth demand curve, <span class="c-cs">consumer's surplus</span> is the area <b>under the demand curve and above the price</b>.
       When the price rises from p′ to p″, she loses two pieces:</p>
       <p><span class="c-r">R</span>: she pays more on the units she <b>still buys</b>. &nbsp;<span class="c-t">T</span>: she loses the surplus on the units she <b>stops buying</b>.</p>

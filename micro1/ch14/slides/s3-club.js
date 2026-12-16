@@ -49,6 +49,7 @@ export default function create({ gsap }) {
     group, title: 'Is the club worth joining?', kicker: 'Price fall: gain',
     view: phoneView({ pos: [1.5, 29, 29], target: [1.2, 0, 1.6] }),
     html: `
+      <div><button class="sl" data-sol="3">Full solution: Problem 3 →</button></div>
       <p class="head"><b>PS 11, Problem 3:</b> Pablo has U = x + 10y − y²/2, $200 a week, p<sub>x</sub> = 1, p<sub>y</sub> = $5.
       Club members buy y for <b>$1</b>.</p>
       <p>MU<sub>y</sub>/MU<sub>x</sub> = 10 − y = p<sub>y</sub>, so his demand is <b>y = 10 − p<sub>y</sub></b>: 5 units without the club, 9 with it.

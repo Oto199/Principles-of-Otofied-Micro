@@ -94,6 +94,7 @@ export default function create({ gsap }) {
     group, title: 'How much is a concert worth?', kicker: 'Reservation prices',
     view: { pos: [3.5, 11, 20], target: [0.6, 2.6, 0], phone: { pos: [2, 25, 47], target: [0, 3, 0] } },
     html: `
+      <div><button class="sl" data-sol="5">Full solution: Problem 5 →</button></div>
       <p>Tamar's <b>reservation price</b> r<sub>n</sub> is the most she would pay for the n-th concert: r<sub>n</sub> = v(n) − v(n − 1).
       Each column is one concert, as tall as r<sub>n</sub>. She buys every concert worth at least the price.</p>
       <p>The yellow plane is the price. Below it is what she <span class="c-paid">pays</span>; above it is her

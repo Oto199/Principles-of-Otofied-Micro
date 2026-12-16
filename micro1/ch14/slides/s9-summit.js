@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { makeMountain } from '../../shared/mountain.js';
 import { label } from '../../shared/map.js';
 import { phoneView } from '../kit.js';
+import { PS11 } from '../solutions.js';
 
 export default function create({ go }) {
   const group = new THREE.Group();
@@ -16,21 +17,18 @@ export default function create({ go }) {
   const l = label('Ch. 14 Consumer\'s Surplus ✓', 'flag', '#34d399'); l.position.set(0.4, 3.1, 0); flag.add(l);
   const base = cloth.geometry.attributes.position.array.slice();
 
-  const PS = [
-    ['P1', 'Holly\'s earplugs, $50 → $70', 'x = 100 − p; R = 600, T = 200, ΔCS = −800 = Δu; CV = EV = 800', 2],
-    ['P2', 'Bernice, u = min{x, y}', '(4, 4) → (3, 3); EV = $3 (m = 9), CV = $4 (m = 16); ΔCS = 12 ln(4/3) ≈ 3.45', 4],
-    ['P3', 'Pablo\'s club', 'y = 10 − p; pays up to $28 = 20 + 8; at $20 joins, +$8; CV (= EV)', 3],
-    ['P4', 'u = xy, p<sub>y</sub> 2 → 1', '(20, 10) → (20, 20); CV ≈ 11.72 < ΔCS ≈ 13.86 < EV ≈ 16.57', 5],
-    ['P5', 'Tamar\'s concerts', 'r = 12, 9, 6, 3, 1, 0; at $5: 3 concerts, CS 12 (card); at $2: ΔCS = 10 = 9 + 1', 1],
-    ['P6a', 'Honey market', 'p* = 60, Q* = 40; CS = PS = 800, total 1,600', 6],
-    ['P6b–d', 'Tax, floor, ceiling', 'tax 20: 70/50, DWL 100; floor 70: PS 1,050; ceiling 50: p<sub>e</sub> 70, coupon 20', 7],
-  ];
   return {
-    group, title: 'Summit: Problem set 11 map', kicker: 'Wrap-up',
+    group, title: 'Problem set 11: all solutions', kicker: 'PS 11 solutions',
     view: phoneView({ pos: [-8, 20, 30], target: [1, 4.5, -2] }),
     html: `
-      <p>Every problem in <b>Problem set 11</b> and where to see it on these slides:</p>
-      <div class="ps">${PS.map(([n, t, r, s]) => `<button class="psrow" data-go="${s}"><b>${n}</b><span><em>${t}</em>${r}</span><i>step ${s} →</i></button>`).join('')}</div>
+      <p>Every problem and every part, with the worked answer. <b>Tap a problem</b> to open it; "step N" opens the interactive version.</p>
+      <button class="btn ghost" id="s9-all">Open all problems</button>
+      <div class="sols">${PS11.map((P) => `
+        <details class="sol" data-n="${P.n}"><summary><b>Problem ${P.n}</b><span>${P.title}</span><i>(${P.parts.map((q) => q[0]).join(', ')})</i></summary>
+          <p class="stmt">${P.text}</p>
+          ${P.parts.map(([l, q, a, st]) => `<div class="part"><b>(${l})</b><div><em>${q}</em><p>${a}</p>
+            <button class="to" data-step="${st}">step ${st} →</button></div></div>`).join('')}
+        </details>`).join('')}</div>
       <div class="rule"><b>One idea to remember:</b> consumer's surplus is the area under demand and above the price. It measures welfare in dollars
       <b>exactly</b> only without income effects. Otherwise use the <b>CV</b> (new prices) or the <b>EV</b> (old prices), and ΔCS lies between them.</div>
       <div class="links">
@@ -41,7 +39,13 @@ export default function create({ go }) {
     mount(el) {
       const mail = el.querySelector('#s14-mail'); const addr = ['otar.kantidze', 'iset.ge'].join('@');
       mail.textContent = addr; mail.href = 'mailto:' + addr;
-      el.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => go(+b.dataset.go - 1)));
+      el.querySelectorAll('[data-step]').forEach((b) => (b.onclick = () => go(+b.dataset.step - 1)));
+      const all = el.querySelector('#s9-all'), ds = [...el.querySelectorAll('details.sol')];
+      all.onclick = () => { const open = !ds.every((d) => d.open); ds.forEach((d) => (d.open = open)); all.textContent = open ? 'Close all problems' : 'Open all problems'; };
+      // arriving from a "Full solution" link on another step: open that problem
+      const want = window.__ps; window.__ps = null;
+      const d = want && el.querySelector(`details.sol[data-n="${want}"]`);
+      if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ block: 'start', behavior: 'smooth' }), 350); }
     },
     update(dt, t) {
       const p = cloth.geometry.attributes.position;
