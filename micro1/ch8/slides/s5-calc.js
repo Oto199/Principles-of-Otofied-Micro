@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { Diagram, Decomp, cd, fmt, sgn } from '../../shared/map.js';
 import { EffectBars } from '../../shared/bars.js';
 import { classify } from './s3-types.js';
+import { solButtons } from '../../shared/solutions.js';
 
 const PRESETS = {
   lecture: { mode: 'cd', a: 0.5, m: 100, px: 1, py: 1, px2: 2, label: 'Lecture 7', xn: 'x', yn: 'y' },
@@ -80,7 +81,7 @@ export default function create() {
   return {
     group, title: 'Slutsky calculator', kicker: 'Try any numbers',
     view: { pos: [2, 29, 31], target: [0, 0, 3.2] },
-    html: `
+    html: `${solButtons(1, 2)}
       <div class="seg wrap">${Object.entries(PRESETS).map(([k, p]) => `<button data-p="${k}">${p.label}</button>`).join('')}</div>
       <div class="fields" id="s5-cd">
         <div class="hint2">Cobb-Douglas u = x<sup>a</sup>y<sup>1−a</sup></div>

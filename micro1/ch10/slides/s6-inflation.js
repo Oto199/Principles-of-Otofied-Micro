@@ -3,6 +3,7 @@ import { Diagram, COL, fmt } from '../../shared/map.js';
 import { EffectBars } from '../../shared/bars.js';
 import { C9 } from '../../shared/endow.js';
 import { pct } from '../kit.js';
+import { solButtons } from '../../shared/solutions.js';
 
 // Real vs nominal interest rates, and David (PS 9, Problem 3) with perfect-complement utility.
 const ROWS = [0, 0.05, 0.1, 0.2, 1];
@@ -57,7 +58,7 @@ export default function create({ gsap }) {
   return {
     group, title: 'Inflation and the real interest rate', kicker: 'Nominal vs real',
     view: { pos: [2, 28, 31], target: [0, 1, 3] },
-    html: `
+    html: `${solButtons(3)}
       <p>Interest is paid in <b>money</b>, but you care about <b>goods</b>. With inflation π, p₂ = p₁(1 + π), so one unit of c₁ given up buys
       only <b>1 + ρ = (1 + r)/(1 + π)</b> units of c₂. That ρ is the <b>real interest rate</b>.</p>
       <div class="seg"><button data-m="real">Real rate</button><button data-m="david">David (P3)</button></div>

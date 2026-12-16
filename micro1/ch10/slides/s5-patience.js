@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { Diagram, COL, fmt } from '../../shared/map.js';
 import { C9 } from '../../shared/endow.js';
 import { pct, role, nice } from '../kit.js';
+import { solButtons } from '../../shared/solutions.js';
 
 // Patience δ, the threshold rate r* and the supply of saving s(r). Left: the c1–c2 map.
 // Right: saving s = m1 − c1 against r (negative = borrowing).
@@ -95,7 +96,7 @@ export default function create({ gsap }) {
   return {
     group, title: 'Patience and the threshold rate', kicker: 'Who saves, and how much',
     view: { pos: [1, 34, 36], target: [1, 0, 3] },
-    html: `
+    html: `${solButtons(4, 7)}
       <p>The <b>discount factor δ</b> measures patience: how much next year's utility counts today. At the
       <span class="c-omega">threshold rate r*</span> you neither save nor borrow: you consume exactly E. Above r* you lend, below it you borrow.</p>
       <div class="seg wrap">${Object.entries(MODELS).map(([k, m]) => `<button data-k="${k}">${m.tab}</button>`).join('')}</div>

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Diagram, COL, fmt, sgn } from '../../shared/map.js';
+import { solButtons } from '../../shared/solutions.js';
 
 // Corner cases from Problem set 7: cigarettes (P3), Maude's flowers (P6).
 const CASES = {
@@ -77,7 +78,7 @@ export default function create() {
   return {
     group, title: 'Special preferences, extreme answers', kicker: 'Corner cases',
     view: { pos: [2, 29, 31], target: [0, 0, 3.2] },
-    html: `
+    html: `${solButtons(3, 6)}
       <div class="seg wrap">${keys.map((k) => `<button data-k="${k}">${CASES[k].tab}</button>`).join('')}</div>
       <p class="head" id="s4-head"></p>
       <p id="s4-text"></p>

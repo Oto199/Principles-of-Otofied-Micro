@@ -3,6 +3,7 @@ import { makeMountain } from '../../shared/mountain.js';
 import { Diagram, COL, label, fmt } from '../../shared/map.js';
 import { C9 } from '../../shared/endow.js';
 import { pct, pv, fv, role } from '../kit.js';
+import { solButtons } from '../../shared/solutions.js';
 
 // PS 9, Problem 1 (Nickleby): incomes E = (2000, 1100), U = C1^0.6 C2^0.4, r = 10%.
 // The budget fence runs through E with slope −(1 + r): the interest rate swings it AROUND E.
@@ -87,7 +88,7 @@ export default function create({ gsap }) {
   return {
     group, title: 'Two years on one mountain', kicker: 'Consumption over time',
     view: { pos: [16, 25, 34], target: [0, 2.5, 0] },
-    html: `
+    html: `${solButtons(1)}
       <p>The two goods are now <b>consumption this year c₁</b> and <b>next year c₂</b>. Your endowment is your
       <span class="c-omega">income stream E = (m₁, m₂)</span>. At interest rate r you can move money between the years:
       saving $1 now gives $(1 + r) next year.</p>

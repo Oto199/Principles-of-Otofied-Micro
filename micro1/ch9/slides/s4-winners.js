@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Diagram, COL, icPoints, fmt } from '../../shared/map.js';
 import { C9, sideOf } from '../../shared/endow.js';
+import { solButtons } from '../../shared/solutions.js';
 
 // Who gains from a price change? U = x1·x2, p2 = 1, p1 = 1 → p1′. The consumer's endowment
 // ω slides along the original budget line x1 + x2 = 100, so the starting choice A = (50, 50)
@@ -57,7 +58,7 @@ export default function create({ gsap }) {
   return {
     group, title: 'Who wins when a price rises?', kicker: 'Net buyers vs net sellers',
     view: { pos: [2, 30, 32], target: [0, 0, 2.5] },
-    html: `
+    html: `${solButtons(1, 2)}
       <p>Everyone here starts at the same best bundle <b>A = (50, 50)</b>, but they own different <span class="c-omega">backpacks ω</span>
       on the same budget line. Then p₁ changes. Slide ω and watch the verdict.</p>
       <div class="seg small"><button data-p="2">p₁ rises 1 → 2</button><button data-p="0.5">p₁ falls 1 → 0.5</button></div>

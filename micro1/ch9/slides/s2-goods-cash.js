@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Diagram, COL, icPoints, fmt } from '../../shared/map.js';
 import { C9, DEM } from '../../shared/endow.js';
+import { solButtons } from '../../shared/solutions.js';
 
 // Holding goods vs holding cash when a price changes (PS 8, Problems 1 and 2).
 const EX = {
@@ -80,7 +81,7 @@ export default function create({ gsap }) {
   return {
     group, title: 'Holding goods or holding cash?', kicker: 'Same price change, two outcomes',
     view: { pos: [2, 27, 28], target: [0, 0, 1.5] },
-    html: `
+    html: `${solButtons(1, 2)}
       <p>When a price changes, <b>what you are holding</b> matters. If you hold <span class="c-new">goods</span>, their value moves with
       the price and the budget line swings <b>through ω</b>. If you already sold everything for <span class="c-cash">cash</span>,
       your income is frozen and the line swings around an <b>axis</b>, as in Chapter 8.</p>

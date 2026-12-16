@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { EffectBars } from '../../shared/bars.js';
 import { fmt, sgn } from '../../shared/map.js';
+import { solButtons } from '../../shared/solutions.js';
 
 // Classify a good from the price change and its effects (course sign convention).
 export function classify(dp, IE, TE) {
@@ -63,7 +64,7 @@ export default function create({ gsap }) {
   return {
     group, title: 'Normal, inferior or Giffen?', kicker: 'Reading the two effects',
     view: { pos: [0, 12, 25], target: [0, 3, 0] },
-    html: `
+    html: `${solButtons(1, 7)}
       <p>The <span class="c-se">substitution effect</span> always moves demand <b>against</b> the price. The <span class="c-ie">income effect</span>
       depends on the good. Their sum is the <span class="c-te">total change</span>.</p>
       <div class="seg"><button data-m="explore">Explore</button><button data-m="lecture">Lecture</button><button data-m="tekla">Tekla</button><button data-m="agatha">Agatha</button></div>

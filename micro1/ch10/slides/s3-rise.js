@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { Diagram, COL, fmt, sgn, label } from '../../shared/map.js';
 import { C9, DEM, endow, drawEndow } from '../../shared/endow.js';
 import { pct, rLab } from '../kit.js';
+import { solButtons } from '../../shared/solutions.js';
 
 // PS 9, Problem 1 (Nickleby): E = (2000, 1100), U = C1^0.6 C2^0.4, r: 10% → r′.
 // Future-value form: the "price" of c1 is 1 + r, the price of c2 is 1, income m = FV.
@@ -69,7 +70,7 @@ export default function create({ gsap }) {
   return {
     group, title: 'When the interest rate rises', kicker: 'Three effects again',
     view: { pos: [4, 27, 28], target: [1, 0, 3.4] },
-    html: `
+    html: `${solButtons(1)}
       <p>Write the budget in <b>future-value form</b>, (1 + r)c₁ + c₂ = (1 + r)m₁ + m₂: now <b>1 + r is the price of c₁</b>,
       and E is an endowment exactly as in Chapter 9. A higher r has the same three effects.</p>
       <ol class="steps">${STEPS.map(([t, d], i) => `<li class="step"><b>${i}. ${t}</b><span>${d}</span></li>`).join('')}</ol>

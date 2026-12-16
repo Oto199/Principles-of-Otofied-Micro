@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { Diagram, COL, fmt } from '../../shared/map.js';
 import { C9 } from '../../shared/endow.js';
 import { pct } from '../kit.js';
+import { solButtons } from '../../shared/solutions.js';
 
 // Present value as a function of the interest rate: which stream is worth more depends on r.
 const MODES = {
@@ -63,7 +64,7 @@ export default function create({ gsap }) {
   return {
     group, title: 'What is money next year worth today?', kicker: 'Present value',
     view: { pos: [2, 29, 30], target: [0, 0, 1.5] },
-    html: `
+    html: `${solButtons(6)}
       <p>$1 saved today grows to <b>$(1 + r)</b> next year: its <b>future value</b>. So $1 next year is worth only
       <b>1/(1 + r)</b> today: its <b>present value</b>. At 10% that is $0.91, at 20% only $0.83.</p>
       <p>Compare income streams by their PV. The ranking can <b>flip</b> with r: higher rates favour money that comes <b>early</b>.</p>

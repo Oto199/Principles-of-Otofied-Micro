@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Diagram, Decomp, cd, fmt, sgn } from '../../shared/map.js';
+import { solButtons } from '../../shared/solutions.js';
 
 // PS 7, Problem 5 (Charlie): U = xA·xB, bananas on the x-axis, pA = 1, pB 2 → 1, m = 40.
 export default function create({ gsap }) {
@@ -34,7 +35,7 @@ export default function create({ gsap }) {
   return {
     group, title: 'Slutsky vs. Hicks', kicker: 'Two ways to compensate',
     view: { pos: [2, 29, 31], target: [0, 0, 3.2] },
-    html: `
+    html: `${solButtons(2, 3, 4, 5)}
       <p><b>Slutsky</b> <span class="c-comp">pivots around the old bundle A</span>: enough income to buy A again.
       <b>Hicks</b> <span class="c-hicks">rolls the line along A's indifference curve</span>: just enough income to be as happy as before.</p>
       <div class="seg"><button data-v="slutsky">Slutsky</button><button data-v="both">Both</button><button data-v="hicks">Hicks</button></div>

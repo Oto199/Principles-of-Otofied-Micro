@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Diagram, COL, fmt } from '../../shared/map.js';
 import { C9 } from '../../shared/endow.js';
+import { solButtons } from '../../shared/solutions.js';
 
 // Kinked labor budgets, all with U = C·R and 80 hours (PS 8, Problems 3 and 7).
 // A budget is a list of pieces C = a − s·R on [r0, r1], plus single points.
@@ -109,7 +110,7 @@ export default function create() {
   return {
     group, title: 'Kinked budget lines', kicker: 'Overtime and welfare',
     view: { pos: [2, 30, 31], target: [0, 0, 3] },
-    html: `
+    html: `${solButtons(3, 7)}
       <p>Real wage schemes often pay different rates for different hours, so the budget line has a <b>kink</b>. Same rule as always:
       find the highest indifference curve the line touches, and check the corners.</p>
       <div class="seg"><button data-m="overtime">Overtime vs raise</button><button data-m="wendy">Wendy vs Mac (P3)</button><button data-m="george">George (P7)</button></div>

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { Diagram, COL, icPoints, fmt } from '../../shared/map.js';
 import { C9 } from '../../shared/endow.js';
 import { pct, role } from '../kit.js';
+import { solButtons } from '../../shared/solutions.js';
 
 // Who gains when r changes? U = c1^0.6 c2^0.4. Everyone starts at the same plan A = (1800, 1320) on the
 // r = 10% line 1.1c1 + c2 = 3300, but their incomes E differ along that line.
@@ -69,7 +70,7 @@ export default function create({ gsap }) {
   return {
     group, title: 'Lenders vs borrowers', kicker: 'Who wins when r changes',
     view: { pos: [2, 30, 32], target: [0, 0, 2.5] },
-    html: `
+    html: `${solButtons(1, 2)}
       <p>Everyone here picks the same plan <b>A</b> at 10%, but their <span class="c-omega">incomes E</span> differ:
       left of A they are borrowers, right of A lenders. Then the interest rate changes.</p>
       <div class="seg small"><button data-k="1.2">r rises to 20%</button><button data-k="1">r falls to 0%</button></div>

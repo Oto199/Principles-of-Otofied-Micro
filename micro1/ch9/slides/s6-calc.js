@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { Diagram, fmt, sgn } from '../../shared/map.js';
 import { EffectBars } from '../../shared/bars.js';
 import { DEM, endow, drawEndow, names4, colors4, sideOf } from '../../shared/endow.js';
+import { solButtons } from '../../shared/solutions.js';
 
 const PRESETS = {
   lecture: { form: 'cd', a: 0.5, w1: 80, w2: 20, p1: 1, p2: 1, p1n: 2, label: 'Lecture 7' },
@@ -68,7 +69,7 @@ export default function create() {
   return {
     group, title: 'Three-effect calculator', kicker: 'Try any numbers',
     view: { pos: [2, 30, 32], target: [0, 0, 3.6] },
-    html: `
+    html: `${solButtons(6)}
       <div class="seg wrap">${Object.entries(PRESETS).map(([k, p]) => `<button data-p="${k}">${p.label}</button>`).join('')}</div>
       <div class="fields" id="s6-cd"><div class="hint2">Cobb-Douglas u = x₁<sup>a</sup>x₂<sup>1−a</sup></div>${field('a', 'a')}${common2}</div>
       <div class="fields" id="s6-pc"><div class="hint2">Perfect complements 1:1, u = min(x₁, x₂)</div>${common2}</div>

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { Diagram, COL, icPoints, fmt } from '../../shared/map.js';
 import { C9 } from '../../shared/endow.js';
 import { pct, pv, fv } from '../kit.js';
+import { solButtons } from '../../shared/solutions.js';
 
 // What a capital market is worth: the mountain village (PS 9, P5) and Nino's job choice (P6). U = c1^0.6 c2^0.4.
 const a = 0.6, u = (c) => c[0] ** a * c[1] ** (1 - a);
@@ -76,7 +77,7 @@ export default function create({ gsap }) {
   return {
     group, title: 'What capital markets are worth', kicker: 'Borrowing and lending',
     view: { pos: [2, 30, 31], target: [0, 0, 2.5] },
-    html: `
+    html: `${solButtons(5, 6)}
       <p>Being able to borrow and lend at r turns any income stream into one number: its <b>present value</b>.
       Without a market you are stuck with the timing of your income.</p>
       <div class="seg"><button data-m="village">Mountain village (P5)</button><button data-m="nino">Nino's jobs (P6)</button></div>

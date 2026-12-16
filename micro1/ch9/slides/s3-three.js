@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Diagram, COL, fmt, sgn } from '../../shared/map.js';
 import { C9, DEM, endow, drawEndow } from '../../shared/endow.js';
+import { solButtons } from '../../shared/solutions.js';
 
 // Lecture 7 with an endowment: U = x1·x2, ω = (80, 20), p2 = 1, p1: 1 → p1′.
 export default function create({ gsap }) {
@@ -52,7 +53,7 @@ export default function create({ gsap }) {
   return {
     group, title: 'Three effects, not two', kicker: 'Slutsky with an endowment',
     view: { pos: [2, 30, 32], target: [0, 0, 3.6] },
-    html: `
+    html: `${solButtons(1, 2)}
       <p>With an endowment a price change has a <b>third</b> effect: it changes what your backpack is worth.</p>
       <ol class="steps">${STEPS.map(([t, d], i) => `<li class="step"><b>${i}. ${t}</b><span>${d}</span></li>`).join('')}</ol>
       <button class="btn" id="s3-go"><span id="s3-go-l">Next</span> <kbd>Space</kbd></button>

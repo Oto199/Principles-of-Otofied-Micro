@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { makeMountain } from '../../shared/mountain.js';
 import { label } from '../../shared/map.js';
 import { phoneView } from '../kit.js';
-import { PS11 } from '../solutions.js';
+import { PS } from '../solutions.js';
+import { solutionsHTML, wireSolutions } from '../../shared/solutions.js';
 
 export default function create({ go }) {
   const group = new THREE.Group();
@@ -21,14 +22,7 @@ export default function create({ go }) {
     group, title: 'Problem set 11: all solutions', kicker: 'PS 11 solutions',
     view: phoneView({ pos: [-8, 20, 30], target: [1, 4.5, -2] }),
     html: `
-      <p>Every problem and every part, with the worked answer. <b>Tap a problem</b> to open it; "step N" opens the interactive version.</p>
-      <button class="btn ghost" id="s9-all">Open all problems</button>
-      <div class="sols">${PS11.map((P) => `
-        <details class="sol" data-n="${P.n}"><summary><b>Problem ${P.n}</b><span>${P.title}</span><i>(${P.parts.map((q) => q[0]).join(', ')})</i></summary>
-          <p class="stmt">${P.text}</p>
-          ${P.parts.map(([l, q, a, st]) => `<div class="part"><b>(${l})</b><div><em>${q}</em><p>${a}</p>
-            <button class="to" data-step="${st}">step ${st} →</button></div></div>`).join('')}
-        </details>`).join('')}</div>
+      ${solutionsHTML(PS)}
       <div class="rule"><b>One idea to remember:</b> consumer's surplus is the area under demand and above the price. It measures welfare in dollars
       <b>exactly</b> only without income effects. Otherwise use the <b>CV</b> (new prices) or the <b>EV</b> (old prices), and ΔCS lies between them.</div>
       <div class="links">
@@ -39,13 +33,7 @@ export default function create({ go }) {
     mount(el) {
       const mail = el.querySelector('#s14-mail'); const addr = ['otar.kantidze', 'iset.ge'].join('@');
       mail.textContent = addr; mail.href = 'mailto:' + addr;
-      el.querySelectorAll('[data-step]').forEach((b) => (b.onclick = () => go(+b.dataset.step - 1)));
-      const all = el.querySelector('#s9-all'), ds = [...el.querySelectorAll('details.sol')];
-      all.onclick = () => { const open = !ds.every((d) => d.open); ds.forEach((d) => (d.open = open)); all.textContent = open ? 'Close all problems' : 'Open all problems'; };
-      // arriving from a "Full solution" link on another step: open that problem
-      const want = window.__ps; window.__ps = null;
-      const d = want && el.querySelector(`details.sol[data-n="${want}"]`);
-      if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ block: 'start', behavior: 'smooth' }), 350); }
+      wireSolutions(el, go);
     },
     update(dt, t) {
       const p = cloth.geometry.attributes.position;

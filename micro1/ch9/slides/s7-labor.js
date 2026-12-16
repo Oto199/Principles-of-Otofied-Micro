@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Diagram, COL, fmt, label } from '../../shared/map.js';
 import { C9 } from '../../shared/endow.js';
+import { solButtons } from '../../shared/solutions.js';
 
 // Labor supply: time is the endowment. Left: leisure R vs consumption C (p_c = 1); the budget
 // C = M + w(R̄ − R) swings around the endowment point (R̄, M). Right: the labor supply curve L(w).
@@ -133,7 +134,7 @@ export default function create({ gsap }) {
   return {
     group, title: 'Selling your time', kicker: 'Labor supply',
     view: { pos: [1, 34, 36], target: [1, 0, 3] },
-    html: `
+    html: `${solButtons(3, 4, 5, 8)}
       <p>Your endowment is <b>time</b>: R̄ hours. You keep R as leisure and <b>sell</b> the rest, L = R̄ − R, at wage w.
       Budget: <b>p<sub>c</sub>C + wR = M + wR̄</b>. A wage change swings the line around the <span class="c-omega">endowment point</span>.</p>
       <div class="seg wrap">${Object.entries(MODELS).map(([k, m]) => `<button data-k="${k}">${m.tab}</button>`).join('')}</div>

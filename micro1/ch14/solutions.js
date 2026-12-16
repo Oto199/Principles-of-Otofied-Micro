@@ -1,6 +1,6 @@
 // Problem set 11: every problem, every part, with the worked solution and the step that shows it.
 // Each part: [letter, question, answer (html), step]
-export const PS11 = [
+export const PS = [
   {
     n: 1, title: 'Holly\'s earplugs', step: 2,
     text: 'U(x, m) = 100x − x²/2 + m, where x is earplugs and m is money for other goods. Income $10,000.',

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { makeMountain } from '../../shared/mountain.js';
 import { Diagram, COL, label, fmt } from '../../shared/map.js';
 import { C9, sideOf } from '../../shared/endow.js';
+import { solButtons } from '../../shared/solutions.js';
 
 // Lecture 7 consumer with an endowment: U = x1·x2, ω = (80, 20), p2 = 1. The budget fence
 // always runs through the backpack ω, so a price change swings it AROUND ω.
@@ -101,7 +102,7 @@ export default function create({ gsap }) {
   return {
     group, title: 'The trading post', kicker: 'Endowments',
     view: { pos: [16, 25, 34], target: [0, 2.5, 0] },
-    html: `
+    html: `${solButtons(2)}
       <p>Now you don't start with money, you start with <b>stuff</b>: an <span class="c-omega">endowment ω = (ω₁, ω₂)</span>,
       the backpack. Its market value is your income: <b>m = p₁ω₁ + p₂ω₂</b>.</p>
       <p>You can always just consume ω, so the <span class="c-new">budget line</span> always runs <b>through ω</b>.

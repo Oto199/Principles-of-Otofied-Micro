@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { EffectBars } from '../../shared/bars.js';
 import { fmt, sgn } from '../../shared/map.js';
 import { DEM, endow, names4, colors4 } from '../../shared/endow.js';
+import { solButtons } from '../../shared/solutions.js';
 
 // Producers who sell what they make: the endowment income effect can cancel or reverse
 // the usual response to a price change.
@@ -61,7 +62,7 @@ export default function create({ gsap }) {
   return {
     group, title: 'The farmer who drinks his own milk', kicker: 'Perverse-looking demand',
     view: { pos: [0, 12, 26], target: [0, 2.6, 0] },
-    html: `
+    html: `${solButtons(6)}
       <p>For someone who <b>sells</b> what they produce, a price change moves income in the <b>same direction</b> as the price.
       The <span class="c-eie">endowment income effect</span> can cancel, or even beat, the usual effects.</p>
       <div class="seg wrap">${Object.entries(EX).map(([k, e]) => `<button data-e="${k}">${e.tab}</button>`).join('')}</div>
