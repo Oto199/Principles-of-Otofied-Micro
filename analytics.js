@@ -3,7 +3,7 @@
 // Paste the website ID from the Umami dashboard (Settings > Websites > Edit) into ID.
 // Nothing is sent while ID is empty, or anywhere but the live site (localhost, file://, tests).
 (() => {
-  const ID = '';
+  const ID = '43149268-29f0-4360-bbb1-3a372a5feb22';
   const LIVE = location.hostname === 'microbyoto.me';
   if (!ID || !LIVE) { window.track = () => {}; return; }
   const queue = [];
