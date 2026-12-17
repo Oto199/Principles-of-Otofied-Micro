@@ -62,3 +62,40 @@ export function rtPts(q, lo, hi, n = 60) {
 export const money = (v, d = 2) => `$${fmt(v, d)}`;
 // the same camera shot pulled back for phones (deck.js uses view.phone below 700 px)
 export const phoneView = (v, k = 2.3) => ({ ...v, phone: { pos: v.pos.map((p, i) => v.target[i] + (p - v.target[i]) * k), target: v.target } });
+
+// One problem per step: the statement, then every part (a, b, c…) with its working and answer.
+// The open part drives the 3D scene through onPart(i). Space (or "Next part") moves to the next part.
+export function partsUI(P, onPart) {
+  let i = 0, all = false, root = null;
+  const n = P.parts.length;
+  const html = `
+    <p class="head">${P.text}</p>
+    <ol class="pp">${P.parts.map((p, k) => `
+      <li data-pi="${k}"><button class="pp-q"><b>(${p.l})</b><span>${p.q}</span></button>
+        <div class="pp-w"><ol>${p.w.map((x) => `<li>${x}</li>`).join('')}</ol><p class="pp-a">${p.a}</p></div></li>`).join('')}</ol>
+    <div class="btns"><button class="btn" data-pp-next><span></span><kbd>Space</kbd></button><button class="btn ghost" data-pp-all></button></div>`;
+  function paint(scroll) {
+    if (!root) return;
+    root.querySelectorAll('[data-pi]').forEach((li, k) => {
+      li.classList.toggle('on', k === i); li.classList.toggle('done', k < i); li.classList.toggle('open', all || k === i);
+    });
+    root.querySelector('[data-pp-next] span').textContent = i < n - 1 ? `Next: part (${P.parts[i + 1].l})` : 'Back to part (a)';
+    root.querySelector('[data-pp-all]').textContent = all ? 'Show one part at a time' : 'Show all parts';
+    if (scroll) root.querySelector(`[data-pi="${i}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  const go = (k, scroll = true) => { i = k; onPart(i); paint(scroll); };
+  return {
+    html,
+    get i() { return i; },
+    go,
+    next() { go((i + 1) % n); },
+    mount(el) {
+      root = el;
+      el.querySelectorAll('[data-pi] .pp-q').forEach((b, k) => (b.onclick = () => go(k)));
+      el.querySelector('[data-pp-next]').onclick = () => go((i + 1) % n);
+      el.querySelector('[data-pp-all]').onclick = () => { all = !all; paint(false); };
+      paint(false);
+    },
+    leave() { root = null; },
+  };
+}

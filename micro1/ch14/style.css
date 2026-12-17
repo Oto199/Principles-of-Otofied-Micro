@@ -28,3 +28,14 @@ tr.eie td:last-child { color: var(--eie); } tr.om td:last-child { color: var(--c
 .btn.ghost { background: rgba(255,255,255,.08); color: var(--ink); }
 .lbl.area { font-size: 12.5px; font-weight: 800; padding: 1px 6px; border-radius: 6px; background: rgba(6,16,14,.6); }
 .lbl.col { font: 700 12px ui-monospace, monospace; }
+/* one problem per step: parts (a), (b)… with working and answer */
+.pp { list-style: none; padding: 0; margin: 6px 0 8px; display: grid; gap: 6px; }
+.pp > li { border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.02); transition: border-color .25s, background .25s; }
+.pp > li.done { opacity: .8; } .pp > li.on { border-color: rgba(52,211,153,.6); background: rgba(52,211,153,.06); opacity: 1; }
+.pp-q { display: grid; grid-template-columns: 28px 1fr; gap: 4px; width: 100%; text-align: left; background: none; border: 0; padding: 8px 10px; cursor: pointer; color: var(--ink); font-size: 13px; line-height: 1.4; }
+.pp-q b { color: var(--amber); } .pp > li.on .pp-q span { font-weight: 600; }
+.pp-w { display: none; padding: 0 10px 9px 42px; } .pp > li.open .pp-w { display: block; }
+.pp-w ol { margin: 0 0 6px; padding-left: 16px; display: grid; gap: 3px; }
+.pp-w ol li { font-size: 12.5px; line-height: 1.5; color: #cbd5e1; }
+.pp-a { margin: 0; padding: 6px 9px; border-radius: 8px; background: rgba(52,211,153,.1); border-left: 3px solid var(--mint); font-size: 13px; line-height: 1.5; color: var(--ink); }
+.pp-a::before { content: 'Answer: '; color: var(--mint); font-weight: 700; }

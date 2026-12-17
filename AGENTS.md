@@ -92,7 +92,10 @@ chN/slides/sN-*.js one module per step; chapter-only helpers in chN/kit.js (e.g.
 Diagram({ yMin: -k }) shows negative values (e.g. saving < 0); its x-axis then runs through the middle
 chN/solutions.js   every PS problem and part (a, b, c…) with the worked answer, as `export const PS` (Ch. 8, 9, 10, 14)
 shared/solutions.js solutionsHTML(PS) + wireSolutions(el, go) for the last step; solButtons(n…) on a step; enableSolLinks() in main.js
-ch14/kit.js       slab(D, id, polygon): a filled area (CS, PS, R, T, DWL) raised as a translucent slab with a value label
+ch14/kit.js       slab(D, id, polygon): a filled area (CS, PS, R, T, DWL) raised as a translucent slab with a value label;
+                  partsUI(P, onPart): a problem's parts (a, b…) with working + answer; the open part drives the scene, Space = next part
+ch14              Problem set 11 ONLY (the TA's request): steps = Problems 1–6 in order, no lecture/textbook examples or theory-only steps;
+                  ch14/solutions.js holds every part as { l, q, w: [working], a: answer }
 view.phone        optional camera { pos, target } used below 700 px wide (ch14 builds it with phoneView(view))
 ```
 
