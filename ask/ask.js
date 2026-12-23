@@ -3,16 +3,17 @@ import * as THREE from 'three';
 import { beam, gsap, pawn, V } from '../ch12/src/kit.js';
 import { prismMesh } from '../ch12/src/props.js';
 
-const EVENT = { id: 'ps12-dec25', topic: 'Problem set 12 (Ch. 12, Price Discrimination)', start: '2026-12-25T11:00:00+04:00', end: '2026-12-25T12:00:00+04:00', where: '5.2' };
+// end: when the page closes (never shown). calEnd: the length of the calendar entry.
+const EVENT = { id: 'ps12-dec25', topic: 'Problem set 12 (Ch. 12, Price Discrimination)', start: '2026-12-25T11:00:00+04:00', end: '2026-12-25T14:00:00+04:00', calEnd: '2026-12-25T12:00:00+04:00', where: '5.2' };
 const P = '#f472b6', L = '#a78bfa', S = '#38bdf8', T = '#2dd4bf', G = '#fbbf24';
-const ticket = `<div class="ticket"><div class="d">Friday<b>25</b>December</div><div class="t"><b>11:00am – 12:00pm</b>Office hour in 5.2<br>with Otar Kantidze</div></div>`;
+const ticket = `<div class="ticket"><div class="d">Friday<b>25</b>December</div><div class="t"><b>Starts at 11:00am</b>Office hour in 5.2<br>with Otar Kantidze</div></div>`;
 // options: [value stored in the statistics, text, small print, colour]
 const STEPS = [
   { key: 'plan', h: 'What should we do at the office hour?', p: 'A completely free choice.', o: [
     ['PS12', 'Problem set 12', 'The classic.', P], ['PS12 hardest first', 'Problem set 12, hardest first', 'Straight to the long problems, 35–38.', L],
     ['PS12 from the start', 'Problem set 12, from question 1', 'Warm up with the multiple choice.', T], ['PS12 (tried to escape)', 'Anything but Problem set 12', 'Go on, press it.', G]] },
   { key: 'coming', h: 'Will you be able to come?', p: ticket, o: [['yes', 'Yes, see you there', '', T], ['no', 'No, I can’t', '', P], ['idk', 'I don’t know yet', '', G]] },
-  { key: 'length', h: 'How long should we go?', p: 'It is booked for one hour. Tell me if you want less or more.', o: [['45 min', '45 minutes', '', S], ['1 hour', '1 hour', '', T], ['1.5 hours', '1.5 hours', '', L], ['until done', 'Until Problem set 12 gives up', '', P]] },
+  { key: 'length', h: 'How long should we go?', p: 'We start at 11:00am. How much time do you want?', o: [['45 min', '45 minutes', '', S], ['1 hour', '1 hour', '', T], ['1.5 hours', '1.5 hours', '', L], ['until done', 'Until Problem set 12 gives up', '', P]] },
 ];
 const A = {}, N = STEPS.length + 1, $ = (s) => document.querySelector(s), card = $('#card'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mail = ['otar.kantidze', 'iset.ge'].join('@'), KEY = 'ask:' + EVENT.id;
@@ -23,7 +24,7 @@ let k = 0, dodges = 0, voted = !!saved, stored = true;
 const letter = () => { const t = (A.text || '').trim(), n = (A.name || '').trim(); return { su: 'Office hour, December 25: my question', body: `Hi Oto,\n\n${t}${n ? `\n\n${n}` : ''}` }; };
 const gmail = () => { const m = letter(); return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(mail)}&su=${encodeURIComponent(m.su)}&body=${encodeURIComponent(m.body)}`; };
 const stamp = (d) => new Date(d).toISOString().replace(/[-:]|\.\d+/g, '');
-const calendar = () => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Office hour in Principles of Micro - Otar Kantidze')}&dates=${stamp(EVENT.start)}/${stamp(EVENT.end)}&location=${encodeURIComponent(EVENT.where)}&details=${encodeURIComponent(EVENT.topic)}`;
+const calendar = () => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Office hour in Principles of Micro - Otar Kantidze')}&dates=${stamp(EVENT.start)}/${stamp(EVENT.calEnd)}&location=${encodeURIComponent(EVENT.where)}&details=${encodeURIComponent(EVENT.topic + '. Starts at 11:00am, may run longer.')}`;
 
 function put(html) { card.innerHTML = `<div class="in">${html}</div>`; scrollTo(0, 0); if (!still) gsap.from(card.firstChild, { y: 26, opacity: 0, duration: 0.45, ease: 'power2.out' }); }
 const pips = () => `<div class="pips" role="img" aria-label="Question ${k + 1} of ${N}">${Array.from({ length: N }, (_, i) => `<i class="${i <= k ? 'on' : ''}"></i>`).join('')}</div>`;
@@ -101,12 +102,13 @@ try {
   pick = (on) => rays.forEach((x, i) => { x.sel = on < 0 ? 0.75 : i === on ? 1 : 0.22; if (i === on && !still) gsap.fromTo(x, { jump: 1 }, { jump: 0, duration: 0.8, ease: 'bounce.out' }); });
   launch = () => { if (still) return; gsap.fromTo(g.position, { y: g.position.y }, { y: 26, duration: 1.1, ease: 'power3.in', onComplete: () => { g.position.y = -16; gsap.to(g.position, { y: 0, duration: 1.2, ease: 'power3.out' }); } }); warp = 1; gsap.delayedCall(1.6, () => (warp = 0)); };
   const fit = () => {
-    const w = innerWidth, h = innerHeight, wide = w >= 1000; r.setSize(w, h, false); cam.aspect = w / h;
-    const top = h <= 760 ? 0.3 : 0.41, aw = wide ? w - 520 - w * 0.06 : w, ah = wide ? h : h * top - 44;
+    const w = innerWidth, h = innerHeight, wide = w >= 1000; r.setSize(w, h); cam.aspect = w / h;
+    const top = parseFloat(getComputedStyle(card).paddingTop) || h * 0.41, aw = wide ? w - 520 - w * 0.06 : w, ah = wide ? h : top - 44;
     cam.position.z = Math.max((13.5 * h) / aw, (7.6 * h) / ah) / (2 * Math.tan((20 * Math.PI) / 180));
     if (wide) cam.setViewOffset(w, h, (w - aw) / 2, 0, w, h); else cam.setViewOffset(w, h, 0, h / 2 - (44 + ah / 2), w, h); cam.updateProjectionMatrix();
   };
-  addEventListener('resize', fit); fit(); const ck = new THREE.Clock();
+  // phones fire resize when the address bar or keyboard moves: refit only when the width changes there
+  let lw = innerWidth; addEventListener('resize', () => { if (innerWidth === lw && matchMedia('(pointer: coarse)').matches) return; lw = innerWidth; fit(); }); fit(); const ck = new THREE.Clock();
   (function loop() {
     const dt = Math.min(ck.getDelta(), 0.05), t = still ? 0 : ck.elapsedTime; prism.rotation.y = Math.sin(t * 0.5) * 0.35; white.set(1); white.tick(t);
     rays.forEach((x, i) => { x.o += ((x.to ? x.sel ?? 0.75 : 0) - x.o) * Math.min(1, dt * 7); x.b.ends(V(0.1, 0), V(4.4, x.y)).set(x.o, x.grow); x.b.tick(t); x.p.visible = x.o > 0.03 && x.grow > 0.6; x.p.position.set(5, x.y - 0.5 + (x.jump || 0) * 0.9 + Math.sin(t * 1.5 + i) * 0.05, 0); x.p.lit(x.o); });
