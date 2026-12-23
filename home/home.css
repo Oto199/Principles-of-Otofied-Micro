@@ -47,6 +47,9 @@ a { color: inherit; }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
 .lock { font-size: 12px; }
 
+/* five chapters + materials: keep the bar clear of the contact card */
+@media (min-width: 861px) and (max-width: 1480px) { .chapters { left: 18px; transform: none; max-width: calc(100vw - 265px); justify-content: flex-start; } }
+
 /* contact */
 .contact { position: fixed; right: 18px; bottom: 18px; z-index: 6; padding: 12px 14px; font-size: 13px; min-width: 210px; }
 .contact-title { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: #94a3b8; margin-bottom: 8px; }

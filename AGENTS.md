@@ -47,7 +47,7 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
 
 | Course | Home | World / metaphor | Chapters |
 |---|---|---|---|
-| **Principles of Otofied Micro** (intro micro) | `/` → `index.html`, `home/` | Space: solar system. Sun = stylized star with thin **Demand (blue) / Supply (pink)** Saturn-style rings; planets = chapters | Ch. 8 Externalities (`ch8/`), Ch. 9 International Trade (`ch9/`), Ch. 10, 11 coming soon |
+| **Principles of Otofied Micro** (intro micro) | `/` → `index.html`, `home/` | Space: solar system. Sun = stylized star with thin **Demand (blue) / Supply (pink)** Saturn-style rings; planets = chapters | Ch. 8 Externalities (`ch8/`), Ch. 9 International Trade (`ch9/`), Ch. 12 Price Discrimination (`ch12/`); Ch. 10, 11 coming soon |
 | **Micro 1** (intermediate, Varian) | `/micro1/` → `micro1/index.html` | **The Utility Mountain**: terrain height = Cobb-Douglas utility, contour lines = indifference curves; chapters = camps on a trail to the summit | Ch. 8 Slutsky Equation (`micro1/ch8/`), Ch. 9 Buying and Selling (`micro1/ch9/`), Ch. 10 Intertemporal Choice (`micro1/ch10/`), Ch. 14 Consumer's Surplus (`micro1/ch14/`); locked: 12, 15, 16 |
 
 ## 2. Tech stack and rules
@@ -56,14 +56,14 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
   (`three.module.js`, `OrbitControls.js`, `CSS2DRenderer.js`, `gsap.min.js`, `qrcode.js`). Pages load three via an import map
   (`{"imports":{"three":"<relative path>/ch9/vendor/three.module.js"}}`) and GSAP as a classic `<script>` (`window.gsap`).
 - **Everything uses relative paths** so it works in a subfolder and on the custom domain. Never use absolute `/...` paths.
-- **No build step** for the homes, `ch9/` and `micro1/`. Exceptions: `ch8/` (Principles) is bundled with esbuild
+- **No build step** for the homes, `ch9/`, `ch12/` and `micro1/`. Exceptions: `ch8/` (Principles) is bundled with esbuild
   (`cd ch8 && npm run build` writes `index.html` + `quiz.html` from `src/`); `ch9` Tailwind CSS is rebuilt with `npm run build:css`.
 - Labels are HTML via `CSS2DRenderer` (crisp text, KaTeX-free math using `<sub>/<sup>`).
   Gotcha: when you remove a group that contains `CSS2DObject`s, also call `obj.element.remove()` on each, or the labels stay on screen
   (see `Diagram.clear()` in `micro1/shared/map.js`). Hidden ancestors hide labels correctly.
 - **Visitor statistics:** `analytics.js` (repo root) loads Umami Cloud (cookieless) on every page; each page includes it with a
   relative `<script src=".../analytics.js">` in `<head>`. It sends nothing unless `ID` is set and the host is microbyoto.me.
-  The slide engines (`micro1/shared/deck.js`, `ch9/src/main.js`, `ch8/src/app.js`) call `window.trackStep?.(n, title)` on each
+  The slide engines (`micro1/shared/deck.js`, `ch9/src/main.js`, `ch8/src/app.js`, `ch12/src/engine.js`) call `window.trackStep?.(n, title)` on each
   step change, giving events like `micro1/ch10 · step 5`. New pages must include the script; new engines must call `trackStep`.
 - Respect `prefers-reduced-motion` (skip fly-in animations, no autorotate).
 - Contact email is assembled at runtime (`['otar.kantidze','iset.ge'].join('@')`) to avoid scrapers. Contact card shows "Oto Kant" (Facebook) + email.
@@ -120,6 +120,24 @@ Typical step list for a chapter (what the Slutsky deck does):
   Colours: CS mint, PS sky, R amber, T pink, DWL rose, tax amber, coupon rent violet; CV mint, EV sky.
 - Always show the worked numbers from the problem set/lecture exactly (students check them), and label any invented
   illustrative numbers as "illustrative".
+
+### Principles ch12 (the newest Principles engine; start here for a new Principles chapter)
+
+```
+ch12/src/engine.js   startDeck(slides, sections): slides built on first visit, bloom (off on phones and slow machines), camera flights,
+                     view = { dir, target, w, h } → the camera distance is computed so the box fits next to the card on any screen,
+                     beats (Space plays a slide's next stage), "Find a problem" panel, #7 = slide 7, #q20 = question 20
+ch12/src/kit.js      colours, labels, Chart (upright 3D chart: lines, extruded areas, points, price sheets), pawns, tokens, beams, bars
+ch12/src/scenes.js   Markets (P = a − bQ in one or two markets), Stairs (willingness-to-pay staircase), Blocks (separate vs bundle).
+                     Each draws itself from a flat numeric state S, so any stage can be tweened into any other
+ch12/src/props.js    small procedural models and the hologram pedestal
+ch12/src/ui.js       quick questions, quizSlide (multiple choice), problemSlide (parts a, b, c…)
+ch12/src/mcq.js      the 34 multiple-choice questions, word for word; long problems are in slides/problems.js
+ch12/vendor/         three.js r170 bloom passes and RoomEnvironment (their imports are flattened to ./)
+```
+
+- Price discrimination (ch12): less elastic group = pink (pays more), more elastic group = teal (pays less), profit gold,
+  consumer surplus sky, deadweight loss rose, MR lavender. Metaphor: a prism splits one price into many.
 
 ## 4. Visual identity
 

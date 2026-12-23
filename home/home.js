@@ -12,8 +12,11 @@ const CHAPTERS = [
     topics: ['Negative externalities & Pigouvian taxes', 'Positive externalities & subsidies', 'The Coase theorem', 'Tradable pollution permits', 'Live phone quiz'] },
   { ch: 9, title: 'International Trade', url: 'ch9/', c1: 0x818cf8, c2: 0xd946ef, kind: 'trade', r: 11, a0: 0.55, size: 1.4,
     topics: ['World price & gains from trade', 'Tariffs & deadweight loss', 'Tariffs vs. import quotas', 'Arguments against trade', 'Live trade calculator'] },
-  { ch: 10, kind: 'soon', r: 14.5, a0: 4.1, size: 1.15, c1: 0x64748b, c2: 0xfbbf24 },
-  { ch: 11, kind: 'soon', r: 18, a0: 5.6, size: 1.1, c1: 0x64748b, c2: 0xfbbf24 },
+  { ch: 12, title: 'Price Discrimination', url: 'ch12/', c1: 0xf472b6, c2: 0x2dd4bf, kind: 'prism', r: 14.5, a0: 3.85, size: 1.35,
+    topics: ['Two markets, two prices', 'Why arbitrage gets in the way', 'Perfect price discrimination', 'Tying & bundling', 'All 38 practice problems, solved'] },
+  // 10 and 11 share the outer orbit, on opposite sides
+  { ch: 10, kind: 'soon', r: 18, a0: 5.4, size: 1.15, c1: 0x64748b, c2: 0xfbbf24 },
+  { ch: 11, kind: 'soon', r: 18, a0: 5.4 - Math.PI, size: 1.1, c1: 0x64748b, c2: 0xfbbf24 },
 ];
 const hex = (c) => '#' + c.toString(16).padStart(6, '0');
 
@@ -145,6 +148,7 @@ const planets = CHAPTERS.map((c, i) => {
   const open = c.kind !== 'soon';
   const tex = c.kind === 'smoke' ? planetTex('#0e7490', ['#22c55e', '#14b8a6', '#86efac', '#f472b6'], 11)
     : c.kind === 'trade' ? planetTex('#1e3a8a', ['#4f46e5', '#22c55e', '#a78bfa', '#38bdf8'], 29)
+    : c.kind === 'prism' ? planetTex('#6d28d9', ['#f472b6', '#2dd4bf', '#c084fc', '#fbbf24'], 17)
     : planetTex('#334155', ['#475569', '#1e293b', '#64748b'], 47 + i);
   const globe = new THREE.Mesh(new THREE.SphereGeometry(c.size, 48, 32), new THREE.MeshStandardMaterial({
     map: tex, roughness: 0.75, metalness: 0.05, emissive: open ? c.c1 : 0x000000, emissiveIntensity: open ? 0.12 : 0,
@@ -162,6 +166,7 @@ const planets = CHAPTERS.map((c, i) => {
   const fx = { update() {} };
   if (c.kind === 'smoke') Object.assign(fx, smokeFx(body, c));
   if (c.kind === 'trade') Object.assign(fx, shipFx(body, c));
+  if (c.kind === 'prism') Object.assign(fx, prismFx(body, c));
   if (c.kind === 'soon') Object.assign(fx, scaffoldFx(body, c));
 
   // hit target slightly larger than the planet, easier to click
@@ -217,6 +222,22 @@ function shipFx(body, c) {
     const a = t * 0.6;
     ship.position.set(Math.cos(a) * R, 0, Math.sin(a) * R);
     ship.lookAt(route.localToWorld(new THREE.Vector3(Math.cos(a + 0.1) * R, 0, Math.sin(a + 0.1) * R)));
+  } };
+}
+
+function prismFx(body, c) {
+  // a glass prism above the planet: one white beam goes in, a fan of prices comes out
+  const g = new THREE.Group(); g.position.y = c.size + 0.95; body.add(g);
+  const geo = new THREE.CylinderGeometry(0.62, 0.62, 0.6, 3); geo.rotateX(Math.PI / 2); geo.rotateZ(Math.PI); if (geo.attributes.position.getY(0) < 0) geo.rotateZ(Math.PI);
+  const prism = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xdbeafe, emissive: 0x93c5fd, emissiveIntensity: 0.35, transparent: true, opacity: 0.45, roughness: 0.1, metalness: 0.2 }));
+  prism.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 40), new THREE.LineBasicMaterial({ color: 0xffffff }))); g.add(prism);
+  const ray = (col, a, L) => { const geo2 = new THREE.BoxGeometry(L, 0.055, 0.055); geo2.translate(L / 2, 0, 0); const m = new THREE.Mesh(geo2, new THREE.MeshBasicMaterial({ color: col, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); m.rotation.z = a; g.add(m); return m; };
+  const white = ray(0xffffff, Math.PI + 0.15, 1.9);
+  const fan = [0xf472b6, 0xc084fc, 0x818cf8, 0x38bdf8, 0x2dd4bf].map((col, k) => ray(col, 0.42 - k * 0.21, 1.9));
+  return { update(dt, t) {
+    const u = (t * 0.4) % 1; white.scale.x = Math.min(1, u * 5); white.material.opacity = 0.9;
+    fan.forEach((m, k) => { m.scale.x = Math.max(0.001, Math.min(1, u * 4 - 0.8 - k * 0.12)); m.material.opacity = 0.95 * Math.min(1, (1 - u) * 5); });
+    g.position.y = c.size + 0.95 + Math.sin(t * 1.3) * 0.08;
   } };
 }
 

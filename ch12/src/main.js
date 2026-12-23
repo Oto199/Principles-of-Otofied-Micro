@@ -1,0 +1,6 @@
+import { startDeck } from './engine.js';
+import { FINALE, T } from './slides/theory.js';
+import { QUIZ } from './slides/quiz.js';
+import { PROBLEMS } from './slides/problems.js';
+
+startDeck([...T, ...QUIZ, ...PROBLEMS, FINALE], ['Theory', 'Multiple choice', 'Problems', 'Summary']);
