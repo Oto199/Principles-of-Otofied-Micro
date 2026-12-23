@@ -18,11 +18,10 @@ const A = {}, N = STEPS.length + 1, $ = (s) => document.querySelector(s), card =
 const mail = ['otar.kantidze', 'iset.ge'].join('@'), KEY = 'ask:' + EVENT.id;
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY)); } catch {}
-let k = 0, dodges = 0;
+let k = 0, dodges = 0, voted = !!saved, stored = true;
 
 const letter = () => { const t = (A.text || '').trim(), n = (A.name || '').trim(); return { su: 'Office hour, December 25: my question', body: `Hi Oto,\n\n${t}${n ? `\n\n${n}` : ''}` }; };
 const gmail = () => { const m = letter(); return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(mail)}&su=${encodeURIComponent(m.su)}&body=${encodeURIComponent(m.body)}`; };
-const mailto = () => { const m = letter(); return `mailto:${mail}?subject=${encodeURIComponent(m.su)}&body=${encodeURIComponent(m.body)}`; };
 const stamp = (d) => new Date(d).toISOString().replace(/[-:]|\.\d+/g, '');
 const calendar = () => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Office hour in Principles of Micro - Otar Kantidze')}&dates=${stamp(EVENT.start)}/${stamp(EVENT.end)}&location=${encodeURIComponent(EVENT.where)}&details=${encodeURIComponent(EVENT.topic)}`;
 
@@ -48,26 +47,35 @@ function dodge(b) {
   if (!still) gsap.fromTo(b, { x: dodges % 2 ? 70 : -70, rotation: dodges % 2 ? 7 : -7 }, { x: 0, rotation: 0, duration: 0.9, ease: 'elastic.out(1,.45)' });
   if (dodges === 3) b.click();
 }
+// one event per question; Umami keeps at most 500 characters per field, so long questions are split into parts
+const chunks = (t) => Object.fromEntries((t.match(/[\s\S]{1,450}/g) || []).map((x, i) => [i ? `question ${i + 1}` : 'question', x]));
+// the statistics script can be blocked by an ad blocker: wait for it a little, and tell the student if it is missing
+const ready = async () => { for (let i = 0; i < 12 && !window.umami; i++) await new Promise((f) => setTimeout(f, 250)); return !!window.umami; };
 function last() {
-  put(`${pips()}<h1>Anything else you want us to solve?</h1><p>Write the question or the problem number, and we will do it. You can also leave this empty.</p>
-    <label>Your questions<textarea id="text" placeholder="For example: Problem 36, part (d)">${esc(A.text || '')}</textarea></label><label>Your name (optional)<input id="name" autocomplete="name" value="${esc(A.name || '')}"></label>
-    <div class="row"><button id="back">Back</button><button class="go" id="send">Finish</button></div><p class="quiet">Can’t wait until Friday? <a class="lnk" id="now" target="_blank" rel="noopener">Ask me right now in Gmail</a></p>`);
+  put(`${voted ? '' : pips()}<h1>Anything else you want us to solve?</h1><p>Write the question or the problem number, and we will do it.${voted ? '' : ' You can also leave this empty.'}</p>
+    <label>Your questions<textarea id="text" maxlength="1800" placeholder="For example: Problem 36, part (d)">${esc(A.text || '')}</textarea></label><label>Your name (optional)<input id="name" maxlength="80" autocomplete="name" value="${esc(A.name || '')}"></label>
+    <div class="row"><button id="back">Back</button><button class="go" id="send">${voted ? 'Send' : 'Finish'}</button></div><p class="quiet">Only Oto sees your question. Can’t wait until Friday? <a class="lnk" id="now" target="_blank" rel="noopener">Ask me right now in Gmail</a></p>`);
   fan([P, L, S, T, G], -1);
-  const f = () => { A.text = $('#text').value; A.name = $('#name').value; $('#now').href = gmail(); }; f(); $('#text').oninput = $('#name').oninput = f;
-  $('#back').onclick = () => { k--; show(); };
-  $('#send').onclick = () => {
-    // votes only: the written question and the name never go to the statistics
-    for (const s of STEPS) window.track?.(`office hour · ${s.key}: ${A[s.key]}`);
-    try { localStorage.setItem(KEY, JSON.stringify({ coming: A.coming })); } catch {}
-    launch(); done();
+  const f = () => { A.text = $('#text').value; A.name = $('#name').value; $('#now').href = gmail(); if (voted) $('#send').disabled = !A.text.trim(); }; f(); $('#text').oninput = $('#name').oninput = f;
+  $('#back').onclick = () => { if (voted) { A.text = ''; stored = true; return done(); } k--; show(); };
+  $('#send').onclick = async () => {
+    const b = $('#send'), t = A.text.trim(); b.disabled = true; $('#back').disabled = true; b.textContent = 'Sending…'; stored = await ready();
+    if (stored) {
+      if (!voted) for (const s of STEPS) window.track(`office hour · ${s.key}: ${A[s.key]}`);
+      if (t) window.track('office hour · question', { ...chunks(t), name: A.name.trim() || 'anonymous' });
+      voted = true; try { localStorage.setItem(KEY, JSON.stringify({ coming: A.coming })); } catch {}
+      launch();
+    }
+    done(t);
   };
 }
-function done() {
-  const q = (A.text || '').trim(), c = A.coming;
-  put(`<h1>${q ? 'One last tap' : c === 'no' ? 'Votes sent. We will miss you' : 'Votes sent. See you Friday'}</h1><p>${q ? 'Your votes are in. Your question goes by email, so press the button and then <b>Send</b>.' : 'We are doing Problem set 12. What a surprise.'}</p>
-    ${q ? `<a class="btn go" target="_blank" rel="noopener" href="${esc(gmail())}">Send my question in Gmail</a><p class="quiet" style="margin:0 0 14px"><a class="lnk" href="${esc(mailto())}">Use another mail app</a></p>` : ''}${ticket}
-    ${c === 'no' ? '' : `<a class="btn" target="_blank" rel="noopener" href="${calendar()}">Add it to Google Calendar</a>`}<a class="btn" href="../ch12/#22">Practice Problem set 12</a>${q ? '' : `<p class="quiet"><a class="lnk" target="_blank" rel="noopener" href="${esc(gmail())}">Ask me something in Gmail</a></p>`}`);
+function done(sent) {
+  const c = A.coming, fail = !stored;
+  put(`<h1>${fail ? 'That did not go through' : sent ? 'Question sent' : c === 'no' ? 'Votes sent. We will miss you' : 'Votes sent. See you Friday'}</h1><p>${fail ? 'An ad blocker or a weak connection stopped it. Turn the blocker off and try again, or send your question by email.' : sent ? 'We will solve it at the office hour, right after Problem set 12.' : 'We are doing Problem set 12. What a surprise.'}</p>
+    ${fail ? `<button class="btn go" id="again" style="width:100%">Try again</button><a class="btn" target="_blank" rel="noopener" href="${esc(gmail())}">Send it in Gmail</a>` : ''}${ticket}
+    ${fail ? '' : '<button class="btn" id="more" style="width:100%">Ask another question</button>'}${c === 'no' ? '' : `<a class="btn" target="_blank" rel="noopener" href="${calendar()}">Add it to Google Calendar</a>`}${Date.now() < new Date(EVENT.start) ? '' : '<a class="btn" href="../ch12/#22">Practice Problem set 12</a>'}`);
   fan([P, L, S, T, G], -1);
+  if (fail) $('#again').onclick = () => (sent || !voted ? last() : done()); else { A.text = ''; $('#more').onclick = last; }
 }
 
 // ---------- countdown ----------
@@ -108,4 +116,4 @@ try {
 } catch (e) { $('#sky').remove(); }
 
 if (Date.now() > new Date(EVENT.end)) { put(`<h1>This office hour is over</h1><p>You can still ask me by email.</p><a class="btn go" target="_blank" rel="noopener" href="${esc(gmail())}">Ask in Gmail</a><a class="btn" href="../ch12/">Open Chapter 12</a>`); fan([P, L, S, T, G], -1); }
-else if (saved) { A.coming = saved.coming; done(); $('h1').textContent = 'You already voted'; } else show();
+else if (saved) { A.coming = saved.coming; done(); $('h1').textContent = 'You already voted'; $('p').textContent = 'You can still add a question.'; } else show();

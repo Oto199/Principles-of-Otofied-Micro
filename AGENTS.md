@@ -66,7 +66,8 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
   The slide engines (`micro1/shared/deck.js`, `ch9/src/main.js`, `ch8/src/app.js`, `ch12/src/engine.js`) call `window.trackStep?.(n, title)` on each
   step change, giving events like `micro1/ch10 · step 5`. New pages must include the script; new engines must call `trackStep`.
 - **Office-hour form:** `ask/` (one question per screen). For a new office hour edit `EVENT` (with a new `id`), the ticket and `STEPS` in
-  `ask/ask.js`, and the description in `ask/index.html`. Votes are Umami events (`office hour · coming: yes`); names and written questions are never sent there, only by email.
+  `ask/ask.js`, and the description in `ask/index.html`. Votes are Umami events (`office hour · coming: yes`); written questions (and the optional name) are
+  the data of the `office hour · question` event. If Umami is blocked, the page says so and offers Gmail.
 - Respect `prefers-reduced-motion` (skip fly-in animations, no autorotate).
 - Contact email is assembled at runtime (`['otar.kantidze','iset.ge'].join('@')`) to avoid scrapers. Contact card shows "Oto Kant" (Facebook) + email.
   Home pages have **no "by Otar Kantidze" byline**; slides have a small "by Otar Kantidze" watermark in the footer.
@@ -129,6 +130,7 @@ Typical step list for a chapter (what the Slutsky deck does):
 ch12/src/engine.js   startDeck(slides, sections): slides built on first visit, bloom (off on phones and slow machines), camera flights,
                      view = { dir, target, w, h } → the camera distance is computed so the box fits next to the card on any screen,
                      beats (Space plays a slide's next stage), "Find a problem" panel, #7 = slide 7, #q20 = question 20
+ch12/src/lock.js     password screen until 2026-12-25 11:00 Tbilisi time, then loads main.js by itself (a curtain, not real security)
 ch12/src/kit.js      colours, labels, Chart (upright 3D chart: lines, extruded areas, points, price sheets), pawns, tokens, beams, bars
 ch12/src/scenes.js   Markets (P = a − bQ in one or two markets), Stairs (willingness-to-pay staircase), Blocks (separate vs bundle).
                      Each draws itself from a flat numeric state S, so any stage can be tweened into any other

@@ -89,3 +89,9 @@ input[type=range] { width: 100%; accent-color: var(--c, #38bdf8); height: 22px; 
   .ixl { grid-template-columns: 1fr; } .lb .in { font-size: 11.5px; } .tick .in { font-size: 10px; } .area .in { font-size: 11.5px; padding: 1px 5px; } .ctitle .in { font-size: 13px; } .ctitle span { font-size: 10.5px; } .pill .in { font-size: 11px; padding: 1px 5px; } .val .in { font-size: 13px; } .big .in { font-size: 15px; } .name .in { font-size: 11.5px; } .name small { font-size: 10px; } .axis .in { font-size: 10.5px; } .dense .in { font-size: 9.5px !important; } .dense small { display: none; } .ctitle span { line-height: 1.15; } .tot .in { transform: translateY(-13px); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* lock screen (src/lock.js) */
+.locked > :not(#gate) { display: none; }
+#gate { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; background: radial-gradient(circle at 50% 30%, #1b1442, #050814 65%); }
+#gate form { width: min(420px, 100%); padding: 24px; display: grid; gap: 12px; } #gate h1 { margin: 0; font-size: 26px; line-height: 1.15; } #gate p { margin: 0; line-height: 1.5; color: #cfd8e8; } #gate #wrong { color: var(--loss); } #gate #wrong:empty { display: none; } #left { color: #fde68a; font-variant-numeric: tabular-nums; }
+#gate label { font-size: 14px; color: #cfd8e8; } #gate input { display: block; width: 100%; margin-top: 5px; padding: 12px; font: inherit; font-size: 16px; color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 12px; background: rgba(5,8,20,.7); } #gate .next { justify-content: center; } #gate a { color: #7dd3fc; font-size: 14px; }

@@ -43,7 +43,7 @@ Exercise statements to project before revealing each answer slide, plus answer k
 index.html        home page (3D chapter planets + contact)
 analytics.js      visitor statistics (Umami Cloud, cookieless): page views + which step people reach
 home/             home page script and styles
-ask/              office-hour form at /ask/ (not linked from the home page): votes go to Umami events, written questions to email
+ask/              office-hour form at /ask/ (not linked from the home page): votes and written questions are stored as Umami events
 ch8/              Externalities: source in src/, `npm run build` writes index.html and quiz.html
 materials/         exercise PDFs and answer keys, one folder per chapter
 ch9/              International Trade: runs straight from src/, `npm run build:css` rebuilds Tailwind
