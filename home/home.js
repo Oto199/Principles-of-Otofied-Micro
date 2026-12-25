@@ -17,7 +17,7 @@ const CHAPTERS = [
   // 10 and 11 share the outer orbit, on opposite sides
   { ch: 10, kind: 'soon', r: 18, a0: 5.4, size: 1.15, c1: 0x64748b, c2: 0xfbbf24 },
   { ch: 11, title: 'Monopoly', url: 'ch11/', c1: 0xfbbf24, c2: 0x38bdf8, kind: 'crown', r: 18, a0: 5.4 - Math.PI, size: 1.25,
-    topics: ['Theory in four short slides', 'Problem 27: competition or monopoly', 'Problem 32: higher cost, lower demand', 'Problem 34: an inferior good', 'Problem 35: more buyers, lower cost'] },
+    topics: ['Theory in five short slides', 'Problem 27: competition or monopoly', 'Problem 32: higher cost, lower demand', 'Problem 34: an inferior good', 'Problem 35: more buyers, lower cost'] },
 ];
 const hex = (c) => '#' + c.toString(16).padStart(6, '0');
 
