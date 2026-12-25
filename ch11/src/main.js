@@ -1,27 +1,29 @@
-// Chapter 11: problems 27, 32, 34 and 35 of Problem set 11 (wording from the problem set). One slide per problem, one step per Space.
+// Chapter 11: four theory slides (theory.js), then problems 27, 32, 34 and 35 of Problem set 11 (wording from the problem set). One slide per problem, one step per Space.
 // Uses the Ch. 12 engine, chart kit and style sheet; keep the ?v= numbers equal to the ones in ch12/.
 import * as THREE from 'three';
 import { startDeck } from '../../ch12/src/engine.js?v=3';
 import { C, Chart, fmt, gsap, label, usd } from '../../ch12/src/kit.js';
+import { THEORY, dn, qm, up } from './theory.js?v=2';
+import { clearBack, helpButton, helpMenu } from './links.js?v=2';
 
 const FRONT = [-0.1, 0.13, 1], GREY = '#7f8ea8', VIEW = { dir: FRONT, target: [0, 5.9, 0], w: 18.5, h: 17.5 };
 const big = (g, y) => { const l = label('', 'big', C.profit); l.position.set(0, y, 0); g.add(l); return l; };
 
 // scene(ctx) returns { group, show(stage) , extra?(stage), wire?(root) }; stage 0 = question, 1…n = steps, the last step is the result
 function problem({ n, title, q, o, a, s, fin, scene }) {
-  return { sec: 0, mark: n, nums: [n], title: `Problem ${n}: ${title}`, kicker: `Problem ${n}`, create(ctx) {
+  return { sec: 1, mark: n, nums: [n], title: `Problem ${n}: ${title}`, kicker: `Problem ${n}`, create(ctx) {
     const Z = scene(ctx), N = s.length + 1; let k = 0, pick = -1, root = null;
     function draw(fresh) {
       if (!root) return; const done = k === N || pick >= 0;
       const row = (h, i, no, c = '') => `<li class="stp ${c}" ${fresh && i === k - 1 ? '' : 'style="animation:none"'}><i>${no}</i><div>${h}</div></li>`;
-      root.querySelector('#pz').innerHTML = `<p class="stem">${q}</p>
+      root.querySelector('#pz').innerHTML = `<div class="stw"><p class="stem">${q}</p>${helpButton(n)}</div>${helpMenu(n)}
         <div class="opts ${done ? 'done' : ''}">${o.map((t, i) => `<button data-o="${i}" class="${done ? (i === a ? 'ok' : i === pick ? 'no' : 'off') : ''}"><b>${'ABCD'[i]}</b><span>${t}</span></button>`).join('')}</div>
         ${k ? `<div class="sol fresh"><div class="solt">Solution</div><ol class="stps">${s.slice(0, k).map((t, i) => row(t, i, i + 1)).join('')}${k === N ? row(fin, N - 1, '✓', 'fin') : ''}</ol></div>` : ''}${Z.extra?.(k) ?? ''}`;
       root.querySelectorAll('[data-o]').forEach((b) => (b.onclick = () => { if (pick >= 0 || k === N) return; pick = +b.dataset.o; if (pick === a) ctx.cheer?.(); draw(); }));
       Z.wire?.(root); if (k) root.querySelector('#pz').lastElementChild.scrollIntoView({ block: 'nearest', behavior: ctx.reduced ? 'auto' : 'smooth' });
     }
     const set = (i) => { k = i; draw(true); Z.show(k); ctx.paint?.(); };
-    return { group: Z.group, view: VIEW, html: '<div id="pz"></div>', mount(el) { root = el; draw(); Z.show(k); }, leave() { root = null; }, open() {},
+    return { group: Z.group, view: VIEW, html: '<div id="pz"></div>', mount(el) { root = el; clearBack(); draw(); Z.show(k); }, leave() { root = null; }, open() {},
       next() { if (k < N) { set(k + 1); return true; } return false; },
       foot: () => ({ n: N + 1, k, jump: set, label: k === 0 ? 'Solve it' : k < N - 1 ? 'Next step' : k < N ? 'Show the result' : null }) };
   } };
@@ -50,7 +52,7 @@ const p27 = problem({ n: 27, title: 'competition or monopoly',
 // ---------- 32, 34, 35: two shifts at once ----------
 // Illustrative firm: P = 100 − Q, MC = $40, so Q = 30 and P = $70. dir: +1 or −1 for demand and for marginal cost.
 // The slider moves size from one shift to the other: one answer never changes sign, the other can go either way.
-const up = '<b class="up">↑</b>', dn = '<b class="dn">↓</b>', qm = '<b class="qm">?</b>', ar = (v) => (v > 0 ? up : v < 0 ? dn : qm);
+const ar = (v) => (v > 0 ? up : v < 0 ? dn : qm);
 function twoShifts(dD, dC, order, names) {
   return (ctx) => {
     const v20 = [20, 40, 60, 80, 100, 120].map((x) => [x]), g = new THREE.Group();
@@ -85,4 +87,4 @@ const p35 = problem({ n: 35, title: 'more buyers, lower cost', q: '<b>35.</b> Yo
   s: ['<b>More buyers raise demand:</b> a higher price and a larger quantity.', '<b>Lower marginal cost:</b> a lower price and a larger quantity.'], fin: '<b>Output rises for sure.</b> The price could go either way, so plan production now.',
   scene: twoShifts(1, -1, ['D', 'C'], { D: 'Demand rises', C: 'Marginal cost falls' }) });
 
-startDeck([p27, p32, p34, p35], ['Problem set 11']);
+startDeck([...THEORY, p27, p32, p34, p35], ['Theory', 'Problem set 11']);

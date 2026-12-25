@@ -48,7 +48,7 @@ ask/              office-hour form at /ask/ (not linked from the home page): vot
 ch8/              Externalities: source in src/, `npm run build` writes index.html and quiz.html
 materials/         exercise PDFs and answer keys, one folder per chapter
 ch9/              International Trade: runs straight from src/, `npm run build:css` rebuilds Tailwind
-ch11/             Monopoly: four problem slides that reuse the ch12 engine, chart kit and style sheet
+ch11/             Monopoly: four theory slides and four problem slides that reuse the ch12 engine, chart kit and style sheet
 ch12/             Price Discrimination: runs straight from src/, no build step (15 theory slides, 34 multiple-choice questions, problems 35–38)
 micro1/           Micro 1 course: home page (index.html, home.js, home.css)
 micro1/shared/    shared by all Micro 1 chapters: deck runner, diagram helpers, effect bars, endowment maths, slide theme, the utility-mountain mesh
