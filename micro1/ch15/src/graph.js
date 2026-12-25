@@ -1,1 +1,1 @@
-export * from '../../shared/ps.js?v=1';
+export * from '../../shared/ps.js?v=2';

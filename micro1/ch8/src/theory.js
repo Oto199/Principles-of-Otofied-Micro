@@ -1,5 +1,5 @@
 // Seven short theory slides, from Lecture 7 (Varian, Chapter 8). The main example is the lecture's: U = xy, m = 100, pₓ 1 → 2. Other graphs say "illustrative".
-import { A, HK, IE, L, P, PENCIL, Q, RED, SE, T, TOT, ax, bars, bl, corner, eq, fr, how, ic, more, nfr, old3d, plot, seq, theory, U } from '../../shared/ps.js?v=1';
+import { A, HK, IE, L, P, PENCIL, Q, RED, SE, T, TOT, ax, bars, bl, corner, eq, fr, how, ic, more, nfr, old3d, plot, seq, theory, U } from '../../shared/ps.js?v=2';
 
 // what each slide is about (for the "?" menu) and which slides help with each part
 export const S = { 1: ['Find the best bundle', 'four kinds of preferences'], 2: ['A price change does two things', 'relative price and purchasing power'], 3: ['Pivot, then shift', 'substitution and income effect'], 4: ['Normal, inferior, Giffen', 'the signs of the two effects'],

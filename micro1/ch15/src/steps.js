@@ -1,7 +1,7 @@
 // The solutions in words, part by part. idea = what the question asks, in simple words (shown first, before any number).
 // s = one list per graph step (the f numbers in problems.js count these lists); every string is one click: 'words :: calculation :: note'.
 // fin = the answer, why = what it means.
-import { EL, IN, fr, nfr } from './text.js?v=3';
+import { EL, IN, fr, nfr } from './text.js?v=4';
 const p1 = '(p&nbsp;+&nbsp;1)', t1 = '(1&nbsp;−&nbsp;t)', K = '10,000';
 
 export const STEPS = {

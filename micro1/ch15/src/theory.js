@@ -2,7 +2,7 @@
 //  Numbers come from the lecture unless a graph says "illustrative".
 import * as THREE from 'three';
 import { C, fmt, gsap, solid } from '../../../ch12/src/kit.js';
-import { A, EL, GREY, IN, L, P, PENCIL, Q, RED, T, U, eq, fr, how, nfr, more, pair, plot, rect, seq, theory, O } from './graph.js?v=3';
+import { A, EL, GREY, IN, L, P, PENCIL, Q, RED, T, U, eq, fr, how, nfr, more, pair, plot, rect, seq, theory, O } from './graph.js?v=4';
 const { cs, profit, gain, loss, mr, lo } = C;
 const D20 = (e) => L([0, 20], [20, 0], cs, 'D', { tx: 0.3, ty: 0.9, ...e });
 const line = (it, top, title = 'Demand: x = 20 − p', sub = '') => plot({ title, sub, x: [22, 5], y: [22, 5], it, top });

@@ -15,6 +15,7 @@ export const VIEW = { dir: [-0.1, 0.13, 1], target: [0, 5.9, 0], w: 18.5, h: 17.
 
 // ---------- graph items: f = first step that shows it (0 = from the start), u = last step ----------
 export const L = (a, b, col, text = '', e = {}) => ({ k: 'line', a, b, col, text, ...e });
+// { dot: true } = a point without the dashed guides to the axes
 export const P = (x, y, col, xt = '', yt = '', f = 0, e = {}) => ({ k: 'point', x, y, col, xt, yt, f, ...e });
 export const A = (pts, col, text, f = 0, e = {}) => ({ k: 'area', pts, col, text, f, ...e });
 export const T = (x, y, text, col, f = 0, e = {}) => ({ k: 'text', x, y, text, col, f, ...e });
@@ -51,7 +52,7 @@ export const plot = ({ title, sub = '', x, y, it, top = {}, xl = 'Quantity', yl 
   const S = { t: 0 }, objs = it.map((o) => { if (o.k !== 'obj') return null; const m = o.make(c); c.group.add(m.g); return m; }); it.forEach((o, i) => (S[i] = 0));
   const r = () => { it.forEach((o, i) => { const v = S[i], id = 'i' + i, col = o.col;
     if (o.k === 'line') c.line(id, o.a, o.b, { ...o, color: col, grow: o.f ? v : 1, o: v > 0.01 ? (o.f ? Math.min(1, v * 3) : v) : 0 });
-    else if (o.k === 'point') c.point(id, o.x, o.y, { color: col, o: v, xt: o.xt, yt: o.yt, z: o.z ?? 0.12 + i * 0.01 });
+    else if (o.k === 'point') { const m = c.point(id, o.x, o.y, { color: col, o: v, xt: o.xt, yt: o.yt, z: o.z ?? 0.12 + i * 0.01 }); if (o.dot) m.dx.visible = m.dyy.visible = false; }
     else if (o.k === 'area') c.area(id, o.pts, { color: col, o: v, text: o.text, alpha: o.alpha ?? 0.45, at: o.at, min: 0.1, depth: o.depth ?? 0.5 });
     else if (o.k === 'text') c.text(id, o.x, o.y, o.text, { color: col, o: v });
     else if (o.k === 'obj') { objs[i].g.visible = v > 0.02; objs[i].g.scale.setScalar(Math.max(v, 0.01)); objs[i].g.traverse((n) => n.isCSS2DObject && n.op?.(v)); }

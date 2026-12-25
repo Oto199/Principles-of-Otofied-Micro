@@ -1,6 +1,6 @@
 // Problem set 7, Problems 1–7: the question text and the graphs. The solutions in words are in steps.js.
 // Item f = the list of steps (steps.js) that shows it when it is finished. The last number (lists + 1) is the result.
-import { HK, IE, L, P, PENCIL, Q, RED, SE, T, TOT, U, ax, bars, bl, corner, ic, plot, problem, seq } from '../../shared/ps.js?v=1';
+import { HK, IE, L, P, PENCIL, Q, RED, SE, T, TOT, U, ax, bars, bl, corner, ic, plot, problem, seq } from '../../shared/ps.js?v=2';
 const G = (o) => plot({ xl: 'x₁', yl: 'x₂', ...o }), DS = { dashed: true };
 
 // ---------- Problem 1 ----------

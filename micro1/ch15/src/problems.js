@@ -2,7 +2,7 @@
 // Item f = the list of steps (steps.js) that shows it when it is finished. The last number (lists + 1) is the result.
 import * as THREE from 'three';
 import { C, label, pawn } from '../../../ch12/src/kit.js';
-import { A, GREY, L, O, P, PENCIL, Q, RED, T, U, fr, pair, plot, problem, rect } from './graph.js?v=3';
+import { A, GREY, L, O, P, PENCIL, Q, RED, T, U, fr, pair, plot, problem, rect } from './graph.js?v=4';
 const { cs, profit, gain, loss, mr, lo } = C;
 
 // a pawn with a name, standing in front of the graph at (x, 0)
