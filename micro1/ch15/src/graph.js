@@ -2,17 +2,13 @@
 // Uses the engine and chart kit of Principles Ch. 12 (../../../ch12/src/).
 import * as THREE from 'three';
 import { C, Chart, fmt, gsap, label } from '../../../ch12/src/kit.js';
-import { clearBack, helpButton, helpMenu, wanted } from './links.js?v=1';
+import { clearBack, helpButton, helpMenu, wanted } from './links.js?v=2';
+import { STEPS } from './steps.js?v=2';
+import { nb } from './text.js?v=2';
+export * from './text.js?v=2';
 
 export const GREY = '#8b9ab4', RED = '#fb7185', PENCIL = '#e2e8f0';
 export const VIEW = { dir: [-0.1, 0.13, 1], target: [0, 5.9, 0], w: 18.5, h: 17.5 };
-
-// ---------- text helpers ----------
-export const fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
-export const nfr = (a, b) => `<span class="nw">−${fr(a, b)}</span>`; // a minus sign that stays with its fraction
-const nb = (h) => h.replace(/ ([=≈<>≤]) (?=[−$\d])/g, '&nbsp;$1&nbsp;'); // keep "p = 100" on one line
-export const eq = (what, sum, note = '') => `<div class="eqn"><span>${what}</span><b>${sum}</b>${note ? `<span>${note}</span>` : ''}</div>`;
-export const EL = '<span class="el">elastic</span>', IN = '<span class="inel">inelastic</span>';
 
 // ---------- graph items: f = first step that shows it (0 = from the start), u = last step ----------
 export const L = (a, b, col, text = '', e = {}) => ({ k: 'line', a, b, col, text, ...e });
@@ -44,12 +40,12 @@ export const plot = ({ title, sub = '', x, y, it, top = {}, xl = 'Quantity', yl 
   return { group: g, c, show(k) { const h = pickAt(top, k); if (h) head.set(h); objs.forEach((m) => m?.show?.(k)); const to = { t: h ? 1 : 0 }; it.forEach((o, i) => (to[i] = k >= (o.f ?? 0) && k <= (o.u ?? 99) ? 1 : 0)); gsap.killTweensOf(S); gsap.to(S, { ...to, duration: ctx.reduced ? 0.01 : 1.1, ease: 'power2.inOut', onUpdate: r }); } };
 };
 // several graphs one after another: [[first step, graph], …]; two graphs side by side
-export const seq = (...list) => (ctx) => { const g = new THREE.Group(), Z = list.map(([f, m]) => [f, m(ctx)]); Z.forEach(([, z]) => g.add(z.group)); return { group: g, c: Z[0][1].c, show(k) { const on = Z.filter(([f]) => f <= k).at(-1); Z.forEach((z) => (z[1].group.visible = z === on)); on[1].show(k); } }; };
+export const seq = (...list) => (ctx) => { const g = new THREE.Group(), Z = list.map(([f, m]) => [f, m(ctx)]); Z.forEach(([, z]) => g.add(z.group)); return { group: g, c: Z.at(-1)[1].c, show(k) { const on = Z.filter(([f]) => f <= k).at(-1); Z.forEach((z) => (z[1].group.visible = z === on)); on[1].show(k); } }; };
 export const pair = (a, b) => (ctx) => { const g = new THREE.Group(), x = plot({ ...a, w: 6.6, dx: -4.2 })(ctx), y = plot({ ...b, w: 6.6, dx: 4.9 })(ctx); g.add(x.group, y.group); return { group: g, c: x.c, c2: y.c, show(k) { x.show(k); y.show(k); } }; };
 
 // ---------- theory slide ----------
 // beats: [[button, text], …]; use: [[problem, part], …]; tr: a slider { name, min, max, step, value, draw(z, value or null), info(value) → [shown value, html] }
-export const how = (title, steps, use) => `<div class="how"><b>${title}</b><ol>${steps.map((x) => `<li>${x}</li>`).join('')}</ol><div class="use"><span>Use it in</span>${use.map(([n, l]) => `<button data-q="${n}" data-part="${l}">Problem ${n} (${l})</button>`).join('')}</div></div>`;
+export const how = (title, steps, use) => `<details class="more"><summary>In the problems: ${title}</summary><div class="how"><ol>${steps.map((x) => `<li>${x}</li>`).join('')}</ol><div class="use"><span>Use it in</span>${use.map(([n, l]) => `<button data-q="${n}" data-part="${l}">Problem ${n} (${l})</button>`).join('')}</div></div></details>`;
 export const more = (title, h) => `<details class="more"><summary>${title}</summary>${h}</details>`;
 export const theory = ({ kicker, title, scene, beats, html, tr }) => ({ sec: 0, kicker, title, create(ctx) {
   const z = scene(ctx), S = {};
@@ -59,24 +55,27 @@ export const theory = ({ kicker, title, scene, beats, html, tr }) => ({ sec: 0, 
 } });
 
 // ---------- a problem with its parts ----------
-// parts: { l, q, s: [steps], fin, scene(ctx) → { group, show(step) }, extra? }. Step 0 = question, the last step = result.
+// parts: { l, q, scene(ctx) → { group, show(step) } }, words from STEPS (steps.js). One click = one row: the idea, every small calculation, the answer.
+// The graph moves on when a list of small steps is finished.
+const words = (h) => { const [t, sum, note] = h.split(' :: '); return `${t}${sum ? `<div class="ca">${sum}</div>` : ''}${note ? `<small>${note}</small>` : ''}`; };
 export const problem = (n, title, intro, parts) => ({ sec: 1, mark: 'P' + n, title: `Problem ${n}: ${title}`, kicker: `Problem ${n}`, nums: [n], create(ctx) {
   const group = new THREE.Group(), Z = [], st = parts.map(() => 0); let i = 0, root = null;
-  const end = () => parts[i].s.length + 1;
+  const rows = parts.map((x) => { const w = STEPS[n + x.l]; return [['💡', `<b>In simple words</b><br>${w.idea}`, 0, 'idea'], ...w.s.flatMap((z, j) => z.map((h, m) => [0, words(h), m === z.length - 1 ? j + 1 : j, ''])), ['✓', `${w.fin}<p class="why"><b>What does it mean?</b> ${w.why}</p>`, w.s.length + 1, 'fin']]; });
+  const end = () => rows[i].length, at = () => (st[i] ? rows[i][st[i] - 1][2] : 0);
   const scene = () => { if (!Z[i]) { Z[i] = parts[i].scene(ctx); group.add(Z[i].group); } Z.forEach((z, j) => z && (z.group.visible = j === i)); return Z[i]; };
   function draw(fresh) {
-    if (!root) return; const { q, s, fin, l } = parts[i], k = st[i], e = end();
+    if (!root) return; const { q, l } = parts[i], k = st[i];
     const row = (h, j, no, c = '') => `<li class="stp ${c}" ${fresh && j === k - 1 ? '' : 'style="animation:none"'}><i>${no}</i><div>${nb(h)}</div></li>`;
-    root.querySelector('#pz').innerHTML = `<div class="qnav">${parts.map((x, j) => `<button data-k="${j}" class="${j === i ? 'on' : ''} ${st[j] > x.s.length ? 'ok' : ''}">(${x.l})</button>`).join('')}</div>
+    root.querySelector('#pz').innerHTML = `<div class="qnav">${parts.map((x, j) => `<button data-k="${j}" class="${j === i ? 'on' : ''} ${st[j] === rows[j].length ? 'ok' : ''}">(${x.l})</button>`).join('')}</div>
       <div class="stw"><div class="stem">${k ? `<details class="ctx"><summary>Problem text</summary>${intro}</details>` : `<span class="ctx">${intro}</span>`}<b>(${l})</b> ${q}</div>${helpButton(n + l)}</div>${helpMenu(n, l)}
-      ${k ? `<div class="sol fresh"><div class="solt">Solution</div><ol class="stps">${s.slice(0, k).map((t, j) => row(t, j, j + 1)).join('')}${k === e ? row(fin, e - 1, '✓', 'fin') : ''}</ol></div>` : ''}`;
+      ${k ? `<div class="sol fresh"><div class="solt">Solution</div><ol class="stps">${rows[i].slice(0, k).map(([no, h, , c], j) => row(h, j, no || j, c)).join('')}</ol></div>` : ''}`;
     root.querySelectorAll('[data-k]').forEach((b) => (b.onclick = () => move(+b.dataset.k)));
     if (k) root.querySelector('.stps').lastElementChild.scrollIntoView({ block: 'end', behavior: ctx.reduced ? 'auto' : 'smooth' });
   }
-  const set = (k) => { st[i] = k; draw(true); scene().show(k); ctx.paint?.(); };
-  const move = (j) => { i = j; draw(); if (root) root.scrollTop = 0; scene().show(st[i]); ctx.paint?.(); };
-  return { group, view: VIEW, html: '<div id="pz"></div>', mount(el) { root = el; clearBack(); draw(); scene().show(st[i]); }, leave() { root = null; },
+  const set = (k) => { st[i] = k; draw(true); scene().show(at()); ctx.paint?.(); };
+  const move = (j) => { i = j; draw(); if (root) root.scrollTop = 0; scene().show(at()); ctx.paint?.(); };
+  return { group, view: VIEW, html: '<div id="pz"></div>', mount(el) { root = el; clearBack(); draw(); scene().show(at()); }, leave() { root = null; },
     open() { const w = wanted(), j = parts.findIndex((x) => x.l === w); if (j >= 0) move(j); },
     next() { if (st[i] < end()) { set(st[i] + 1); return true; } if (i < parts.length - 1) { move(i + 1); return true; } return false; },
-    foot() { const k = st[i], e = end(), nx = parts[i + 1]; return { n: e + 1, k, jump: set, label: k === 0 ? 'Solve it' : k < e - 1 ? 'Next step' : k < e ? 'Show the result' : nx ? `Part (${nx.l})` : null }; } };
+    foot() { const k = st[i], e = end(), nx = parts[i + 1]; return { n: e + 1, k, jump: set, label: k === 0 ? 'Explain it' : k === 1 ? 'Start the steps' : k < e - 1 ? 'Next step' : k < e ? 'Show the result' : nx ? `Part (${nx.l})` : null }; } };
 } });

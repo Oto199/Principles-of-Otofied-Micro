@@ -11,3 +11,5 @@ h2, .crumb b { font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Ge
 .pips { flex: 1 1 0; min-width: 0; } .pips button { flex: 0 1 26px; min-width: 0; } #foot .next { flex: none; max-width: 62%; }
 .nw { white-space: nowrap; } .stem summary { cursor: pointer; } .stem details.ctx { font-size: .85em; } .say > .eqn:first-child { margin-top: 0; } .say ul { margin: 8px 0 0 !important; }
 @media (max-width: 899px) { .eqn { font-size: 13.5px; } .eqn > b { font-size: 17px; } }
+.ca { margin-top: 4px; font-size: 18px; font-weight: 600; line-height: 1.45; } #card .ca b { color: #6ee7b7; } .stp small { display: block; font-size: 13.5px; color: #a9bdb4; } .stp.idea { background: rgba(251,191,36,.1); border-radius: 11px; padding: 9px 11px; } .why { margin: 8px 0 0 !important; font-size: 15px !important; color: #cbd5e6; }
+@media (max-width: 899px) { .ca { font-size: 16.5px; } }
