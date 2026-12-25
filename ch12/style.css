@@ -95,3 +95,10 @@ input[type=range] { width: 100%; accent-color: var(--c, #38bdf8); height: 22px; 
 #gate { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; background: radial-gradient(circle at 50% 30%, #1b1442, #050814 65%); }
 #gate form { width: min(420px, 100%); padding: 24px; display: grid; gap: 12px; } #gate h1 { margin: 0; font-size: 26px; line-height: 1.15; } #gate p { margin: 0; line-height: 1.5; color: #cfd8e8; } #gate #wrong { color: var(--loss); } #gate #wrong:empty { display: none; } #left { color: #fde68a; font-variant-numeric: tabular-nums; }
 #gate label { font-size: 14px; color: #cfd8e8; } #gate input { display: block; width: 100%; margin-top: 5px; padding: 12px; font: inherit; font-size: 16px; color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 12px; background: rgba(5,8,20,.7); } #gate .next { justify-content: center; } #gate a { color: #7dd3fc; font-size: 14px; }
+
+/* theory slides: solving steps, jump buttons, folded lecture text */
+.say { min-height: 0; font-size: 16.5px; }
+.how { padding: 11px 14px 12px; border-radius: 13px; background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.32); margin: 0 0 12px; font-size: 15.5px; line-height: 1.45; } .how > b { color: #fde68a; }
+.how ol { margin: 6px 0 0; padding-left: 22px; } .how li { margin: 0 0 5px; } .how li::marker { color: #fde68a; font-weight: 700; }
+.use { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 9px; font-size: 13px; color: var(--mut); } .use button { font: 600 13px inherit; font-family: inherit; color: #bae6fd; background: rgba(56,189,248,.12); border: 1px solid rgba(56,189,248,.35); border-radius: 9px; padding: 4px 9px; min-height: 30px; cursor: pointer; }
+.more { margin: 0 0 12px; border-top: 1px solid var(--line); padding-top: 9px; } .more summary { cursor: pointer; font-size: 14px; color: var(--mut); margin-bottom: 8px; }

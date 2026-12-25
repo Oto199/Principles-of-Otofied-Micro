@@ -67,6 +67,8 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
   step change, giving events like `micro1/ch10 · step 5`. New pages must include the script; new engines must call `trackStep`.
 - **Ch. 12 bloom is off by default** (`?glow` turns it on for testing): on some graphics cards it turned one invalid pixel into a black box.
   `?v=` on `lock.js`, `main.js` and `engine.js` forces browsers past their cache; raise it when these files change.
+- **Ch. 12 theory slides stay simple:** short stage text, a `how()` box with the solving steps and jump buttons to the questions that use them,
+  and the longer lecture text folded in `more()`.
 - **Office-hour form:** `ask/` (one question per screen). For a new office hour edit `EVENT` (with a new `id`), the ticket and `STEPS` in
   `ask/ask.js`, and the description in `ask/index.html`. Votes are Umami events (`office hour · coming: yes`); written questions (and the optional name) are
   the data of the `office hour · question` event. If Umami is blocked, the page says so and offers Gmail.
