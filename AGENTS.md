@@ -71,7 +71,7 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
   and the longer lecture text folded in `more()`.
 - **Ch. 12 “?” buttons:** `ch12/src/links.js` maps every question and problem part to its theory slides; keep it in step with the `how()` boxes.
 - **Summary quiz:** `quiz/` (`questions.js` holds the questions, solutions and graphs; `index.html` is the phone page, `class.html` the projector page with the QR code, a timer and
-  step-by-step solutions). Same questions in the same order for everyone; by request nothing is tracked, so these two pages do not load `analytics.js`.
+  step-by-step solutions). The last Ch. 12 slide shows `quiz/qr.svg`. Same questions in the same order for everyone; by request nothing is tracked, so these two pages do not load `analytics.js`.
 - **Office-hour form:** `ask/` (one question per screen). For a new office hour edit `EVENT` (with a new `id`), the ticket and `STEPS` in
   `ask/ask.js`, and the description in `ask/index.html`. Votes are Umami events (`office hour · coming: yes`); written questions (and the optional name) are
   the data of the `office hour · question` event. If Umami is blocked, the page says so and offers Gmail.

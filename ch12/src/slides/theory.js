@@ -334,14 +334,13 @@ slide('Bundling', 'Word and Excel in one box', (ctx) => {
 });
 
 // ---------- the end ----------
-export const FINALE = { sec: 3, mark: '★', kicker: 'Lecture 12', title: 'What to remember', create() {
-  const g = new THREE.Group(), pr = prismMesh(3, 2.6), N = 26, bs = []; pr.position.y = 4.5; g.add(pr);
-  for (let i = 0; i < N; i++) { const c = '#' + new THREE.Color().setHSL(lerp(0.92, 0.47, i / N), 0.85, 0.62).getHexString(), b = beam(c, 0.9), p = pawn(c, 0.95), a = (i / N) * 6.283, x = Math.cos(a) * 9, y = 4.5 + Math.sin(a) * 6; b.ends(V(Math.cos(a) * 2.2, 4.5 + Math.sin(a) * 1.6, -0.6), V(x * 0.93, y, -0.6)); p.position.set(x, y - 0.5, 0); g.add(b, p); bs.push([b, p, y]); }
-  return { group: g, view: { dir: [0, 0.03, 1], target: [0, 4.6, 0], w: 21, h: 15 }, update(dt, t) { pr.rotation.y = t * 0.4; bs.forEach(([b, p, y], i) => { b.tick(t + i * 0.2); p.position.y = y - 0.5 + Math.sin(t * 1.6 + i) * 0.14; }); },
+export const FINALE = { sec: 3, mark: '★', kicker: 'Lecture 12', title: 'Summary and quiz', create() {
+  const g = new THREE.Group(), qr = label('<a href="../quiz/" target="_blank" rel="noopener" aria-label="Open the quiz"><img src="../quiz/qr.svg" alt="QR code of the quiz, microbyoto.me/quiz"></a>', 'qr'); g.add(qr);
+  return { group: g, view: { dir: [0, 0, 1], target: [0, 0, 0], w: 16, h: 12 },
     html: `<ul><li>Price discrimination is common. Firms often price goods based on characteristics correlated with willingness to pay, such as student and senior discounts.</li>
       <li>To maximize profit, the firm sets <b>MR = MC in every market</b>. The price is higher where demand is less elastic.</li><li>A firm must prevent <b>arbitrage</b> to price discriminate successfully.</li><li>The more a firm knows about its customers, the better it can price discriminate.</li>
       <li><b>Perfect price discrimination</b> means charging each customer their maximum willingness to pay.</li><li>Price discrimination can raise or lower total surplus. It helps most when one price would shut a group out.</li><li>Tying and bundling are different forms of price discrimination.</li><li>By increasing profits, price discrimination increases the incentive to engage in R&D.</li></ul>
-      <p><b>Short videos from the lecture</b></p><div class="links"><a href="https://econ.video/2018/06/18/the-toys-that-made-us-two-part-tariffs-for-barbie/" target="_blank" rel="noopener">Tying pricing strategy to sell Barbies</a><a href="https://www.cbsnews.com/news/shopping-online-could-make-you-a-victim-of-price-discrimination/" target="_blank" rel="noopener">Can shopping online make you a victim of price discrimination?</a><a href="../">All chapters</a></div>
+      <p><b>Short videos from the lecture</b></p><div class="links"><a href="https://econ.video/2018/06/18/the-toys-that-made-us-two-part-tariffs-for-barbie/" target="_blank" rel="noopener">Tying pricing strategy to sell Barbies</a><a href="https://www.cbsnews.com/news/shopping-online-could-make-you-a-victim-of-price-discrimination/" target="_blank" rel="noopener">Can shopping online make you a victim of price discrimination?</a><a href="../quiz/class.html" target="_blank" rel="noopener">Quiz timer and solutions</a><a href="../">All chapters</a></div>
       <p class="note">Based on Lecture 12 by Giorgi Piriashvili, ISET 2026, and Cowen & Tabarrok, Chapter 14.</p><p class="contact">Questions? Write to me: <a id="mail"></a></p>`,
     mount(el) { const m = ['otar.kantidze', 'iset.ge'].join('@'), a = $(el, 'mail'); a.href = 'mailto:' + m; a.textContent = m; } };
 } };
