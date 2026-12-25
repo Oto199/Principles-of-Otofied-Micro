@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { C, Chart, Tokens, V, bar, box, clamp, fmt, gsap, label, lerp, pawn, platform, rod, smooth, usd } from '../kit.js';
 import { Blocks, Markets, Stairs } from '../scenes.js';
 import { balance, cap, city, coffee, coupon, crate, crowd, flask, laptop, pedestal, pill, plane, ticket, tooth } from '../props.js';
-import { quizSlide } from '../ui.js';
+import { quizSlide } from '../ui.js?v=5';
 
 const FRONT = [-0.1, 0.13, 1];
 const G = (...o) => { const g = new THREE.Group(); if (o.length) g.add(...o); return g; };
@@ -41,9 +41,9 @@ export const QUIZ = [
   // ---------- 7–12, Figure 1 ----------
   quizSlide({ from: 7, to: 12, title: 'Figure 1: two markets', build(ctx) {
     const y = [[10], [20], [30], [40], [50], [60], [70], [80]];
-    const M = new Markets({ mc: 20, w: 9.4, gap: 3.4, mcText: 'MC', markets: [
-      { title: 'Market 1', color: C.hi, a: 80, b: 1, xMax: 84, yMax: 84, p: 50, dem: 'D', xLabel: 'Quantity', xt: [10, 20, 30, 40, 50, 60, 70].map((x) => [x]), yt: y },
-      { title: 'Market 2', color: C.lo, a: 44, b: 0.5, xMax: 94, yMax: 84, p: 32, dem: 'D', xLabel: 'Quantity', xt: [20, 40, 60, 80].map((x) => [x]), yt: y }] });
+    const M = new Markets({ mc: 20, w: 9.4, gap: 3.4, mcText: 'MC = $20', markets: [
+      { title: 'Market 1', sub: 'Demand: P = 80 − Q', color: C.hi, a: 80, b: 1, xMax: 84, yMax: 84, p: 50, dem: 'D', xLabel: 'Quantity', xt: [10, 20, 30, 40, 50, 60, 70].map((x) => [x]), yt: y },
+      { title: 'Market 2', sub: 'Demand: P = 44 − Q/2', color: C.lo, a: 44, b: 0.5, xMax: 94, yMax: 84, p: 32, dem: 'D', xLabel: 'Quantity', xt: [20, 40, 60, 80].map((x) => [x]), yt: y }] });
     const X = M.txt, two = { p0: 50, p1: 32, q0: 1, q1: 1 }, r = () => M.render();
     const A = {
       7: { mr0: 1, q0: 1 }, 8: { mr1: 1, q1: 1 }, 9: { ...two, pr0: 1, pr1: 1, tot: 1 }, 10: { p0: 38, p1: 38, q0: 1, q1: 1, pr0: 1, pr1: 1, sh0: 1, sh1: 1, tot: 1 },
@@ -70,6 +70,7 @@ export const QUIZ = [
     const H = new Chart({ w: 13, h: 8, xMax: 66, yMax: 1750, xLabel: 'Price', yLabel: 'Profit', xt: [20, 30, 40, 50, 60].map((v) => [v, usd(v)]), yt: [[400], [800], [1200], [1600]], title: 'π = (P − 20)(240 − 4P) = −4P² + 320P − 4,800', color: C.profit });
     const S4 = { d: 0, p: 24 }, f = (p) => (p - 20) * (240 - 4 * p), hp = Array.from({ length: 61 }, (_, i) => { const p = 20 + (40 * i) / 60; return [p, f(p)]; });
     const r14 = () => { H.curve('c', hp, { color: C.profit, r: 0.09, reveal: S4.d }); H.titleL.op(S4.d); H.point('b', S4.p, f(S4.p), { color: C.profit, o: S4.d, xt: usd(S4.p), yt: usd(f(S4.p)) }); };
+    const dem14 = nm('Demand: Q = 240 − 4P, MC = $20', 0, 9.9, 0, 'ctitle', C.cs); H.group.add(dem14);
     // 15: markups at the zoo
     const z = G(), zs = { k: 0 }, zp = platform(5.6, C.mr); z.add(zp); const zb = [[C.hi, 30, -2.3, 'Adults', 1.5], [C.lo, 15, 2.3, 'Children', 3]].map(([col, p, x, t, e]) => { const a = bar('#64748b', 2, 2), b = bar(col, 2, 2), l = nm(t, x, -0.9, 2.4), w = pawn(col, t === 'Adults' ? 1.2 : 0.85), i1 = nm('cost $10', x, 1.1, 1.2, 'area'), i2 = nm('', x, 1, 1.2, 'area', col); a.position.x = b.position.x = x; z.add(a, b, l, w, i1, i2); return { a, b, p, x, w, i2, e, l, t }; });
     const r15 = () => zb.forEach((o) => { const k = 0.21; o.a.set(10 * k); o.b.set((o.p - 10) * k, usd(o.p), 10 * k); o.w.position.set(o.x, o.p * k + 1.1, 0); o.i2.position.y = ((10 + o.p) / 2) * k; o.i2.set(`markup ${usd(o.p - 10)}`); o.l.set(zs.k > 0.5 ? `${o.t}<small>|E<sub>d</sub>| = ${fmt(o.e)}</small>` : o.t); });
@@ -88,7 +89,7 @@ export const QUIZ = [
   // ---------- 19–25, Figure 2 ----------
   quizSlide({ from: 19, to: 25, title: 'Figure 2 and perfect price discrimination', build(ctx) {
     const g = new THREE.Group(), t9 = [10, 20, 30, 40, 50, 60, 70, 80, 90].map((x) => [x]);
-    const M = new Markets({ mc: 30, w: 13.5, h: 9.6, mcText: 'MC', markets: [{ color: C.cs, a: 90, b: 1, xMax: 94, yMax: 94, p: 60, dem: 'D', tx: -0.2, xLabel: 'Quantity', xt: t9, yt: t9 }] }), X = M.txt; X.hc0 = C.loss;
+    const M = new Markets({ mc: 30, w: 13.5, h: 9.6, mcText: 'MC = $30', markets: [{ title: 'Demand: P = 90 − Q', color: C.cs, a: 90, b: 1, xMax: 94, yMax: 94, p: 60, dem: 'D', tx: -0.2, xLabel: 'Quantity', xt: t9, yt: t9 }] }), X = M.txt; X.hc0 = C.loss;
     const N = new Markets({ mc: 0, w: 13.5, h: 9.6, mcText: '', markets: [{ title: 'Demand: P = 75 − 3Q', color: C.cs, a: 75, b: 3, xMax: 27, yMax: 80, p: 45, xLabel: 'Quantity', xt: [[5], [10], [15], [20], [25]], yt: [[15], [30], [45], [60], [75]] }] });
     const W = new Stairs({ v: [15, 13, 11, 9, 7, 5, 3], mc: 4, yMax: 16, w: 13.5, h: 8.4, yt: [[3], [6], [9], [12], [15]] }), wt = nm('', 0, 11.4, 0, 'big', C.profit); W.g.add(wt);
     g.add(M.g, N.g, W.g); const r = () => M.render(), rn = () => N.render(), rw = () => W.render(); r(); rn(); rw();

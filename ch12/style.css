@@ -102,3 +102,17 @@ input[type=range] { width: 100%; accent-color: var(--c, #38bdf8); height: 22px; 
 .how ol { margin: 6px 0 0; padding-left: 22px; } .how li { margin: 0 0 5px; } .how li::marker { color: #fde68a; font-weight: 700; }
 .use { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 9px; font-size: 13px; color: var(--mut); } .use button { font: 600 13px inherit; font-family: inherit; color: #bae6fd; background: rgba(56,189,248,.12); border: 1px solid rgba(56,189,248,.35); border-radius: 9px; padding: 4px 9px; min-height: 30px; cursor: pointer; }
 .more { margin: 0 0 12px; border-top: 1px solid var(--line); padding-top: 9px; } .more summary { cursor: pointer; font-size: 14px; color: var(--mut); margin-bottom: 8px; }
+
+/* worked solutions: separate numbered steps, the result set apart */
+.stps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.stp { display: grid; grid-template-columns: 26px 1fr; gap: 11px; align-items: start; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.045); font-size: 15.5px; line-height: 1.5; color: #e6ecf7; }
+.stp > i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font: 700 12.5px ui-monospace, Menlo, monospace; color: #7dd3fc; background: rgba(56,189,248,.15); }
+.stp .ln { display: block; } .stp .ln + .ln { margin-top: 5px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,.07); } .stp table { margin: 0 !important; }
+.n { font-style: normal; font-weight: 700; color: #fff; }
+.stp.fin { background: rgba(74,222,128,.13); border: 1px solid rgba(74,222,128,.42); font-size: 16px; } .stp.fin > i { color: #052e16; background: var(--gain); }
+.sol { padding: 0; border: 0; background: none; font-size: 15.5px; } .sol .one, .qq .one { font-size: 15px; line-height: 1.5; } .sol .one { padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.045); color: #e6ecf7; }
+.solt { font-size: 13px; font-weight: 700; color: var(--gain); margin: 2px 0 7px; }
+@media (min-width: 900px) { .ctitle .in { font-size: 19px; } .ctitle span { font-size: 16px; font-weight: 600; color: #f1f5fb; } }
+.pw { padding: 2px 11px 12px; } .qq .stps { margin-top: 7px; gap: 6px; } .qq .stp { padding: 7px 10px; font-size: 14.5px; }
+@media (prefers-reduced-motion: no-preference) { .fresh .stp, .qq.done .stp { animation: stp .5s cubic-bezier(.2,.8,.3,1) both; animation-delay: calc(var(--i) * .28s + .1s); } }
+@keyframes stp { from { opacity: 0; transform: translateY(10px); } }

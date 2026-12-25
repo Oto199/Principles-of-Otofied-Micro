@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { C, V, gsap, label } from '../kit.js';
 import { Blocks, Markets, Stairs } from '../scenes.js';
-import { problemSlide } from '../ui.js';
+import { problemSlide } from '../ui.js?v=5';
 
 const FRONT = [-0.1, 0.13, 1], H = '½ × ';
 const res = (t) => `<p class="res">${t}</p>`;

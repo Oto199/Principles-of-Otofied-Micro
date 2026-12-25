@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { C, Chart, Tokens, V, bar, beam, box, clamp, fmt, glass, glow, label, lerp, pawn, platform, rod, smooth, solid, usd } from '../kit.js';
 import { Blocks, Markets, Stairs } from '../scenes.js';
 import { cartridge, crate, pill, plane, printer, prismMesh, tooth } from '../props.js';
-import { def, qq, say, slider, sync } from '../ui.js';
+import { def, qq, say, slider, sync } from '../ui.js?v=5';
 
 const FRONT = [-0.1, 0.13, 1];
 const $ = (el, id) => el.querySelector('#' + id);
@@ -47,8 +47,8 @@ slide('Introduction', 'One product, many prices', (ctx) => {
 // ---------- 2. Europe and Africa ----------
 slide('Price discrimination', 'Two markets beat one price', (ctx) => {
   const M = new Markets({ mc: 20, gap: 3.4, mcText: 'MC = AC', markets: [
-    { title: 'Europe', sub: 'larger market<br>less elastic demand', color: C.hi, a: 100, b: 2, xMax: 56, yMax: 104, w: 7.4, p: 60, dem: 'D', xLabel: 'Quantity' },
-    { title: 'Africa', sub: 'smaller market<br>more elastic demand', color: C.lo, a: 50, b: 0.5, xMax: 106, yMax: 104, w: 11.6, p: 35, dem: 'D', xLabel: 'Quantity' }] });
+    { title: 'Europe', sub: 'larger, less elastic<br>P = 100 − 2Q', color: C.hi, a: 100, b: 2, xMax: 56, yMax: 104, w: 7.4, p: 60, dem: 'D', xLabel: 'Quantity' },
+    { title: 'Africa', sub: 'smaller, more elastic<br>P = 50 − Q/2', color: C.lo, a: 50, b: 0.5, xMax: 106, yMax: 104, w: 11.6, p: 35, dem: 'D', xLabel: 'Quantity' }] });
   const base = { p0: 40, p1: 40 }; const T2 = M.txt;
   const beats = [
     { say: 'Two markets, different demand. The cost is the same.', to: M.base({ ...base, dem: 1 }), run() { T2.tot = ''; } },
@@ -102,7 +102,7 @@ slide('One price, with calculus', 'The profit mountain', (ctx) => {
   const wall = new THREE.Mesh(new THREE.PlaneGeometry(W * Math.SQRT2, 7.4), glass('#ffffff', 0.09)); wall.position.y = 3.7; wall.rotation.y = Math.PI / 4; g.add(wall);
   const ball = new THREE.Mesh(new THREE.SphereGeometry(0.34, 32, 24), glow('#ffffff')), stem = rod('#ffffff', 0.03, 0.7), bl = label('', 'tag', C.profit); g.add(ball, stem, bl);
   const e = W / 2 + 0.2; for (const p of [20, 40, 60, 80, 100]) { const a = label(p === 100 ? '' : usd(p), 'tick'); a.position.set(X(p), -0.35, e + 0.35); const b = label(usd(p), 'tick'); b.position.set(e + 0.6, -0.3, Z(p)); g.add(a, b); }
-  const xa = label('price for students', 'axis', C.lo); xa.position.set(-1, -1.3, e + 0.9); const za = label('price for others', 'axis', C.hi); za.position.set(e + 1.3, -1.2, -0.6); za.center.set(0.45, 0.5); g.add(xa, za);
+  const xa = label('price for students (Q = 60 − P)', 'axis', C.lo); xa.position.set(-1, -1.3, e + 0.9); const za = label('price for others (Q = 100 − P)', 'axis', C.hi); za.position.set(e + 1.3, -1.2, -0.6); za.center.set(0.45, 0.5); g.add(xa, za);
   const dl = label('one price: you must stay on this line', 'tag', '#fff'); dl.position.set(X(84), 3.6, Z(84)); g.add(dl);
   const base = platform(11.4, '#334155'); base.position.y = -0.12; g.add(base);
   const beats = [
@@ -143,7 +143,7 @@ slide('Two markets with calculus', 'Move tickets until MR is equal', (ctx) => {
     mount(el) { const r = $(el, 'mv'), v = $(el, 'mv-v'), p = () => (v.textContent = r.value); r.oninput = () => { p(); ctx.gsap.killTweensOf(S); ctx.gsap.to(S, { q: +r.value, duration: 0.6, onUpdate: () => this.render() }); }; p(); },
     render() {
       const q = S.q; for (let i = 0; i < N; i++) { const u = smooth(q - i), a = spot(i, 1), b = spot(i, 0); a.lerp(b, u); a.y += Math.sin(u * Math.PI) * 3.2; tk.put(i, a.x, a.y, a.z, 1, mix.copy(cB).lerp(cA, u), u * Math.PI); } tk.done();
-      const r = Math.round(q); pl[0].set(`Students: ${r} tickets<small>price ${usd(60 - r)}</small>`); pl[1].set(`Others: ${60 - r} tickets<small>price ${usd(40 + r)}</small>`);
+      const r = Math.round(q); pl[0].set(`Students: ${r} tickets<small>P = 60 − Q, price ${usd(60 - r)}</small>`); pl[1].set(`Others: ${60 - r} tickets<small>P = 100 − Q, price ${usd(40 + r)}</small>`);
       const a = 60 - 2 * q, b = 2 * q - 20; mr[0].set(a * k, `MR = ${usd(60 - 2 * r)}`); mr[1].set(b * k, `MR = ${usd(2 * r - 20)}`); tot.set(`Profit: ${usd(PI(r))}`); sync('mv', r);
     } };
 });
