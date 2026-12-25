@@ -19,6 +19,7 @@ function form(failed) {
     ${kind === 'request' ? `<fieldset><legend>Which one?</legend><div class="chs">${Object.entries(CH).map(([k, v]) => `<button type="button" data-c="${k}" aria-pressed="${k === about}">${v}</button>`).join('')}</div></fieldset>` : ''}
     ${K ? `<label for="t">${K[1]}</label><textarea id="t" maxlength="1800" placeholder="${K[2]}"></textarea><label for="nm">Your name <small>(optional)</small></label><input id="nm" maxlength="80" autocomplete="name" placeholder="Leave it empty to stay anonymous"><button type="button" class="go" id="send">Send</button>
     ${failed ? `<p class="note" role="alert"><b>That did not go through.</b> An ad blocker or a weak connection stopped it. Try again, or <a id="mail" style="color:#7dd3fc">send an email</a> (an email shows your name).</p>` : '<p class="note">If you want a reply, write your name and your email or phone.</p>'}` : ''}`;
+  app.insertAdjacentHTML('beforeend', reach);
   app.querySelectorAll('[data-k]').forEach((b) => (b.onclick = () => { kind = b.dataset.k; form(); $('#t').focus({ preventScroll: true }); }));
   app.querySelectorAll('[data-c]').forEach((b) => (b.onclick = () => { about = b.dataset.c; form(); }));
   if (!K) return;
@@ -30,6 +31,7 @@ function form(failed) {
     text = ''; done();
   };
 }
+const reach = `<div class="reach"><b>Other ways to reach me</b><span><i>f</i>Oto Kant on Facebook</span><a href="mailto:${mail}"><i>✉</i>${mail}</a></div>`;
 function done() {
   const r = kind === 'request';
   app.innerHTML = `<h1>${r ? 'Request sent' : 'Sent. Thank you!'}</h1><p>${r ? 'The chapters with the most requests come first.' : 'Oto will read it.'}</p><button type="button" class="go" id="again">Send something else</button><a class="btn" href="../">Back to the chapters</a>${evaluation ? `<p class="eval">📝 ${evaluation}</p>` : ''}`;

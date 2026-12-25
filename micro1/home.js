@@ -294,9 +294,6 @@ function jellyShow() {
     .to(U.uGlow, { value: 0, duration: 0.8 }, '<0.3');
 }
 
-const mail = document.getElementById('mail');
-const addr = ['otar.kantidze', 'iset.ge'].join('@');
-mail.textContent = addr; mail.href = 'mailto:' + addr;
 
 // ---------- layout + loop ----------
 function resize() {

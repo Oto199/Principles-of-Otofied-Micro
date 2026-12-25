@@ -378,11 +378,7 @@ addEventListener('pageshow', (e) => {
 
 if (matchMedia('(pointer: coarse)').matches) document.querySelector('.sub').textContent = 'Every planet is a chapter. Tap one to fly in.';
 
-// contact email, assembled at runtime
-const mail = document.getElementById('mail');
-const addr = ['otar.kantidze', 'iset.ge'].join('@');
 import('../feedback/evaluation.js?v=2').then((m) => m.remind());
-mail.textContent = addr; mail.href = 'mailto:' + addr;
 
 // ---------- layout + loop ----------
 function resize() {
@@ -392,7 +388,7 @@ function resize() {
   // narrow screens: wider lens and pull back so the orbits still fit
   const a = w / h;
   camera.fov = a < 1 ? 55 : 42;
-  const k = a < 1.25 ? Math.min(1.75, 0.62 / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * a)) : 1;
+  const k = a < 1.25 ? Math.min(2, 0.62 / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * a)) : 1;
   HOME.pos.copy(HOME.base).multiplyScalar(Math.max(1, k));
   if (!flying && !moved) camera.position.copy(HOME.pos);
   camera.updateProjectionMatrix();

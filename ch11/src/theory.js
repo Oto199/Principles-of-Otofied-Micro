@@ -1,6 +1,6 @@
 // Nine short theory slides to read before the problems. Slides 1–4, 7 and 8 use one illustrative firm: P = 100 − Q, MC = $40.
 import * as THREE from 'three';
-import { C, Chart, fmt, label, usd } from '../../ch12/src/kit.js';
+import { C, Chart, Tokens, clamp, fmt, label, pawn, usd } from '../../ch12/src/kit.js';
 
 const GREY = '#7f8ea8', VIEW = { dir: [-0.1, 0.13, 1], target: [0, 5.9, 0], w: 18.5, h: 17.5 }, say = '<div class="say" aria-live="polite"></div>';
 const how = (title, steps, use) => `<div class="how"><b>${title}</b><ol>${steps.map((x) => `<li>${x}</li>`).join('')}</ol><div class="use"><span>Use it in</span>${use.map((n) => `<button data-q="${n}">${n > 40 ? 'Problem' : 'Question'} ${n}</button>`).join('')}</div></div>`;
@@ -64,18 +64,17 @@ export const THEORY = [
 ];
 
 // ---------- 5 and 6. elasticity along a straight demand curve: P = 20 − 2Q ----------
-// One calculation per stage. Two equal steps (−$2, +1 unit): top $16 → $14, 2 → 3 units; bottom $4 → $2, 8 → 9 units.
+// One idea or calculation per stage. Two equal steps (−$2, +1 unit): top $16 → $14, 2 → 3 units; bottom $4 → $2, 8 → 9 units.
 const eq = (what, sum, note = '') => `<div class="eq"><span>${what}</span><b>${sum}</b>${note ? `<span>${note}</span>` : ''}</div>`, EL = '<span class="el">elastic</span>', IN = '<span class="in">inelastic</span>';
 function line20() {
   const g = new THREE.Group(), c = new Chart({ w: 13.5, h: 9.6, xMax: 10.8, yMax: 21.5, title: 'Demand: P = 20 − 2Q', sub: 'a straight line: the slope is always −2', color: C.cs, xt: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((x) => [x]), yt: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20].map((y) => [y]) });
   const top = label('', 'big', C.profit); top.position.set(0, 12.9, 0); g.add(c.group, top);
-  const base = { tv: 0, th: 0, ta: 0, tb: 0, bv: 0, bh: 0, ba: 0, bb: 0, rt: 0, rb: 0, el: 0, mid: 0, mr: 0, mon: 0, pr: 0, q: 3, t: 0 }, F = { g, S: { ...base }, text: '', to: (o = {}) => ({ ...base, ...o }) };
+  const base = { ta: 0, tb: 0, ba: 0, bb: 0, rt: 0, rb: 0, el: 0, mid: 0, mr: 0, mon: 0, pr: 0, q: 3, t: 0 }, F = { g, S: { ...base }, text: '', to: (o = {}) => ({ ...base, ...o }) };
   F.render = () => { const S = F.S;
     c.line('d', [0, 20], [10, 0], { color: C.cs, r: 0.075, text: 'D', tx: 0.1, ty: 1 }); c.line('mr', [0, 20], [5, 0], { color: C.mr, r: 0.055, text: 'MR', tx: -0.75, ty: 0.9, grow: S.mr, o: S.mr > 0.01 ? 1 : 0 }); c.line('mc', [0, 4], [10.5, 4], { color: C.mc, r: 0.05, text: 'MC = $4', tx: -0.6, ty: 0.45, o: S.mon });
     c.line('el', [0, 20], [5, 10], { color: C.gain, r: 0.11, z: 0.08, o: S.el }); c.line('in', [5, 10], [10, 0], { color: C.loss, r: 0.11, z: 0.08, o: S.el }); c.text('elt', 3.3, 17, 'elastic', { color: C.gain, o: S.el }); c.text('int', 8.5, 7, 'inelastic', { color: C.loss, o: S.el });
     for (const [k, q] of [['t', 2], ['b', 8]]) { const p = 20 - 2 * q;
       c.point(k + 'a', q, p, { color: '#cbd5e1', o: S[k + 'a'], xt: String(q), yt: usd(p) }); c.point(k + 'b', q + 1, p - 2, { color: C.profit, o: S[k + 'b'], xt: String(q + 1), yt: usd(p - 2), z: 0.2 });
-      c.line(k + 'v', [q, p], [q, p - 2], { color: C.loss, r: 0.11, z: 0.3, o: S[k + 'v'], text: '−$2', tx: -0.8, ty: 0.75 }); c.line(k + 'h', [q, p - 2], [q + 1, p - 2], { color: C.gain, r: 0.11, z: 0.3, o: S[k + 'h'], text: '+1', tx: -0.55, ty: -0.55 });
       c.area(k + 'l', [[0, p - 2], [q, p - 2], [q, p], [0, p]], { color: C.loss, o: S['r' + k], text: `−$${2 * q}`, alpha: 0.55 }); c.area(k + 'g', [[q, 0], [q + 1, 0], [q + 1, p - 2], [q, p - 2]], { color: C.gain, o: S['r' + k], text: `+$${p - 2}`, alpha: 0.55 }); }
     c.point('mid', 5, 10, { color: C.lo, o: S.mid, xt: '5', yt: '$10' }); c.point('mon', 4, 12, { color: C.profit, o: S.mon, xt: '4', yt: '$12', z: 0.3 });
     const p = 20 - 2 * S.q; c.area('box', [[0, 0], [S.q, 0], [S.q, p], [0, p]], { color: C.cs, o: S.pr, text: usd(p * S.q), alpha: 0.3 }); c.point('pr', S.q, p, { color: C.profit, o: S.pr, xt: fmt(S.q, 1), yt: usd(p), z: 0.3 });
@@ -85,21 +84,61 @@ function line20() {
 // the results so far: n = how many of the six are known, the newest one is highlighted
 const led = (n) => { const v = ['12.5%', '50%', '4', '50%', '12.5%', '0.25'], cell = (i) => `<td>${i < n ? (i === n - 1 && n < 6 ? `<b class="qm">${v[i]}</b>` : `<b>${v[i]}</b>`) : '·'}</td>`; return `<table class="ar led"><tr><th></th><th>Top</th><th>Bottom</th></tr><tr><td>Price falls by</td>${cell(0)}${cell(3)}</tr><tr><td>Quantity rises by</td>${cell(1)}${cell(4)}</tr><tr><td>Elasticity</td>${cell(2)}${cell(5)}</tr></table>`; };
 
-THEORY.push({ sec: 0, kicker: 'Elasticity on a straight line', title: 'Same slope, different elasticity', create() {
-  const F = line20(), T = { ta: 1, tb: 1 }, B = { ba: 1, bb: 1 };
+// Slide 5. Left: demand as equal stairs and a figure that walks down. Right: the starting price and quantity as towers of blocks, so a percent is "how many of the blocks".
+// State: x start quantity (price 20 − 2x); r, g the price and quantity part of the step (0…1); tw towers, hs the two marked stairs, hue the stairs by elasticity.
+function stairs() {
+  const g = new THREE.Group(), S = {}, c = new Chart({ w: 8.6, h: 9.6, xMax: 10.6, yMax: 21, title: 'Demand: P = 20 − 2Q', color: C.cs, xt: [2, 4, 6, 8, 10].map((x) => [x]), yt: [4, 8, 12, 16, 20].map((y) => [y]) });
+  c.group.position.x = -3.7; const man = pawn(C.profit, 0.95); c.group.add(man);
+  const B = 0.5, PX = 3.3, QX = 7.1, geo = new THREE.BoxGeometry(1.15, B * 0.86, 1.15), pt = new Tokens(18, { geo, color: C.cs }), qt = new Tokens(11, { geo, color: C.cs }), red = new THREE.Color(C.loss), blue = new THREE.Color(C.cs), k = new THREE.Color();
+  const mk = (cls, col, x, y) => { const l = label('', cls, col); l.position.set(x, y, 0.8); g.add(l); return l; };
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(6.6, 0.1, 2), new THREE.MeshStandardMaterial({ color: '#13203f', roughness: 0.25, metalness: 0.6 })); floor.position.set(5.3, -0.1, 0);
+  const pn = mk('axis', C.ink, PX, -0.65), qn = mk('axis', C.ink, QX, -0.65), pl = mk('val', C.loss, PX + 0.35, 0), ql = mk('val', C.gain, QX, 0), top = mk('big', C.profit, 0, 12.6); g.add(c.group, pt.mesh, qt.mesh, floor);
+  const base = { x: 2, r: 0, g: 0, tw: 0, st: 1, hs: 0, hue: 0, pl: 0, ql: 0, man: 0, t: 0 }; Object.assign(S, base);
+  const F = { g, S, text: '', to: (o = {}) => ({ ...base, ...o }) };
+  F.render = () => {
+    const p = 20 - 2 * S.x, n = S.x, still = Math.abs(n - Math.round(n)) < 0.01 ? 1 : 0; // no percent labels while walking
+    c.line('d', [0, 20], [10, 0], { color: C.cs, r: 0.05, text: 'D', tx: 0.1, ty: 1 });
+    for (let q = 1; q <= 9; q++) { const y = 20 - 2 * q, v = clamp(S.st * 9 - q + 1), m = q === 2 || q === 8, w = S.hs * (m ? 1 : 0), dim = 1 - 0.75 * S.hs * (m ? 0 : 1), far = 0.95 * dim, thick = 0.055 + 0.05 * Math.max(w, S.hue * 0.8), hue = S.hue > 0.5 ? (q < 5 ? C.gain : q === 5 ? C.profit : C.loss) : null;
+      const a = c.line('v' + q, [q, y], [q, y - 2], { color: C.loss, r: thick, z: 0.2, o: v ? far : 0, grow: v, text: m ? '−$2' : '', tx: -0.62, ty: 0.5 }), h = c.line('h' + q, [q, y - 2], [q + 1, y - 2], { color: C.gain, r: thick, z: 0.2, o: v ? far : 0, grow: v, text: m ? '+1' : '', tx: -0.4, ty: -0.45 });
+      a.m.userData.r = h.m.userData.r = thick; a.m.material.color.set(hue ?? C.loss); h.m.material.color.set(hue ?? C.gain); if (m) { a.l.op(w); h.l.op(w); } }
+    for (const [q, e] of [[2, '4'], [5, '1'], [8, '0.25']]) c.text('e' + q, q + 1.5, 21 - 2 * q, `|E| = ${e}`, { color: q < 5 ? C.gain : q === 5 ? C.profit : C.loss, o: S.hue });
+    // the figure: down with r, across with g, small hops while x changes
+    const mx = S.x + S.g, my = p - 2 * S.r; man.visible = S.man > 0.02; man.scale.setScalar(0.95 * Math.max(S.man, 0.01)); man.position.copy(c.P(mx, my, 0.55)); man.position.y += Math.abs(Math.sin(S.x * Math.PI)) * 0.55 + Math.sin(clamp(S.g) * Math.PI) * 0.4;
+    // towers: the two top price blocks turn red and slide out, one green block lands on the quantity tower
+    for (let i = 0; i < 18; i++) { const s = clamp(p - i) * S.tw, out = i >= p - 2.001 ? S.r : 0, e = (1 - Math.cos(out * Math.PI)) / 2; pt.put(i, PX + e * 0.85, (i + 0.5) * B + e * 0.12, 0, s, k.copy(blue).lerp(red, clamp(out * 3))); }
+    for (let i = 0; i < 11; i++) { const last = i === Math.round(n) && S.g > 0.001, s = (last ? clamp(S.g * 4) : clamp(n - i)) * S.tw; qt.put(i, QX, (i + 0.5) * B + (last ? (1 - S.g) ** 2 * 5 : 0), 0, s, last ? C.gain : C.cs); }
+    pt.done(); qt.done(); floor.visible = S.tw > 0.02; const N = Math.round;
+    pn.set(`Price: $${N(p)}`).op(S.tw); qn.set(`Quantity: ${N(n)}`).op(S.tw);
+    pl.position.y = p * B + 1.3; pl.set(`2 of ${N(p)}<br>−${fmt(200 / N(p), 1)}%`).op(S.pl * S.tw * still); ql.position.y = (n + 1) * B + 1.15; ql.set(`1 on ${N(n)}<br>+${fmt(100 / N(n), 1)}%`).op(S.ql * S.tw * still);
+    top.set(F.text).op(S.t);
+  };
+  F.render(); F.beat = (label_, say_, o, text = '', dur = 1.4) => ({ label: label_, say: say_, to: F.to({ ...o, t: text ? 1 : 0 }), dur, run() { F.text = text; } }); return F;
+}
+// two bars on one scale (full width = 100%): how long is the quantity bar compared with the price bar?
+const bars = (p, q) => `<div class="pb">${[['Price', p, 'l', '−'], ['Quantity', q, 'g', '+']].map(([n, v, cl, s]) => (v == null ? '' : `<span>${n}</span><i><u class="${cl}" style="width:${v}%"></u></i><b>${s}${fmt(v, 1)}%</b>`)).join('')}</div>`;
+
+THEORY.push({ sec: 0, kicker: 'Elasticity on a straight line', title: 'Same slope, different elasticity', create(ctx) {
+  const F = stairs(), T = { x: 2, tw: 1, man: 1 }, B = { x: 8, tw: 1, man: 1 }, cut = { r: 1, pl: 1 }, both = { r: 1, g: 1, pl: 1, ql: 1 };
   const beats = [
-    F.beat('', 'We lower the price by <b>$2</b> in two places: near the <b>top</b> and near the <b>bottom</b>. We need only two rules.' + eq('Percent change', 'change ÷ start × 100') + eq('Elasticity', 'quantity % ÷ price %'), {}),
-    F.beat('Go to the top', '<b>Top.</b> We start at $16, where people buy 2 units. We cut the price to $14.' + eq('Price', '$16 → $14', 'it falls by $2') + eq('Quantity', '2 → 3', 'it rises by 1 unit'), { ...T, tv: 1, th: 1 }, 'Top: −$2, +1 unit'),
-    F.beat('Top: price in percent', '<b>Top, price.</b> The change is 2. The start is 16.' + eq('Price falls by', '2 ÷ 16 × 100 = 12.5%', 'small, because $16 is a high price') + led(1), { ...T, tv: 1 }, 'Price: −12.5%'),
-    F.beat('Top: quantity in percent', '<b>Top, quantity.</b> The change is 1. The start is 2.' + eq('Quantity rises by', '1 ÷ 2 × 100 = 50%', 'big, because 2 units is very little') + led(2), { ...T, th: 1 }, 'Quantity: +50%'),
-    F.beat('Top: elasticity', '<b>Top, elasticity.</b> Divide the two percents.' + eq('Elasticity', '50 ÷ 12.5 = 4', `more than 1, so demand is ${EL}`) + led(3), { ...T, tv: 1, th: 1 }, 'Elasticity at the top: 4'),
-    F.beat('Go to the bottom', '<b>Bottom.</b> We start at $4, where people buy 8 units. We cut the price to $2.' + eq('Price', '$4 → $2', 'it falls by $2, the same as before') + eq('Quantity', '8 → 9', 'it rises by 1 unit, the same as before'), { ...B, bv: 1, bh: 1 }, 'Bottom: −$2, +1 unit'),
-    F.beat('Bottom: price in percent', '<b>Bottom, price.</b> The change is 2. The start is 4.' + eq('Price falls by', '2 ÷ 4 × 100 = 50%', 'big, because $4 is a low price') + led(4), { ...B, bv: 1 }, 'Price: −50%'),
-    F.beat('Bottom: quantity in percent', '<b>Bottom, quantity.</b> The change is 1. The start is 8.' + eq('Quantity rises by', '1 ÷ 8 × 100 = 12.5%', 'small, because 8 units is a lot') + led(5), { ...B, bh: 1 }, 'Quantity: +12.5%'),
-    F.beat('Bottom: elasticity', '<b>Bottom, elasticity.</b> Divide the two percents.' + eq('Elasticity', '12.5 ÷ 50 = 0.25', `less than 1, so demand is ${IN}`) + led(6), { ...B, bv: 1, bh: 1 }, 'Elasticity at the bottom: 0.25'),
-    F.beat('Compare', '<b>Compare.</b> The steps were equal: −$2 and +1 unit. The percents were not, because the <b>starting numbers</b> are different.' + led(6) + '<div class="eq"><span>Remember</span><b>Same slope, different percents</b></div>', { tv: 1, th: 1, bv: 1, bh: 1, el: 1 }, 'Top 4, bottom 0.25'),
+    F.beat('', 'Think of the demand line as <b>stairs</b>. Every stair is the same: <span class="in">down $2</span>, <span class="el">across 1 unit</span>.', {}),
+    F.beat('What is the slope?', '<b>Slope</b> counts <b>dollars and units</b>. Take a stair near the top and a stair near the bottom.' + eq('Top stair', '−2 ÷ 1 = −2') + eq('Bottom stair', '−2 ÷ 1 = −2', 'the same slope everywhere'), { hs: 1 }, 'Slope: −2 everywhere'),
+    F.beat('What is elasticity?', '<b>Elasticity</b> counts <b>percents</b>. So we must ask: a change <b>out of how much?</b>' + eq('Percent change', 'change ÷ start × 100') + eq('Elasticity', 'quantity % ÷ price %'), { hs: 1 }),
+    F.beat('Stand at the top', '<b>Top of the stairs.</b> The price is $16: a <b>tall</b> tower of 16 blocks. People buy 2 units: a <b>short</b> tower of 2 blocks.', T, 'Top: 16 and 2'),
+    F.beat('Price: down $2', '<b>Take 2 blocks from the price.</b> The tower has 16 blocks, so we hardly see it.' + eq('2 of 16', '2 ÷ 16 × 100 = 12.5%') + bars(12.5), { ...T, ...cut }, 'Price: a small change'),
+    F.beat('Quantity: up 1', '<b>Add 1 block to the quantity.</b> The tower had only 2 blocks, so this is half of it.' + eq('1 on 2', '1 ÷ 2 × 100 = 50%') + bars(12.5, 50), { ...T, ...both }, 'Quantity: a big change'),
+    F.beat('Compare the two bars', '<b>The quantity bar is 4 times longer.</b>' + bars(12.5, 50) + eq('Elasticity at the top', '50 ÷ 12.5 = 4', `more than 1: demand is ${EL}`), { ...T, ...both }, 'Top: elasticity 4'),
+    F.beat('Walk down the stairs', '<b>Now walk down.</b> At every stair the price tower gets <b>shorter</b> and the quantity tower gets <b>taller</b>. At the bottom: price $4, quantity 8.', B, 'Bottom: 4 and 8', 4.2),
+    F.beat('Price: down $2', '<b>Take 2 blocks from the price again.</b> The same 2 blocks, but now the tower has only 4. Half of it is gone.' + eq('2 of 4', '2 ÷ 4 × 100 = 50%') + bars(50), { ...B, ...cut }, 'Price: a big change'),
+    F.beat('Quantity: up 1', '<b>Add 1 block to the quantity again.</b> The same 1 block, but on a tower of 8.' + eq('1 on 8', '1 ÷ 8 × 100 = 12.5%') + bars(50, 12.5), { ...B, ...both }, 'Quantity: a small change'),
+    F.beat('Compare the two bars', '<b>The quantity bar is now 4 times shorter.</b>' + bars(50, 12.5) + eq('Elasticity at the bottom', '12.5 ÷ 50 = 0.25', `less than 1: demand is ${IN}`), { ...B, ...both }, 'Bottom: elasticity 0.25'),
+    F.beat('The whole line', '<b>So why?</b> The step never changes. The <b>towers</b> change.' + led(6) + '<div class="eq"><span>Remember</span><b>Same step, different percent</b></div>', { hue: 1 }, 'Slope: always −2. Elasticity: 4 → 1 → 0.25'),
   ];
-  return { group: F.g, S: F.S, beats, render: F.render, view: VIEW, html: say };
+  return { group: F.g, S: F.S, beats, render: F.render, view: { dir: [-0.12, 0.13, 1], target: [0, 5.7, 0], w: 19, h: 17.5 },
+    html: say + '<details class="more"><summary>Try it: stand on any stair</summary><label class="sl"><span><em>Start quantity</em><b id="stq"></b></span><input id="sts" type="range" min="1" max="9" step="1" value="5"></label><div id="sto"></div></details>',
+    mount(el) {
+      const s = el.querySelector('#sts'), show = () => { const q = +s.value, p = 20 - 2 * q, a = 200 / p, b = 100 / q, e = b / a; el.querySelector('#stq').textContent = q; el.querySelector('#sto').innerHTML = bars(a, b) + eq('Price', `2 ÷ ${p} × 100 = ${fmt(a, 1)}%`) + eq('Quantity', `1 ÷ ${q} × 100 = ${fmt(b, 1)}%`) + eq('Elasticity', `${fmt(b, 1)} ÷ ${fmt(a, 1)} = ${fmt(e, 2)}`, e > 1.001 ? EL : e < 0.999 ? IN : 'exactly 1'); return [q, e]; };
+      show(); s.oninput = () => { const [q, e] = show(); F.text = `Elasticity: ${fmt(e, 2)}`; ctx.manual(F, F.to({ x: q, tw: 1, man: 1, ...both, t: 1 })); };
+    } };
 } });
 
 THEORY.push({ sec: 0, kicker: 'Elasticity and revenue', title: 'Where is revenue highest?', create(ctx) {

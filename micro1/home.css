@@ -55,17 +55,12 @@ a { color: inherit; }
 .chip.soon { color: var(--mut); } .chip.soon b { color: #cbd5e1; }
 .chip.soon:hover, .chip.soon.hot { background: rgba(251,191,36,.08); border-color: rgba(251,191,36,.25); }
 .lock, .tent { font-size: 13px; }
-/* never run under the contact card: compact chips on laptop widths, wrap if still too wide */
+/* never run under the feedback button: compact chips on laptop widths, wrap if still too wide */
 @media (min-width: 861px) { .chapters { max-width: calc(100vw - 2 * 262px); } }
 @media (min-width: 861px) and (max-width: 1640px) { .chip { padding: 8px 10px; gap: 6px; font-size: 12.5px; } }
 
-/* contact */
-.contact { position: fixed; right: 18px; bottom: 18px; z-index: 6; padding: 12px 14px; font-size: 13px; min-width: 210px; }
-.contact-title { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--mut); margin-bottom: 8px; }
-.contact .row { white-space: nowrap; display: flex; align-items: center; gap: 8px; margin-top: 6px; }
-.contact a { text-decoration: none; } .contact a:hover { color: var(--mint); text-decoration: underline; }
-.ico { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.1); font-size: 12px; }
-.ico.fb { background: #1877f2; color: #fff; font-weight: 800; font-size: 13px; }
+/* feedback button */
+.contact { position: fixed; right: 18px; bottom: 18px; z-index: 6; padding: 13px 18px; border-radius: 14px; font-size: 14px; font-weight: 700; color: #1c1503; background: linear-gradient(90deg, #fbbf24, #f9a8d4); text-decoration: none; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.4); } .contact:hover { filter: brightness(1.08); }
 
 .toast { position: fixed; left: 50%; bottom: 90px; max-width: calc(100vw - 32px); width: max-content; text-align: center; transform: translate(-50%, 20px); z-index: 12; opacity: 0; pointer-events: none;
   padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; color: #1c1917; background: var(--amber); box-shadow: 0 10px 30px rgba(0,0,0,.4);
@@ -78,19 +73,16 @@ body.picking #scene { cursor: pointer; }
   .hero { top: 64px; }
   .sub { font-size: 13px; }
   .switch { left: 50%; transform: translateX(-50%); top: 12px; }
-  .contact { left: 50%; right: auto; transform: translateX(-50%); bottom: auto; top: 190px; min-width: 0; padding: 8px 12px; display: flex; gap: 12px; align-items: center; }
-  .contact-title { display: none; } .contact .row { margin: 0; }
   .card { display: none; }
-  .chapters { flex-wrap: nowrap; gap: 4px; padding: 4px; bottom: 12px; }
-  .chip { padding: 7px 10px; font-size: 12px; gap: 6px; }
+  .chapters { flex-wrap: nowrap; gap: 2px; padding: 4px; bottom: 12px; width: calc(100vw - 24px); }
+  .chip { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 4px; height: 48px; padding: 4px 2px; font-size: 12px; } .chip b { font-size: 12px; } .chip.soon { flex-grow: 1.3; } .lock, .tent { font-size: 12px; line-height: 14px; }
   .chip .ct { display: none; }
 }
 
-/* anonymous feedback button (contact card) and the end-of-semester reminder */
-.contact .fbk { display: block; margin-top: 10px; padding: 9px 12px; border-radius: 11px; text-align: center; font-weight: 700; color: #1c1503 !important; background: linear-gradient(90deg, #fbbf24, #f9a8d4); text-decoration: none !important; white-space: nowrap; } .contact .fbk:hover { filter: brightness(1.08); }
+/* end-of-semester reminder */
 .evalnote { position: fixed; top: 16px; right: 16px; z-index: 9; width: 272px; display: flex; gap: 8px; align-items: flex-start; padding: 11px 8px 11px 14px; border-radius: 14px; border: 1px solid rgba(251,191,36,.45); background: rgba(38,28,8,.94); color: #f6ecd0; font-size: 14px; line-height: 1.45; } .evalnote b { color: #fde68a; } .evalnote a { color: #fde68a; } .evalnote button { flex: none; width: 30px; height: 30px; border: 0; border-radius: 9px; background: none; color: inherit; font-size: 14px; cursor: pointer; } .evalnote button:hover { background: rgba(255,255,255,.12); }
 @media (min-width: 861px) and (max-width: 1320px) { .evalnote { width: calc(22vw - 28px); font-size: 13px; padding: 9px 4px 9px 11px; } }
 @media (max-width: 860px) {
-  .contact { display: grid; grid-template-columns: auto auto; gap: 8px 16px; justify-content: center; width: max-content; max-width: calc(100vw - 24px); } .contact .fbk { grid-column: 1 / -1; margin: 0; }
-  .evalnote { top: 292px; left: 12px; right: 12px; width: auto; }
+  .evalnote { top: 176px; left: 12px; right: 12px; width: auto; padding: 8px 6px 8px 12px; font-size: 13px; }
 }
+@media (max-width: 860px) { .contact { right: 12px; bottom: 80px; padding: 11px 14px; font-size: 13px; } .toast { bottom: 134px; } }

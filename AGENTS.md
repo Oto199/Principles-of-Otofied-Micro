@@ -29,7 +29,7 @@ Each chapter is a 3D slide deck the TA presents live, which students can also op
 - Works as a static projection too (readable without touching anything), and on a phone.
 
 **A good home page**
-- 3D world + a chapter bar (works without WebGL), locked/coming chapters shown minimally (🔒 + number), contact card, no byline.
+- 3D world + a chapter bar (works without WebGL), locked/coming chapters shown minimally (🔒 + number), one feedback button, no byline; on phones the bar is one slim row.
 - One tasteful, subject-themed easter egg that also teaches something.
 - A switch between courses when there is more than one.
 
@@ -79,7 +79,7 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
   `ask/ask.js`, and the description in `ask/index.html`. Votes are Umami events (`office hour · coming: yes`); written questions (and the optional name) are
   the data of the `office hour · question` event. If Umami is blocked, the page says so and offers Gmail.
 - Respect `prefers-reduced-motion` (skip fly-in animations, no autorotate).
-- Contact email is assembled at runtime (`['otar.kantidze','iset.ge'].join('@')`) to avoid scrapers. Contact card shows "Oto Kant" (Facebook) + email.
+- Contact email is assembled at runtime (`['otar.kantidze','iset.ge'].join('@')`) to avoid scrapers. "Oto Kant" (Facebook) and the email are on `feedback/`, not on the home pages.
   Home pages have **no "by Otar Kantidze" byline**; slides have a small "by Otar Kantidze" watermark in the footer.
 
 ## 3. Slide-deck architecture (Micro 1 pattern; Principles ch9 is the same idea)

@@ -40,7 +40,7 @@ Exercise statements to project before revealing each answer slide, plus answer k
 ## Layout
 
 ```
-index.html        home page (3D chapter planets + contact)
+index.html        home page (3D chapter planets)
 analytics.js      visitor statistics (Umami Cloud, cookieless): page views + which step people reach
 home/             home page script and styles
 feedback/         anonymous questions, bug reports and chapter requests at /feedback/ (stored as Umami events)
