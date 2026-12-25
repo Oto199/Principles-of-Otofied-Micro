@@ -1,4 +1,4 @@
-// Summary quiz: the questions, their worked solutions and the graphs. Used by the phone page (index.html) and the projector page (class.html).
+// Summary quiz: the questions, their worked solutions and the graphs.
 // step: [text, marks added to the graph]. marks: { q, p, x, y } a point (x, y: show its value on that axis), { area, c, t } a shaded area.
 const D = '#38bdf8', R = '#a78bfa', GOLD = '#fbbf24', RED = '#fb7185', GREEN = '#4ade80';
 const A = { title: 'Demand: P = 100 − Q/10', sub: 'MC = $20', xMax: 1000, xt: [200, 400, 600, 800], lines: [[[0, 100], [1000, 0], D, 'D', [945, 9]], [[0, 100], [500, 0], R, 'MR', [487, 7]], [[0, 20], [1000, 20], '#fff', 'MC', [1012, 18]]],
