@@ -85,3 +85,12 @@ body.picking #scene { cursor: pointer; }
   .chip { padding: 7px 10px; font-size: 12px; gap: 6px; }
   .chip .ct { display: none; }
 }
+
+/* anonymous feedback button (contact card) and the end-of-semester reminder */
+.contact .fbk { display: block; margin-top: 10px; padding: 9px 12px; border-radius: 11px; text-align: center; font-weight: 700; color: #1c1503 !important; background: linear-gradient(90deg, #fbbf24, #f9a8d4); text-decoration: none !important; white-space: nowrap; } .contact .fbk:hover { filter: brightness(1.08); }
+.evalnote { position: fixed; top: 16px; right: 16px; z-index: 9; width: 272px; display: flex; gap: 8px; align-items: flex-start; padding: 11px 8px 11px 14px; border-radius: 14px; border: 1px solid rgba(251,191,36,.45); background: rgba(38,28,8,.94); color: #f6ecd0; font-size: 14px; line-height: 1.45; } .evalnote b { color: #fde68a; } .evalnote a { color: #fde68a; } .evalnote button { flex: none; width: 30px; height: 30px; border: 0; border-radius: 9px; background: none; color: inherit; font-size: 14px; cursor: pointer; } .evalnote button:hover { background: rgba(255,255,255,.12); }
+@media (min-width: 861px) and (max-width: 1320px) { .evalnote { width: calc(22vw - 28px); font-size: 13px; padding: 9px 4px 9px 11px; } }
+@media (max-width: 860px) {
+  .contact { display: grid; grid-template-columns: auto auto; gap: 8px 16px; justify-content: center; width: max-content; max-width: calc(100vw - 24px); } .contact .fbk { grid-column: 1 / -1; margin: 0; }
+  .evalnote { top: 292px; left: 12px; right: 12px; width: auto; }
+}

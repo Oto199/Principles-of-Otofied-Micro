@@ -43,6 +43,7 @@ Exercise statements to project before revealing each answer slide, plus answer k
 index.html        home page (3D chapter planets + contact)
 analytics.js      visitor statistics (Umami Cloud, cookieless): page views + which step people reach
 home/             home page script and styles
+feedback/         anonymous questions, bug reports and chapter requests at /feedback/ (stored as Umami events)
 quiz/             summary quiz at /quiz/ (phones) and /quiz/class.html (projector: QR code, timer, solutions)
 ask/              office-hour form at /ask/ (not linked from the home page): votes and written questions are stored as Umami events
 ch8/              Externalities: source in src/, `npm run build` writes index.html and quiz.html

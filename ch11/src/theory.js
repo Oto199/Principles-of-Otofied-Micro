@@ -34,7 +34,7 @@ export const THEORY = [
       { label: '1. Draw MR', say: 'To sell one more unit, it must lower the price. So <b>MR is below demand</b>: 100 − 2Q.', to: F.to({ mr: 1 }) },
       { label: '2. Find the quantity', say: '<b>MR = MC:</b> 100 − 2Q = 40, so <b>Q = 30</b>.', to: F.to({ mr: 1, mq: 1 }) },
       { label: '3. Find the price', say: 'Go <b>up to demand</b>: P = 100 − 30 = <b>$70</b>. Profit is (70 − 40) × 30 = <span class="g">$900</span>.', to: F.to({ ...MON, pr: 1 }) }],
-    html: how('Find the monopoly price', ['Demand P = a − bQ → <b>MR = a − 2bQ</b> (double the slope).', 'Set <b>MR = MC</b>. You get Q.', 'Put Q into <b>demand</b>. You get P.'], [27]) })),
+    html: how('Find the monopoly price', ['Demand P = a − bQ → <b>MR = a − 2bQ</b> (double the slope).', 'Set <b>MR = MC</b>. You get Q.', 'Put Q into <b>demand</b>. You get P.'], [27]) + '<p class="note"><b>This chapter is partly open.</b> It has the main theory and problems 27, 32, 34 and 35. Need more? <a href="../feedback/?about=ch11" style="color:#7dd3fc">Request the rest</a></p>' })),
   slide('Competition and monopoly', 'A monopoly sells less, for more', (F) => ({
     beats: [
       { say: 'The same demand and the same cost. Only the number of sellers changes.', to: F.to() },

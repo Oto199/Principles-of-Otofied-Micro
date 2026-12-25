@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { startDeck } from '../../ch12/src/engine.js?v=4';
 import { C, Chart, fmt, gsap, label, usd } from '../../ch12/src/kit.js';
-import { THEORY, dn, qm, up } from './theory.js?v=6';
+import { THEORY, dn, qm, up } from './theory.js?v=7';
 import { clearBack, helpButton, helpMenu } from './links.js?v=6';
 
 const FRONT = [-0.1, 0.13, 1], GREY = '#7f8ea8', VIEW = { dir: FRONT, target: [0, 5.9, 0], w: 18.5, h: 17.5 };

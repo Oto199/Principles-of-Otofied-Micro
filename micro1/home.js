@@ -326,3 +326,5 @@ renderer.setAnimationLoop(() => {
   if (shakeAmt) camera.position.add(new THREE.Vector3((Math.random() - 0.5) * shakeAmt, (Math.random() - 0.5) * shakeAmt, 0));
   renderer.render(scene, camera); labels.render(scene, camera);
 });
+
+import('../feedback/evaluation.js').then((m) => m.remind());

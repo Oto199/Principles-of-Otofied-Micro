@@ -16,7 +16,7 @@ const CHAPTERS = [
     topics: ['Two markets, two prices', 'Why arbitrage gets in the way', 'Perfect price discrimination', 'Tying & bundling', 'All 38 practice problems, solved'] },
   // 10 and 11 share the outer orbit, on opposite sides
   { ch: 10, kind: 'soon', r: 18, a0: 5.4, size: 1.15, c1: 0x64748b, c2: 0xfbbf24 },
-  { ch: 11, title: 'Monopoly', url: 'ch11/', c1: 0xfbbf24, c2: 0x38bdf8, kind: 'crown', r: 18, a0: 5.4 - Math.PI, size: 1.25,
+  { ch: 11, title: 'Monopoly', part: true, url: 'ch11/', c1: 0xfbbf24, c2: 0x38bdf8, kind: 'crown', r: 18, a0: 5.4 - Math.PI, size: 1.25,
     topics: ['Theory in six short slides', 'Problem 27: competition or monopoly', 'Problem 32: higher cost, lower demand', 'Problem 34: an inferior good', 'Problem 35: more buyers, lower cost'] },
 ];
 const hex = (c) => '#' + c.toString(16).padStart(6, '0');
@@ -179,8 +179,8 @@ const planets = CHAPTERS.map((c, i) => {
   // label under the planet
   const el = document.createElement('div');
   el.className = 'plabel' + (open ? '' : ' soon');
-  el.innerHTML = open ? `<div class="n">Chapter ${c.ch}</div><div class="t">${c.title}</div>`
-    : `<div class="n">Chapter ${c.ch}</div><div class="t">🚧 Coming soon</div>`;
+  el.innerHTML = open ? `<div class="n">Chapter ${c.ch}</div><div class="t">${c.title}</div>${c.part ? '<div class="part">partly open</div>' : ''}`
+    : `<div class="n">Chapter ${c.ch}</div><a class="req" href="feedback/?about=ch${c.ch}">+ Request<span> this chapter</span></a>`;
   const label = new CSS2DObject(el); label.position.set(0, open ? -c.size - 1.25 : -c.size * 1.25 - 0.9, 0); holder.add(label);
 
   return { c, i, open, holder, body, globe, ring, fx, angle: c.a0, speed: 0.9 / Math.pow(c.r, 1.2), hover: 0 };
@@ -298,8 +298,8 @@ function setHover(p) {
   card.className = 'glass card' + (p.open ? '' : ' soon');
   card.style.setProperty('--c', hex(c.c1)); card.style.setProperty('--c2', hex(c.c2));
   card.innerHTML = p.open
-    ? `<div class="n">Chapter ${c.ch}</div><h3>${c.title}</h3><ul>${c.topics.map((t) => `<li>${t}</li>`).join('')}</ul><span class="go">Click to fly in →</span>`
-    : `<div class="n">Chapter ${c.ch}</div><h3>Coming soon</h3><p>This planet is still under construction.</p><span class="go">🚧 Under construction</span>`;
+    ? `<div class="n">Chapter ${c.ch}</div><h3>${c.title}</h3><ul>${c.topics.map((t) => `<li>${t}</li>`).join('')}</ul>${c.part ? '<p>Partly open: more problems can be added.</p>' : ''}<span class="go">Click to fly in →</span>`
+    : `<div class="n">Chapter ${c.ch}</div><h3>Coming soon</h3><p>This planet is still under construction. Do you want it sooner?</p><span class="go">Click to request it →</span>`;
   card.hidden = false;
 }
 
@@ -349,8 +349,8 @@ function choose(p) {
   if (flying) return;
   if (!p.open) {
     gsap.fromTo(p.body.rotation, { z: 0 }, { keyframes: [{ z: 0.35 }, { z: -0.3 }, { z: 0.2 }, { z: -0.1 }, { z: 0 }], duration: 0.6, ease: 'power1.out' });
-    toast.textContent = `🚧 Chapter ${p.c.ch} is still under construction. Coming soon!`;
-    toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    toast.textContent = `Opening the request form for Chapter ${p.c.ch}…`;
+    toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.classList.remove('show'); location.href = `feedback/?about=ch${p.c.ch}`; }, reduced ? 0 : 700);
     return;
   }
   flying = true; setHover(null);
@@ -363,7 +363,7 @@ function choose(p) {
   tl.to(controls.target, { x: target.x, y: target.y, z: target.z, duration: 0.7, ease: 'power2.inOut' }, 0);
   tl.to(camera.position, { x: end.x, y: end.y, z: end.z, duration: 1.3, ease: 'power3.in' }, 0.15);
   tl.to(p.body.scale, { x: 1.6, y: 1.6, z: 1.6, duration: 1.2, ease: 'power2.in' }, 0.2);
-  tl.to('#labels, .hero, .chapters, .contact, .switch', { opacity: 0, duration: 0.5 }, 0.1);
+  tl.to('#labels, .hero, .chapters, .contact, .switch, .evalnote', { opacity: 0, duration: 0.5 }, 0.1);
   tl.to('#fade', { opacity: 1, duration: 0.35 }, 1.15);
 }
 
@@ -373,7 +373,7 @@ addEventListener('pageshow', (e) => {
   flying = false; moved = false; controls.enabled = true; controls.autoRotate = !reduced;
   camera.position.copy(HOME.pos); controls.target.copy(HOME.tgt);
   planets.forEach((p) => p.body.scale.setScalar(1));
-  gsap.set('#labels, .hero, .chapters, .contact, .switch', { opacity: 1 }); gsap.set('#fade', { opacity: 0 });
+  gsap.set('#labels, .hero, .chapters, .contact, .switch, .evalnote', { opacity: 1 }); gsap.set('#fade', { opacity: 0 });
 });
 
 if (matchMedia('(pointer: coarse)').matches) document.querySelector('.sub').textContent = 'Every planet is a chapter. Tap one to fly in.';
@@ -381,6 +381,7 @@ if (matchMedia('(pointer: coarse)').matches) document.querySelector('.sub').text
 // contact email, assembled at runtime
 const mail = document.getElementById('mail');
 const addr = ['otar.kantidze', 'iset.ge'].join('@');
+import('../feedback/evaluation.js').then((m) => m.remind());
 mail.textContent = addr; mail.href = 'mailto:' + addr;
 
 // ---------- layout + loop ----------
