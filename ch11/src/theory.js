@@ -1,7 +1,7 @@
 // Nine short theory slides to read before the problems. Slides 1–4, 7 and 8 use one illustrative firm: P = 100 − Q, MC = $40.
 import * as THREE from 'three';
 import { C, Chart, fmt, label, usd } from '../../ch12/src/kit.js';
-import { EL, IN, SLOPE, eq } from './slope.js?v=12';
+import { EL, IN, SLOPE, eq } from './slope.js?v=13';
 
 const GREY = '#7f8ea8', VIEW = { dir: [-0.1, 0.13, 1], target: [0, 5.9, 0], w: 18.5, h: 17.5 }, say = '<div class="say" aria-live="polite"></div>';
 const how = (title, steps, use) => `<div class="how"><b>${title}</b><ol>${steps.map((x) => `<li>${x}</li>`).join('')}</ol><div class="use"><span>Use it in</span>${use.map((n) => `<button data-q="${n}">${n > 40 ? 'Problem' : 'Question'} ${n}</button>`).join('')}</div></div>`;

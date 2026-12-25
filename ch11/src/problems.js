@@ -1,7 +1,7 @@
 // Problem set 11 on monopoly: questions 1–40 and problems 41–44. Questions, options, answers and numbers from the problem set; graphs marked "illustrative" are added.
 import { C } from '../../ch12/src/kit.js';
-import { A, D, L, MC, MR, P, T, U, plot, questions, rect, seq, twoShifts } from './plot.js?v=12';
-import { extra } from './extra.js?v=12';
+import { A, D, L, MC, MR, P, T, U, plot, questions, rect, seq, twoShifts } from './plot.js?v=13';
+import { extra } from './extra.js?v=13';
 
 const { cs, lo, mr, mc, profit, loss, gain, hi } = C, GREY = '#94a3b8', ILL = 'illustrative numbers';
 
