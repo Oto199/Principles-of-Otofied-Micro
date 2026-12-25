@@ -1,32 +1,43 @@
 // Slides 5–7: why one straight line has one slope but many elasticities.
-// 5: demand P = 20 − 2Q as nine people with maximum prices, so +$2 always loses exactly one of them. 6: two coffee carts on that line: the same step, different percents.
+// 5: demand P = 20 − 2Q as nine people with maximum prices, so +$2 always loses exactly one of them. 6: the same row of people, copied to a high and a low price: the same step, different percents.
 // 7: a cinema (Q = 120 − 10P) on a seesaw.
 import * as THREE from 'three';
-import { C, Chart, Tokens, clamp, fmt, label, pawn, rod, solid, usd, V } from '../../ch12/src/kit.js';
+import { C, Chart, clamp, fmt, label, pawn, solid, usd } from '../../ch12/src/kit.js';
 
 export const eq = (what, sum, note = '') => `<div class="eq"><span>${what}</span><b>${sum}</b>${note ? `<span>${note}</span>` : ''}</div>`, EL = '<span class="el">elastic</span>', IN = '<span class="in">inelastic</span>';
-const side = (a, b) => `<div class="sd">${a}${b}</div>`; // two boxes next to each other, like the two carts
-const say = '<div class="say" aria-live="polite"></div>', ONE = C.mr, TWO = C.cs, pct = (v) => fmt(v, 1) + '%';
-const two = (rows, last) => `<table class="ar led wd"><tr><th></th><th>Expensive</th><th>Cheap</th></tr>${rows.map(([a, b, c], i) => `<tr class="${i === rows.length - 1 && last ? 'hl' : ''}"><td>${a}</td><td><b>${b}</b></td><td><b>${c}</b></td></tr>`).join('')}</table>`;
+const side = (a, b) => `<div class="sd">${a}${b}</div>`; // two boxes next to each other: high price, low price
+const say = '<div class="say" aria-live="polite"></div>', pct = (v) => fmt(v, 1) + '%';
+const two = (rows, last) => `<table class="ar led wd"><tr><th></th><th>High price</th><th>Low price</th></tr>${rows.map(([a, b, c], i) => `<tr class="${i === rows.length - 1 && last ? 'hl' : ''}"><td>${a}</td><td><b>${b}</b></td><td><b>${c}</b></td></tr>`).join('')}</table>`;
 const box = (w, h, d, col, x, y, z, o) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), solid(col, o)); m.position.set(x, y, z); return m; };
 
-// ---------- slide 5: the demand line is a row of people ----------
-// Person q pays at most 20 − 2q. State: pr the price, sh the price sheet, ln the demand line, a2 / a8 person 2 / 8 leaves, gap the $2 steps between neighbours
-const people = { sec: 0, kicker: 'Elasticity on a straight line', title: 'Who leaves when the price rises?', create() {
-  const g = new THREE.Group(), c = new Chart({ w: 13.5, h: 9.6, xMax: 10.8, yMax: 21.5, title: 'Demand: P = 20 − 2Q', sub: 'one person at each point of the line', color: C.cs, xLabel: 'Person', yLabel: 'Maximum price', xt: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((x) => [x]), yt: [4, 8, 12, 16, 20].map((y) => [y]) });
-  const top = label('', 'big', C.profit); top.position.set(0, 12.9, 0); g.add(c.group, top); const Z = 0.75, W = 0.82;
-  const P = Array.from({ length: 9 }, (_, i) => { const q = i + 1, max = 20 - 2 * q, h = c.Y(max), x = c.X(q), bar = box(W, h, 0.8, '#ffffff', x, h / 2, Z), m = pawn(C.cs, 0.78), l = label(usd(max), 'val', C.ink); l.position.set(x, Math.min(h / 2, h - 0.35), Z + 0.5); c.group.add(bar, m, l); return { q, max, h, x, bar, m, l }; });
-  const base = { pr: 16, sh: 0, ln: 0, a2: 0, a8: 0, gap: 0, t: 0 }, S = { ...base }, on = new THREE.Color(C.cs), off = new THREE.Color('#334155'), red = new THREE.Color(C.loss), k = new THREE.Color(); let text = '';
-  const render = () => {
-    for (const { q, max, h, x, bar, m } of P) {
-      const a = q === 2 ? S.a2 : q === 8 ? S.a8 : 0, buys = S.sh < 0.01 ? 1 : 1 - S.sh * (1 - clamp(1 + (max - S.pr) / 0.8));
+// ---------- the row of people, used by slides 5 and 6 ----------
+// Person q pays at most 20 − 2q. set(v): pr the price, sh the price sheet, ln the demand line, out { person: 0…1 leaving }, gap the $2 steps between neighbours,
+// hue the line by elasticity, col the price as a column (old price + the red $2), box the money (price × buyers) with its text, few = only the labels that matter (two small rows)
+function row(old = 0) {
+  const c = new Chart({ w: 13.5, h: 9.6, xMax: 10.8, yMax: 21.5, title: 'Demand: P = 20 − 2Q', sub: 'one person at each point of the line', color: C.cs, xLabel: 'Person', yLabel: 'Maximum price', xt: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((x) => [x]), yt: [4, 8, 12, 16, 20].map((y) => [y]) });
+  const Z = 0.75, W = 0.82, on = new THREE.Color(C.cs), off = new THREE.Color('#334155'), red = new THREE.Color(C.loss), k = new THREE.Color();
+  const P = Array.from({ length: 9 }, (_, i) => { const q = i + 1, max = 20 - 2 * q, h = c.Y(max), x = c.X(q), bar = box(W, h, 0.8, '#ffffff', x, h / 2, Z), m = pawn(C.cs, 0.78), l = label(usd(max), 'val', C.ink); l.position.set(x, Math.min(h / 2, h - 0.35), Z + 0.5); c.group.add(bar, m, l); return { q, max, h, x, bar, m, l }; }), marks = c.group.children.filter((o) => o.isCSS2DObject && /tick|axis/.test(o.element.className));
+  const cx = c.X(10.35), ho = Math.max(c.Y(old), 0.01), h2 = c.Y(2), pa = box(0.62, ho, 0.8, C.sheet, cx, ho / 2, Z + 0.3), pb = box(0.62, h2, 0.8, C.loss, cx, ho + h2 / 2 + 0.04, Z + 0.3); c.group.add(pa, pb);
+  return { c, set(v) {
+    marks.forEach((o) => o.op(v.few ? 0 : 1));
+    for (const { q, max, h, x, bar, m, l } of P) {
+      const a = v.out?.[q] ?? 0, buys = 1 - v.sh * (1 - clamp(1 + (max - v.pr) / 0.8));
       k.copy(off).lerp(on, buys); if (a > 0.02) k.lerp(red, clamp(a * 4)); bar.material.color.copy(k); bar.material.emissive.copy(k); m.tint('#' + k.getHexString()); m.lit(1);
-      m.position.set(x, h + Math.sin(clamp(a) * Math.PI) * 0.8 - a * a * h, Z + a * 2.1); m.scale.setScalar(0.78 * Math.max(1 - clamp(a * 2.2 - 1.2), 0.001)); }
-    c.line('d', [0, 20], [10, 0], { color: C.profit, r: 0.07, z: Z + 0.5, o: S.ln, grow: S.ln });
-    c.sheet('s', S.pr, { o: S.sh, text: `Price ${usd(S.pr)}`, alpha: 0.22 });
-    for (let q = 1; q <= 8; q++) c.line('g' + q, [q + 0.5, 20 - 2 * q], [q + 0.5, 18 - 2 * q], { color: C.loss, r: 0.07, z: Z + 0.6, o: S.gap, text: '$2', tx: 0.72, ty: 1.75 });
-    top.set(text).op(S.t);
-  };
+      l.op(v.few && (v.box > 0.3 || !(q in v.out)) ? 0 : 1); m.position.set(x, h + Math.sin(clamp(a) * Math.PI) * 0.8 - a * a * h, Z + a * 2.1); m.scale.setScalar(0.78 * Math.max(1 - clamp(a * 2.2 - 1.2), 0.001)); }
+    c.line('d', [0, 20], [10, 0], { color: C.profit, r: 0.07, z: Z + 0.5, o: v.ln, grow: v.ln });
+    c.line('el', [0, 20], [5, 10], { color: C.gain, r: 0.12, z: Z + 0.55, o: v.hue ?? 0 }); c.line('in', [5, 10], [10, 0], { color: C.loss, r: 0.12, z: Z + 0.55, o: v.hue ?? 0 });
+    c.sheet('s', v.pr, { o: v.sh, text: `Price ${usd(v.pr)}`, alpha: 0.22 });
+    for (let q = 1; q <= 8; q++) c.line('g' + q, [q + 0.5, 20 - 2 * q], [q + 0.5, 18 - 2 * q], { color: C.loss, r: 0.07, z: Z + 0.6, o: v.gap ?? 0, text: '$2', tx: 0.72, ty: 1.75 });
+    pa.visible = pb.visible = (v.col ?? 0) > 0.02; pa.scale.y = pb.scale.y = Math.max(v.col ?? 0, 0.001); pa.position.y = ho / 2 * pa.scale.y; pb.position.y = (ho + h2 / 2 + 0.04) * pb.scale.y;
+    const n = v.n ?? 0; c.area('box', [[0.5, 0], [n + 0.5, 0], [n + 0.5, v.pr], [0.5, v.pr]], { color: C.profit, o: v.box ?? 0, text: v.boxText ?? '', alpha: 0.62, z: Z + 0.55, depth: 0.12, min: 0.1 });
+  } };
+}
+
+// ---------- slide 5: the demand line is a row of people ----------
+const people = { sec: 0, kicker: 'Elasticity on a straight line', title: 'Who leaves when the price rises?', create() {
+  const g = new THREE.Group(), A = row(), top = label('', 'big', C.profit); top.position.set(0, 12.9, 0); g.add(A.c.group, top);
+  const base = { pr: 16, sh: 0, ln: 0, a2: 0, a8: 0, gap: 0, t: 0 }, S = { ...base }; let text = '';
+  const render = () => { A.set({ ...S, out: { 2: S.a2, 8: S.a8 } }); top.set(text).op(S.t); };
   render();
   const beat = (lab, t, o, head, dur = 1.5) => ({ label: lab, say: t, to: { ...base, ...o, t: 1 }, dur, run() { text = head; } });
   return { group: g, S, render, view: { dir: [-0.1, 0.17, 1], target: [0, 5.8, 0], w: 18.5, h: 17.5 }, html: say, beats: [
@@ -40,61 +51,38 @@ const people = { sec: 0, kicker: 'Elasticity on a straight line', title: 'Who le
   ] };
 } };
 
-// ---------- slide 6: one cart with its price sign, customers and money ----------
-// n customers at price p; after the step n − 1 customers at p + 2. State: up price step, lv the customer leaves, cs show the money, mx maximum prices over the heads, mo money recounted, bill what each customer changes, ps / pp percent labels, e elasticity
-function cart(name, color, cx, n, p) {
-  const g = new THREE.Group(); g.position.x = cx;
-  g.add(box(8.3, 0.12, 5, '#13203f', 0, -0.06, 0.3), box(5.4, 1.5, 1.4, '#1c2b50', -1, 0.75, 0.1), box(4.6, 2.9, 0.9, '#22345f', -1, 1.45, -1.5));
-  for (const x of [-3.2, 1.2]) g.add(rod('#94a3b8', 0.06).between(V(x, 2.9, -1.3), V(x, 4.6, -1.3)));
-  for (let i = 0; i < 8; i++) g.add(box(0.62, 0.16, 1.9, i % 2 ? '#e2e8f0' : color, -3.17 + i * 0.62, 4.65, -1));
-  const L = (cls, col, x, y, z = 1) => { const l = label('', cls, col); l.position.set(x, y, z); g.add(l); return l; };
-  const nm = L('name', C.ink, -1, 3.75, -0.9), sign = L('big', C.ink, -1, 7.6), pp = L('val', C.loss, -1, 8.75), ps = L('val', C.loss, -1, -1.25, 2.6), cash = L('val', C.profit, 3.15, 1), el = L('big', C.profit, -0.4, 10.4);
-  nm.set(name);
-  // the price as a bar: the same red $2 on a long or on a short bar
-  const u = 0.27, bar = box(1, 0.5, 0.5, color, 0, 6.5, 0), add = box(1, 0.5, 0.5, C.loss, 0, 6.5, 0); g.add(bar, add);
-  const men = Array.from({ length: n }, (_, i) => { const m = pawn(color, 1.05), back = i > 3; m.position.set(-1 + ((i % 4) - (Math.min(n, 4) - 1) / 2) * 1.25, back ? 1.5 : 0, back ? 0.1 : 1.8); g.add(m); return m; });
-  const go = men[Math.min(n, 4) - 1], home = go.position.clone(), spot = new THREE.Mesh(new THREE.RingGeometry(0.4, 0.54, 40), new THREE.MeshBasicMaterial({ color: C.loss, side: THREE.DoubleSide })); spot.rotation.x = -Math.PI / 2; spot.position.copy(home).add(V(0, 0.03, 0)); g.add(spot);
-  const bill = men.map((m) => { const out = m === go, l = L('pay', out ? C.loss : C.gain, m.position.x + (out ? 0.15 : 0), m.position.y + 1.7, m.position.z); return l.set(out ? `−$${p}` : '+$2'); }); // what each customer changes
-  const tag = men.map((m, i) => L('pay', C.ink, m.position.x, m.position.y + 1.7, m.position.z).set(usd(m === go ? p : i > 3 ? 18 - 2 * (i - 4) : p + 2 * (Math.min(n, 4) - 1 - i)))); // the maximum price of each customer
-  const coins = new Tokens(44, { geo: new THREE.CylinderGeometry(0.62, 0.62, 0.12, 28), color: C.profit }); g.add(coins.mesh);
-  return { g, set(S) {
-    const price = p + 2 * S.up, money = p * n + ((p + 2) * (n - 1) - p * n) * S.mo, w = p * u, a = Math.max(2 * u * S.up, 0.001);
-    bar.scale.x = w; bar.position.x = -1 - (w + 2 * u) / 2 + w / 2; add.scale.x = a; add.position.x = bar.position.x + w / 2 + a / 2; add.visible = S.up > 0.01;
-    sign.set(S.up > 0.5 ? `<s style="opacity:.5">$${p}</s> $${p + 2}` : `$${p}`).op(1);
-    const l = S.lv; go.position.set(home.x + l * 1.2, home.y, home.z + l * 1.7); go.position.y += Math.abs(Math.sin(l * Math.PI * 4)) * 0.3; go.scale.setScalar(1.05 * Math.max(1 - l * l * l, 0.001)); go.tint(l > 0.05 ? C.loss : color); go.lit(1); spot.visible = l > 0.3;
-    for (let i = 0; i < 44; i++) { const v = clamp(money - i) * S.cs; coins.put(i, 3.15, 0.08 + i * 0.145, 0.6, v); } coins.done();
-    tag.forEach((x, i) => x.op(S.mx).col(men[i] === go && S.lv > 0.05 ? C.loss : C.ink)); bill.forEach((x) => x.op(S.bill)); nm.op(1); cash.position.y = money * 0.145 + 0.75; cash.set(usd(money)).op(S.cs);
-    pp.set(`+$2 on $${p}: +${pct(200 / p)}`).op(S.pp); ps.set(`1 of ${n} left: −${pct(100 / n)}`).op(S.ps); el.set(`${pct(100 / n)} ÷ ${pct(200 / p)} = ${fmt(p / n / 2)}`).op(S.e);
-  } };
-}
-const carts = { sec: 0, kicker: 'Elasticity on a straight line', title: 'Same step, different result', create() {
-  const g = new THREE.Group(), W = new THREE.Group(), A = cart('Expensive cart', ONE, -4.75, 2, 16), B = cart('Cheap cart', TWO, 4.75, 8, 4), top = label('', 'big', C.profit), mid = label('', 'big', C.profit); W.add(A.g, B.g);
-  const c = new Chart({ w: 13.5, h: 9.6, xMax: 10.8, yMax: 21.5, title: 'Demand: P = 20 − 2Q', color: C.cs, xLabel: 'Customers', xt: [2, 4, 5, 6, 8, 10].map((x) => [x]), yt: [4, 8, 10, 12, 16, 20].map((y) => [y]) });
-  top.position.set(0, 12.9, 0); g.add(W, c.group, top, mid);
-  const base = { cs: 0, mx: 0, up: 0, lv: 0, mo: 0, bill: 0, ps: 0, pp: 0, e: 0, ch: 0, st: 0, hue: 0, t: 0 }, S = { ...base }; let text = '';
+// ---------- slide 6: the same row twice, at a high and at a low price ----------
+// State: sp one row (0) or two (1), up the price step, lv the person leaves, ps / pp percent labels, cl the price column, e elasticity, bx the money box, hue the line by elasticity
+const HIGH = { q: 2, p: 16 }, LOW = { q: 8, p: 4 };
+const twice = { sec: 0, kicker: 'Elasticity on a straight line', title: 'The same step, in percents', create() {
+  const g = new THREE.Group(), top = label('', 'big', C.profit); top.position.set(0, 12.9, 0); g.add(top);
+  const D = [[HIGH, -1, 'High price'], [LOW, 1, 'Low price']].map(([d, side_, name]) => { const R = row(d.p), G = new THREE.Group(); G.add(R.c.group); g.add(G);
+    const L = (cls, col, y, x = 0) => { const l = label('', cls, col); l.position.set(x, y, 1); G.add(l); return l; };
+    return { ...d, side: side_, name, R, G, ps: L('pct', C.loss, -1.7), pp: L('pct', C.sheet, -3.1), e: L('big', C.profit, 12.6) }; });
+  const n1 = label('', 'tag', C.gain), n2 = label('', 'tag', C.loss); n1.position.copy(D[0].R.c.P(5.2, 17.5, 1.5)); n2.position.copy(D[0].R.c.P(9.2, 9.5, 1.5)); D[0].R.c.group.add(n1, n2);
+  n1.set('Losing 1 of 2<br>|E| = 4: elastic'); n2.set('Losing 1 of 8<br>|E| = 0.25: inelastic');
+  const base = { sp: 0, sh: 0, up: 0, lv: 0, ps: 0, pp: 0, cl: 0, e: 0, bx: 0, hue: 0, t: 0 }, S = { ...base }; let text = '';
   const render = () => {
-    const k = clamp(1 - S.ch * 2), v = clamp(S.ch * 2 - 1); W.visible = k > 0.01; c.group.visible = v > 0.01; W.scale.setScalar(Math.max(k, 0.001)); c.group.scale.setScalar(Math.max(v, 0.001)); W.position.y = c.group.position.y = 0;
-    A.set(S); B.set(S); if (k < 0.99) W.traverse((n) => n.isCSS2DObject && n.op?.(0)); for (const o of c.group.children) if (o.isCSS2DObject && /tick|axis|ctitle/.test(o.element.className)) o.op(v > 0.9 ? 1 : 0);
-    const f = v > 0.9 ? 1 : 0, z = f * S.st, h = f * S.hue;
-    c.line('d', [0, 20], [10, 0], { color: C.cs, r: 0.07, o: f }); c.line('el', [0, 20], [5, 10], { color: C.gain, r: 0.11, z: 0.08, o: h }); c.line('in', [5, 10], [10, 0], { color: C.loss, r: 0.11, z: 0.08, o: h }); c.point('m', 5, 10, { color: C.profit, o: h });
-    for (const [id, q, p, col, name, e, e2] of [['a', 2, 16, ONE, 'Expensive cart', '4', 'elastic'], ['b', 8, 4, TWO, 'Cheap cart', '0.25', 'inelastic']]) {
-      c.point(id, q, p, { color: col, o: f, xt: String(q), yt: usd(p), z: 0.3 });
-      c.line(id + 'u', [q, p], [q, p + 2], { color: C.loss, r: 0.09, z: 0.25, o: z, grow: S.st, text: '+$2', tx: 0.75, ty: -0.45 }); c.line(id + 'l', [q, p + 2], [q - 1, p + 2], { color: C.gain, r: 0.09, z: 0.25, o: z, grow: S.st, text: '−1', tx: 0.45, ty: 0.55 });
-      c.text(id + 't', q + 2, p + (S.st > 0.5 ? 5 : 2.6), S.hue > 0.5 ? `${name}<br>|E| = ${e}: ${e2}` : name, { color: S.hue > 0.5 ? (id === 'a' ? C.gain : C.loss) : col, o: f }).col(S.hue > 0.5 ? (id === 'a' ? C.gain : C.loss) : col); }
-    top.set(text).op(S.t);
+    const f = clamp(S.sp); for (const d of D) { const n = d.q - (S.lv > 0.5 ? 1 : 0), pr = d.p + 2 * S.up;
+      d.G.visible = d.side < 0 || f > 0.02; d.G.position.set(d.side * 4.6 * f + 0.1 * f, 2.3 * f, 0); d.G.scale.set(1 - 0.41 * f, 1 - 0.29 * f, 1 - 0.41 * f);
+      d.R.c.titleL.set(f > 0.5 ? `<b>${d.name}: ${usd(d.p)}</b>` : '<b>Demand: P = 20 − 2Q</b><span>one person at each point of the line</span>');
+      d.R.set({ few: f > 0.5, pr, sh: S.sh, ln: 1, out: { [d.q]: S.lv }, col: S.cl, hue: S.hue, box: S.bx, n: d.q - S.lv, boxText: usd(Math.round(pr * n)) });
+      d.ps.set(`Customers: 1 of ${d.q} = −${pct(100 / d.q)}`).op(S.ps); d.pp.set(`Price: $2 on $${d.p} = +${pct(200 / d.p)}`).op(S.pp); d.e.set(`${pct(100 / d.q)} ÷ ${pct(200 / d.p)} = ${fmt(d.p / d.q / 2)}`).op(S.e); }
+    n1.op(S.hue); n2.op(S.hue); top.set(text).op(S.t);
   };
   render();
-  const beat = (lab, t, o, head = '', dur = 1.4) => ({ label: lab, say: t, to: { ...base, ...o, t: head ? 1 : 0 }, dur, run() { text = head; } });
-  const s1 = { mx: 1, up: 1, lv: 1 }, s2 = { ...s1, ps: 1 }, s3 = { ...s2, pp: 1 }, s4 = { ...s3, e: 1 };
-  return { group: g, S, render, view: { dir: [-0.06, 0.2, 1], target: [0, 5.6, 0], w: 19.5, h: 17.5 }, html: say, beats: [
-    beat('', '<b>The same people, two coffee carts.</b> The number over each head is the <b>maximum price</b>.' + side(eq('Expensive: $16', '2 people buy'), eq('Cheap: $4', '8 people buy')), { mx: 1 }, 'High price: few people. Low price: many people'),
-    beat('Raise both prices by $2', '<b>In each cart exactly 1 person leaves:</b> the one whose maximum was the old price.' + side(eq('Expensive: $18 now', 'the $16 person', 'leaves'), eq('Cheap: $6 now', 'the $4 person', 'leaves')) + eq('The step', '+$2, −1 person', 'the same in both carts'), s1, 'Both: +$2 and −1 person', 2.2),
-    beat('Customers in percent', '<b>1 person left. Out of how many?</b>' + side(eq('Expensive: 1 of 2', '1 ÷ 2 = 50%', '<b>half</b> of them'), eq('Cheap: 1 of 8', '1 ÷ 8 = 12.5%', 'a small part')) + eq('Remember', 'Few people: 1 is a lot'), s2, 'Customers: −50% or −12.5%'),
-    beat('Price in percent', '<b>The price rose by $2. On top of how much?</b> The red piece is the same, the bar is not.' + side(eq('Expensive: $2 on $16', '2 ÷ 16 = 12.5%', 'a small rise'), eq('Cheap: $2 on $4', '2 ÷ 4 = 50%', 'a big rise')) + eq('Careful', 'Same $2, different percent'), s3, 'Price: +12.5% or +50%'),
-    beat('Divide', '<b>Elasticity = customers % ÷ price %</b>' + two([['Step', '+$2, −1', '+$2, −1'], ['Customers', '−50%', '−12.5%'], ['Price', '+12.5%', '+50%'], ['Elasticity', '4', '0.25']], 1) + `<p style="margin:10px 0 0">Expensive: ${EL}. Cheap: ${IN}.</p>`, s4, 'Same step. Elasticity: 4 or 0.25'),
-    beat('Was it a good idea?', '<b>Before, both carts earned $32:</b> $16 × 2 and $4 × 8.<div class="qq" data-a="1"><div class="qt">Who earns more money after the price rise?</div><div class="opts"><button data-o="0"><b>A</b><span>The expensive cart</span></button><button data-o="1"><b>B</b><span>The cheap cart</span></button><button data-o="2"><b>C</b><span>Both, the step is the same</span></button></div></div>', { cs: 1, up: 1, lv: 1 }, 'Before: $32 and $32'),
-    beat('Follow the dollars', '<b>One leaves, the others pay $2 more.</b>' + two([['1 leaves', '−$16', '−$4'], ['Stay: +$2 each', '+$2', '+$14'], ['Together', '−$14', '+$10'], ['Money now', '$18', '$42']], 1) + `<p style="margin:10px 0 0"><span class="el">Elastic</span>: a higher price earns <b>less</b>. <span class="in">Inelastic</span>: a higher price earns <b>more</b>.</p>`, { cs: 1, up: 1, lv: 1, mo: 1, bill: 1 }, '$32 → $18 and $32 → $42', 1.8),
-    beat('Back to the line', '<b>Both carts are on one demand line.</b><ul><li><b>Top:</b> few people, so losing 1 is a lot: ' + EL + '.</li><li><b>Bottom:</b> many people, so losing 1 is little: ' + IN + '.</li></ul>' + eq('Remember', 'Slope: 1 person left', '<b>Elasticity: 1 person out of how many?</b>'), { ch: 1, st: 1, hue: 1 }, 'Same slope, different elasticity', 1.8),
+  const beat = (lab, t, o, head = '', dur = 1.4) => ({ label: lab, say: t, to: { ...base, ...o, t: 1 }, dur, run() { text = head; } });
+  const s0 = { sp: 1, sh: 1 }, s1 = { ...s0, up: 1, lv: 1 }, s2 = { ...s1, ps: 1 }, s3 = { ...s2, pp: 1, cl: 1 }, s4 = { ...s3, e: 1 };
+  return { group: g, S, render, view: { dir: [-0.1, 0.17, 1], target: [0, 5.8, 0], w: 18.5, h: 17.5 }, html: say, beats: [
+    beat('', '<b>The same nine people.</b> We know now: <b>+$2 always loses 1 person</b>.' + eq('New question', 'Is losing 1 person a lot?', 'It depends on <b>where</b> we stand on the line.'), {}, '+$2 always loses 1 person'),
+    beat('Take two prices', '<b>Copy the row and set two prices.</b> Blue people buy, grey people do not.' + side(eq('High price: $16', '2 people buy'), eq('Low price: $4', '8 people buy')), s0, 'The same people, two prices', 2),
+    beat('Raise both by $2', '<b>1 person leaves in both rows</b>, as on the last slide.' + side(eq('$16 → $18', '2 → 1', 'the $16 person'), eq('$4 → $6', '8 → 7', 'the $4 person')) + eq('The step', '+$2, −1 person', 'the same in both'), s1, 'Both: +$2 and −1 person', 2.2),
+    beat('Customers in percent', '<b>1 person left. Out of how many?</b> Compare red with blue.' + side(eq('High price: 1 of 2', '1 ÷ 2 = 50%', '<b>half</b> of them'), eq('Low price: 1 of 8', '1 ÷ 8 = 12.5%', 'a small part')), s2, 'Customers: −50% or −12.5%'),
+    beat('Price in percent', '<b>$2 more. On top of how much?</b> Look at the new column: the red $2 is the same, the yellow price is not.' + side(eq('$2 on $16', '2 ÷ 16 = 12.5%', 'a small rise'), eq('$2 on $4', '2 ÷ 4 = 50%', 'a big rise')), s3, 'Price: +12.5% or +50%'),
+    beat('Divide', '<b>Elasticity = customers % ÷ price %</b>' + two([['Step', '+$2, −1', '+$2, −1'], ['Customers', '−50%', '−12.5%'], ['Price', '+12.5%', '+50%'], ['Elasticity', '4', '0.25']], 1) + `<p style="margin:10px 0 0">High price: ${EL}. Low price: ${IN}.</p>`, s4, 'Same step. Elasticity: 4 or 0.25'),
+    beat('What about the money?', '<b>Before the step</b> the seller gets $32 at both prices: $16 × 2 and $4 × 8.<div class="qq" data-a="1"><div class="qt">Where does +$2 bring more money?</div><div class="opts"><button data-o="0"><b>A</b><span>At the high price</span></button><button data-o="1"><b>B</b><span>At the low price</span></button><button data-o="2"><b>C</b><span>No difference, the step is the same</span></button></div></div>', { ...s0, bx: 1 }, 'Before: $32 and $32'),
+    beat('Follow the dollars', '<b>One leaves, the others pay $2 more.</b>' + two([['1 leaves', '−$16', '−$4'], ['Stay: +$2 each', '+$2', '+$14'], ['Together', '−$14', '+$10'], ['Money now', '$18', '$42']], 1) + '<p style="margin:10px 0 0"><span class="el">Elastic</span>: a higher price earns <b>less</b>. <span class="in">Inelastic</span>: a higher price earns <b>more</b>.</p>', { ...s1, bx: 1 }, '$32 → $18 and $32 → $42', 1.8),
+    beat('Back to one line', '<b>Put the rows together again.</b> It was always one line.<ul><li><b>Top:</b> few people, so losing 1 is a lot: ' + EL + '.</li><li><b>Bottom:</b> many people, so losing 1 is little: ' + IN + '.</li></ul>' + eq('Remember', 'Slope: 1 person left', '<b>Elasticity: 1 person out of how many?</b>'), { hue: 1 }, 'Same slope, different elasticity', 2),
   ] };
 } };
 
@@ -131,4 +119,4 @@ const seesaw = { sec: 0, kicker: 'Elasticity on a straight line', title: 'The se
     html: say + '<details class="more"><summary>Try it: choose the ticket price</summary><label class="sl"><span><em>Ticket price</em><b id="stq"></b></span><input id="sts" type="range" min="1" max="11" step="1" value="8"></label><div id="sto"></div></details>',
     mount(el) { const s = el.querySelector('#sts'), show = () => { const p = +s.value, e = cin(p).e; el.querySelector('#stq').textContent = '$' + p; el.querySelector('#sto').innerHTML = f(p, e > 1.001 ? EL : e < 0.999 ? IN : 'exactly 1'); return p; }; show(); s.oninput = () => { const p = show(); text = `Elasticity: ${fmt(cin(p).e)}`; ctx.manual({ S, render }, { ...base, ...at(p), t: 1 }); }; } };
 } };
-export const SLOPE = [people, carts, seesaw];
+export const SLOPE = [people, twice, seesaw];
