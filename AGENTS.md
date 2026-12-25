@@ -47,7 +47,7 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
 
 | Course | Home | World / metaphor | Chapters |
 |---|---|---|---|
-| **Principles of Otofied Micro** (intro micro) | `/` → `index.html`, `home/` | Space: solar system. Sun = stylized star with thin **Demand (blue) / Supply (pink)** Saturn-style rings; planets = chapters | Ch. 8 Externalities (`ch8/`), Ch. 9 International Trade (`ch9/`), Ch. 11 Monopoly (`ch11/`, 5 theory slides, then only problems 27, 32, 34, 35 and one extra example), Ch. 12 Price Discrimination (`ch12/`); Ch. 10 coming soon |
+| **Principles of Otofied Micro** (intro micro) | `/` → `index.html`, `home/` | Space: solar system. Sun = stylized star with thin **Demand (blue) / Supply (pink)** Saturn-style rings; planets = chapters | Ch. 8 Externalities (`ch8/`), Ch. 9 International Trade (`ch9/`), Ch. 11 Monopoly (`ch11/`, 6 theory slides, then only problems 27, 32, 34, 35 and one extra example), Ch. 12 Price Discrimination (`ch12/`); Ch. 10 coming soon |
 | **Micro 1** (intermediate, Varian) | `/micro1/` → `micro1/index.html` | **The Utility Mountain**: terrain height = Cobb-Douglas utility, contour lines = indifference curves; chapters = camps on a trail to the summit | Ch. 8 Slutsky Equation (`micro1/ch8/`), Ch. 9 Buying and Selling (`micro1/ch9/`), Ch. 10 Intertemporal Choice (`micro1/ch10/`), Ch. 14 Consumer's Surplus (`micro1/ch14/`); locked: 12, 15, 16 |
 
 ## 2. Tech stack and rules
