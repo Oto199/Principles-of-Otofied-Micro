@@ -1,7 +1,7 @@
-// Nine short theory slides to read before the problems. Slides 1–4, 7 and 8 use one illustrative firm: P = 100 − Q, MC = $40.
+// Eleven short theory slides to read before the problems. Slides 1–4, 9 and 10 use one illustrative firm: P = 100 − Q, MC = $40.
 import * as THREE from 'three';
 import { C, Chart, fmt, label, usd } from '../../ch12/src/kit.js';
-import { EL, IN, SLOPE, eq } from './slope.js?v=13';
+import { EL, IN, SLOPE, eq } from './slope.js?v=14';
 
 const GREY = '#7f8ea8', VIEW = { dir: [-0.1, 0.13, 1], target: [0, 5.9, 0], w: 18.5, h: 17.5 }, say = '<div class="say" aria-live="polite"></div>';
 const how = (title, steps, use) => `<div class="how"><b>${title}</b><ol>${steps.map((x) => `<li>${x}</li>`).join('')}</ol><div class="use"><span>Use it in</span>${use.map((n) => `<button data-q="${n}">${n > 40 ? 'Problem' : 'Question'} ${n}</button>`).join('')}</div></div>`;
@@ -64,7 +64,7 @@ export const THEORY = [
       + how('Two shifts at once', ['Write the arrows for <b>each</b> shift.', '<b>Same direction:</b> that result is certain.', '<b>Opposite directions:</b> it depends on which shift is bigger.'], [32, 34, 35, 36]) })),
 ];
 
-// ---------- 5 and 6 are in slope.js; 7. elasticity and revenue along a straight demand curve: P = 20 − 2Q ----------
+// ---------- 5–7 are in slope.js; 8. elasticity and revenue along a straight demand curve: P = 20 − 2Q ----------
 // One idea or calculation per stage. Two equal steps (−$2, +1 unit): top $16 → $14, 2 → 3 units; bottom $4 → $2, 8 → 9 units.
 function line20() {
   const g = new THREE.Group(), c = new Chart({ w: 13.5, h: 9.6, xMax: 10.8, yMax: 21.5, title: 'Demand: P = 20 − 2Q', sub: 'a straight line: the slope is always −2', color: C.cs, xt: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((x) => [x]), yt: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20].map((y) => [y]) });
@@ -95,7 +95,7 @@ THEORY.push({ sec: 0, kicker: 'Elasticity and revenue', title: 'Where is revenue
     F.beat('The monopolist', '<b>The monopolist</b> sets MR = MC. Say each unit costs $4.' + eq('MR = MC', '20 − 4Q = 4, so Q = 4') + eq('Price', '20 − 2 × 4 = $12') + eq('So', '$12 is above $10', `it sells where demand is ${EL}`), { el: 1, mr: 1, mon: 1 }, 'Monopoly price: $12'),
   ];
   return { group: F.g, S: F.S, beats, render: F.render, view: VIEW,
-    html: say + '<details class="more"><summary>Try it: move along the demand curve</summary><label class="sl"><span><em>Quantity</em><b id="eq"></b></span><input id="eqs" type="range" min="0.5" max="9.5" step="0.5" value="3"></label><div id="eqo"></div></details><div class="use"><span>Use it in</span><button data-q="18">Question 18</button><button data-go="25">Extra example</button></div>',
+    html: say + '<details class="more"><summary>Try it: move along the demand curve</summary><label class="sl"><span><em>Quantity</em><b id="eq"></b></span><input id="eqs" type="range" min="0.5" max="9.5" step="0.5" value="3"></label><div id="eqo"></div></details><div class="use"><span>Use it in</span><button data-q="18">Question 18</button><button data-go="26">Extra example</button></div>',
     mount(el) {
       const s = el.querySelector('#eqs'), out = el.querySelector('#eqo');
       const show = () => { const q = +s.value, p = 20 - 2 * q, e = p / q / 2, m = 20 - 4 * q; el.querySelector('#eq').textContent = q; out.innerHTML = eq('Price', `20 − 2 × ${q} = $${p}`) + eq('Revenue', `${p} × ${q} = $${fmt(p * q, 1)}`) + eq('Elasticity', `½ × ${p} ÷ ${q} = ${+e.toFixed(2)}`, e > 1.001 ? EL : e < 0.999 ? IN : 'exactly 1: revenue is highest') + eq('MR', `20 − 4 × ${q} = ${m < 0 ? '−' : ''}$${Math.abs(m)}`); return [q, p * q]; };
