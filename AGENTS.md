@@ -69,6 +69,7 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
   `?v=` on `lock.js`, `main.js` and `engine.js` forces browsers past their cache; raise it when these files change.
 - **Ch. 12 theory slides stay simple:** short stage text, a `how()` box with the solving steps and jump buttons to the questions that use them,
   and the longer lecture text folded in `more()`.
+- **Ch. 12 “?” buttons:** `ch12/src/links.js` maps every question and problem part to its theory slides; keep it in step with the `how()` boxes.
 - **Office-hour form:** `ask/` (one question per screen). For a new office hour edit `EVENT` (with a new `id`), the ticket and `STEPS` in
   `ask/ask.js`, and the description in `ask/index.html`. Votes are Umami events (`office hour · coming: yes`); written questions (and the optional name) are
   the data of the `office hour · question` event. If Umami is blocked, the page says so and offers Gmail.

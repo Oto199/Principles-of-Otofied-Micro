@@ -116,3 +116,11 @@ input[type=range] { width: 100%; accent-color: var(--c, #38bdf8); height: 22px; 
 .pw { padding: 2px 11px 12px; } .qq .stps { margin-top: 7px; gap: 6px; } .qq .stp { padding: 7px 10px; font-size: 14.5px; }
 @media (prefers-reduced-motion: no-preference) { .fresh .stp, .qq.done .stp { animation: stp .5s cubic-bezier(.2,.8,.3,1) both; animation-delay: calc(var(--i) * .28s + .1s); } }
 @keyframes stp { from { opacity: 0; transform: translateY(10px); } }
+
+/* "?" on each question: jump to its theory, and the way back (src/links.js) */
+.stw { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start; } .pt { position: relative; } .pt .pq { padding-right: 50px; } .pt > .th { position: absolute; top: 7px; right: 9px; }
+.th { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(253,230,138,.55); background: rgba(251,191,36,.14); color: #fde68a; font-size: 16px; font-weight: 800; line-height: 1; padding: 0; cursor: pointer; } .th:hover, .th[aria-expanded=true] { background: #fde68a; color: #1c1503; }
+.thm { display: grid; gap: 6px; margin: 0 0 12px; padding: 10px; border-radius: 13px; border: 1px solid rgba(251,191,36,.38); background: rgba(251,191,36,.07); } .thm[hidden] { display: none; } .pt .thm { margin: 0 10px 10px; } .thm > span { font-size: 13.5px; color: #fde68a; font-weight: 600; }
+.thm button { display: grid; grid-template-columns: 28px 1fr; gap: 9px; align-items: center; text-align: left; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.05); padding: 8px 10px; font-size: 13.5px; line-height: 1.35; color: #c4cfe2; cursor: pointer; } .thm button:hover { background: rgba(255,255,255,.13); } .thm button b { display: block; font-size: 14.5px; color: #fff; }
+.thm i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; font: 700 13px ui-monospace, Menlo, monospace; color: #1c1503; background: #fde68a; }
+#backq { flex: none; align-self: stretch; border: 0; border-bottom: 1px solid rgba(251,191,36,.4); background: rgba(251,191,36,.16); color: #fde68a; font-size: 15px; font-weight: 700; padding: 11px 16px; text-align: left; cursor: pointer; } #backq:hover { background: rgba(251,191,36,.28); }

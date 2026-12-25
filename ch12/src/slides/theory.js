@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { C, Chart, Tokens, V, bar, beam, box, clamp, fmt, glass, glow, label, lerp, pawn, platform, rod, smooth, solid, usd } from '../kit.js';
 import { Blocks, Markets, Stairs } from '../scenes.js';
 import { cartridge, crate, pill, plane, printer, prismMesh, tooth } from '../props.js';
-import { def, qq, say, slider, sync } from '../ui.js?v=5';
+import { def, qq, say, slider, sync } from '../ui.js?v=6';
 
 const FRONT = [-0.1, 0.13, 1];
 const $ = (el, id) => el.querySelector('#' + id);
@@ -102,7 +102,7 @@ slide('One price, with calculus', 'The profit mountain', (ctx) => {
   const wall = new THREE.Mesh(new THREE.PlaneGeometry(W * Math.SQRT2, 7.4), glass('#ffffff', 0.09)); wall.position.y = 3.7; wall.rotation.y = Math.PI / 4; g.add(wall);
   const ball = new THREE.Mesh(new THREE.SphereGeometry(0.34, 32, 24), glow('#ffffff')), stem = rod('#ffffff', 0.03, 0.7), bl = label('', 'tag', C.profit); g.add(ball, stem, bl);
   const e = W / 2 + 0.2; for (const p of [20, 40, 60, 80, 100]) { const a = label(p === 100 ? '' : usd(p), 'tick'); a.position.set(X(p), -0.35, e + 0.35); const b = label(usd(p), 'tick'); b.position.set(e + 0.6, -0.3, Z(p)); g.add(a, b); }
-  const xa = label('price for students (Q = 60 − P)', 'axis', C.lo); xa.position.set(-1, -1.3, e + 0.9); const za = label('price for others (Q = 100 − P)', 'axis', C.hi); za.position.set(e + 1.3, -1.2, -0.6); za.center.set(0.45, 0.5); g.add(xa, za);
+  const xa = label('price for students<br>Q = 60 − P', 'axis', C.lo); xa.position.set(-1, -1.3, e + 0.9); const za = label('price for others<br>Q = 100 − P', 'axis', C.hi); za.position.set(e + 1.3, -1.2, -0.6); za.center.set(0.45, 0.5); g.add(xa, za);
   const dl = label('one price: you must stay on this line', 'tag', '#fff'); dl.position.set(X(84), 3.6, Z(84)); g.add(dl);
   const base = platform(11.4, '#334155'); base.position.y = -0.12; g.add(base);
   const beats = [

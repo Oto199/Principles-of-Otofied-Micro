@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { C, Chart, Tokens, V, bar, box, clamp, fmt, gsap, label, lerp, pawn, platform, rod, smooth, usd } from '../kit.js';
 import { Blocks, Markets, Stairs } from '../scenes.js';
 import { balance, cap, city, coffee, coupon, crate, crowd, flask, laptop, pedestal, pill, plane, ticket, tooth } from '../props.js';
-import { quizSlide } from '../ui.js?v=5';
+import { quizSlide } from '../ui.js?v=6';
 
 const FRONT = [-0.1, 0.13, 1];
 const G = (...o) => { const g = new THREE.Group(); if (o.length) g.add(...o); return g; };
