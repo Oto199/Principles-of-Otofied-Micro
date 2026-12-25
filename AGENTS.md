@@ -47,7 +47,7 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
 
 | Course | Home | World / metaphor | Chapters |
 |---|---|---|---|
-| **Principles of Otofied Micro** (intro micro) | `/` → `index.html`, `home/` | Space: solar system. Sun = stylized star with thin **Demand (blue) / Supply (pink)** Saturn-style rings; planets = chapters | Ch. 8 Externalities (`ch8/`), Ch. 9 International Trade (`ch9/`), Ch. 11 Monopoly (`ch11/`, 6 theory slides, then only problems 27, 32, 34, 35 and one extra example), Ch. 12 Price Discrimination (`ch12/`); Ch. 10 coming soon |
+| **Principles of Otofied Micro** (intro micro) | `/` → `index.html`, `home/` | Space: solar system. Sun = stylized star with thin **Demand (blue) / Supply (pink)** Saturn-style rings; planets = chapters | Ch. 8 Externalities (`ch8/`), Ch. 9 International Trade (`ch9/`), Ch. 11 Monopoly (`ch11/`, 9 theory slides, then all 44 questions of Problem set 11 grouped by figure, and one extra example), Ch. 12 Price Discrimination (`ch12/`); Ch. 10 coming soon |
 | **Micro 1** (intermediate, Varian) | `/micro1/` → `micro1/index.html` | **The Utility Mountain**: terrain height = Cobb-Douglas utility, contour lines = indifference curves; chapters = camps on a trail to the summit | Ch. 8 Slutsky Equation (`micro1/ch8/`), Ch. 9 Buying and Selling (`micro1/ch9/`), Ch. 10 Intertemporal Choice (`micro1/ch10/`), Ch. 14 Consumer's Surplus (`micro1/ch14/`); locked: 12, 15, 16 |
 
 ## 2. Tech stack and rules
@@ -69,12 +69,12 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
   `?v=` on `main.js` and `engine.js` forces browsers past their cache; raise it when these files change.
 - **Ch. 12 theory slides stay simple:** short stage text, a `how()` box with the solving steps and jump buttons to the questions that use them,
   and the longer lecture text folded in `more()`.
-- **Ch. 11** (`ch11/src/main.js`) imports `ch12/src/engine.js` and `kit.js` and links `ch12/style.css`: keep the `?v=` numbers equal, and check Ch. 11 after changing them.
+- **Ch. 11** (`ch11/src/`: `theory.js`, `problems.js` = questions, steps and graphs as data, `plot.js` = graph items with a first/last step and the question slides, `links.js` = the "?" menus; slide indexes in `data-go` count from 0) imports `ch12/src/engine.js` and `kit.js` and links `ch12/style.css`: keep the `?v=` numbers equal, and check Ch. 11 after changing them.
 - **Ch. 12 “?” buttons:** `ch12/src/links.js` maps every question and problem part to its theory slides; keep it in step with the `how()` boxes.
 - **Summary quiz:** `quiz/` (`questions.js` holds the questions, solutions and graphs; `index.html` is the phone page, `class.html` the projector page with the QR code, a timer and
   step-by-step solutions). The last Ch. 12 slide shows `quiz/qr.svg`. Same questions in the same order for everyone; by request nothing is tracked, so these two pages do not load `analytics.js`.
-- **Feedback:** `feedback/` (question, bug, chapter request, idea; no name asked). Messages are Umami events `feedback · bug` etc. with the text in the event data;
-  `?about=ch10` preselects a chapter request. `feedback/evaluation.js` holds the end-of-semester reminder on both home pages (set `URL` for a link; it stops after `UNTIL`).
+- **Feedback:** `feedback/` (question, bug, chapter request, idea; the name is optional). Messages are Umami events `feedback · bug` etc. with the text in the event data;
+  `?about=ch10` preselects a chapter request. `feedback/evaluation.js` holds the end-of-semester reminder on both home pages (`URL` is the Moodle form; it stops after `UNTIL`).
 - **Office-hour form:** `ask/` (one question per screen). For a new office hour edit `EVENT` (with a new `id`), the ticket and `STEPS` in
   `ask/ask.js`, and the description in `ask/index.html`. Votes are Umami events (`office hour · coming: yes`); written questions (and the optional name) are
   the data of the `office hour · question` event. If Umami is blocked, the page says so and offers Gmail.

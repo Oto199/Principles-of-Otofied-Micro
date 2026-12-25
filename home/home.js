@@ -16,8 +16,8 @@ const CHAPTERS = [
     topics: ['Two markets, two prices', 'Why arbitrage gets in the way', 'Perfect price discrimination', 'Tying & bundling', 'All 38 practice problems, solved'] },
   // 10 and 11 share the outer orbit, on opposite sides
   { ch: 10, kind: 'soon', r: 18, a0: 5.4, size: 1.15, c1: 0x64748b, c2: 0xfbbf24 },
-  { ch: 11, title: 'Monopoly', part: true, url: 'ch11/', c1: 0xfbbf24, c2: 0x38bdf8, kind: 'crown', r: 18, a0: 5.4 - Math.PI, size: 1.25,
-    topics: ['Theory in six short slides', 'Problem 27: competition or monopoly', 'Problem 32: higher cost, lower demand', 'Problem 34: an inferior good', 'Problem 35: more buyers, lower cost'] },
+  { ch: 11, title: 'Monopoly', url: 'ch11/', c1: 0xfbbf24, c2: 0x38bdf8, kind: 'crown', r: 18, a0: 5.4 - Math.PI, size: 1.25,
+    topics: ['Theory in nine short slides', 'MR = MC and the monopoly price', 'Surplus and deadweight loss', 'Elasticity and the markup', 'All 44 questions of Problem set 11'] },
 ];
 const hex = (c) => '#' + c.toString(16).padStart(6, '0');
 
@@ -179,7 +179,7 @@ const planets = CHAPTERS.map((c, i) => {
   // label under the planet
   const el = document.createElement('div');
   el.className = 'plabel' + (open ? '' : ' soon');
-  el.innerHTML = open ? `<div class="n">Chapter ${c.ch}</div><div class="t">${c.title}</div>${c.part ? '<div class="part">partly open</div>' : ''}`
+  el.innerHTML = open ? `<div class="n">Chapter ${c.ch}</div><div class="t">${c.title}</div>`
     : `<div class="n">Chapter ${c.ch}</div><a class="req" href="feedback/?about=ch${c.ch}">+ Request<span> this chapter</span></a>`;
   const label = new CSS2DObject(el); label.position.set(0, open ? -c.size - 1.25 : -c.size * 1.25 - 0.9, 0); holder.add(label);
 
@@ -298,7 +298,7 @@ function setHover(p) {
   card.className = 'glass card' + (p.open ? '' : ' soon');
   card.style.setProperty('--c', hex(c.c1)); card.style.setProperty('--c2', hex(c.c2));
   card.innerHTML = p.open
-    ? `<div class="n">Chapter ${c.ch}</div><h3>${c.title}</h3><ul>${c.topics.map((t) => `<li>${t}</li>`).join('')}</ul>${c.part ? '<p>Partly open: more problems can be added.</p>' : ''}<span class="go">Click to fly in →</span>`
+    ? `<div class="n">Chapter ${c.ch}</div><h3>${c.title}</h3><ul>${c.topics.map((t) => `<li>${t}</li>`).join('')}</ul><span class="go">Click to fly in →</span>`
     : `<div class="n">Chapter ${c.ch}</div><h3>Coming soon</h3><p>This planet is still under construction. Do you want it sooner?</p><span class="go">Click to request it →</span>`;
   card.hidden = false;
 }
@@ -381,7 +381,7 @@ if (matchMedia('(pointer: coarse)').matches) document.querySelector('.sub').text
 // contact email, assembled at runtime
 const mail = document.getElementById('mail');
 const addr = ['otar.kantidze', 'iset.ge'].join('@');
-import('../feedback/evaluation.js').then((m) => m.remind());
+import('../feedback/evaluation.js?v=2').then((m) => m.remind());
 mail.textContent = addr; mail.href = 'mailto:' + addr;
 
 // ---------- layout + loop ----------
