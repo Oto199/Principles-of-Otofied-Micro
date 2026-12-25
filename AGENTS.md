@@ -47,7 +47,7 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
 
 | Course | Home | World / metaphor | Chapters |
 |---|---|---|---|
-| **Principles of Otofied Micro** (intro micro) | `/` → `index.html`, `home/` | Space: solar system. Sun = stylized star with thin **Demand (blue) / Supply (pink)** Saturn-style rings; planets = chapters | Ch. 8 Externalities (`ch8/`), Ch. 9 International Trade (`ch9/`), Ch. 12 Price Discrimination (`ch12/`); Ch. 10, 11 coming soon |
+| **Principles of Otofied Micro** (intro micro) | `/` → `index.html`, `home/` | Space: solar system. Sun = stylized star with thin **Demand (blue) / Supply (pink)** Saturn-style rings; planets = chapters | Ch. 8 Externalities (`ch8/`), Ch. 9 International Trade (`ch9/`), Ch. 11 Monopoly (`ch11/`, only problems 27, 32, 34, 35), Ch. 12 Price Discrimination (`ch12/`); Ch. 10 coming soon |
 | **Micro 1** (intermediate, Varian) | `/micro1/` → `micro1/index.html` | **The Utility Mountain**: terrain height = Cobb-Douglas utility, contour lines = indifference curves; chapters = camps on a trail to the summit | Ch. 8 Slutsky Equation (`micro1/ch8/`), Ch. 9 Buying and Selling (`micro1/ch9/`), Ch. 10 Intertemporal Choice (`micro1/ch10/`), Ch. 14 Consumer's Surplus (`micro1/ch14/`); locked: 12, 15, 16 |
 
 ## 2. Tech stack and rules
@@ -69,6 +69,7 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
   `?v=` on `main.js` and `engine.js` forces browsers past their cache; raise it when these files change.
 - **Ch. 12 theory slides stay simple:** short stage text, a `how()` box with the solving steps and jump buttons to the questions that use them,
   and the longer lecture text folded in `more()`.
+- **Ch. 11** (`ch11/src/main.js`) imports `ch12/src/engine.js` and `kit.js` and links `ch12/style.css`: keep the `?v=` numbers equal, and check Ch. 11 after changing them.
 - **Ch. 12 “?” buttons:** `ch12/src/links.js` maps every question and problem part to its theory slides; keep it in step with the `how()` boxes.
 - **Summary quiz:** `quiz/` (`questions.js` holds the questions, solutions and graphs; `index.html` is the phone page, `class.html` the projector page with the QR code, a timer and
   step-by-step solutions). The last Ch. 12 slide shows `quiz/qr.svg`. Same questions in the same order for everyone; by request nothing is tracked, so these two pages do not load `analytics.js`.

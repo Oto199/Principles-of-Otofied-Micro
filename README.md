@@ -11,7 +11,7 @@ The home page is a small 3D solar system. Hover over a planet to see what the ch
 | 8 | Externalities | [`ch8/`](ch8/) | [/ch8/](https://microbyoto.me/ch8/) (quiz: [/ch8/quiz.html](https://microbyoto.me/ch8/quiz.html)) |
 | 9 | International Trade & Trade Restrictions | [`ch9/`](ch9/) | [/ch9/](https://microbyoto.me/ch9/) |
 | 10 | 🔒 | | |
-| 11 | Coming soon | | |
+| 11 | Monopoly (problems 27, 32, 34 and 35 of Problem set 11 only) | [`ch11/`](ch11/) | [/ch11/](https://microbyoto.me/ch11/) |
 | 12 | Price Discrimination and Pricing Strategy (Lecture 12, Cowen & Tabarrok ch. 14, Problem set 12) | [`ch12/`](ch12/) | [/ch12/](https://microbyoto.me/ch12/) |
 
 ## Micro 1 (intermediate microeconomics)
@@ -48,6 +48,7 @@ ask/              office-hour form at /ask/ (not linked from the home page): vot
 ch8/              Externalities: source in src/, `npm run build` writes index.html and quiz.html
 materials/         exercise PDFs and answer keys, one folder per chapter
 ch9/              International Trade: runs straight from src/, `npm run build:css` rebuilds Tailwind
+ch11/             Monopoly: four problem slides that reuse the ch12 engine, chart kit and style sheet
 ch12/             Price Discrimination: runs straight from src/, no build step (15 theory slides, 34 multiple-choice questions, problems 35–38)
 micro1/           Micro 1 course: home page (index.html, home.js, home.css)
 micro1/shared/    shared by all Micro 1 chapters: deck runner, diagram helpers, effect bars, endowment maths, slide theme, the utility-mountain mesh

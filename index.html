@@ -35,7 +35,7 @@
     <a class="chip open" data-ch="8" href="ch8/"><span class="dot" style="--c:#22d3ee"></span><b>Ch. 8</b> Externalities</a>
     <a class="chip open" data-ch="9" href="ch9/"><span class="dot" style="--c:#818cf8"></span><b>Ch. 9</b> International Trade</a>
     <button class="chip soon" data-ch="10" type="button"><span class="lock">🔒</span><b>Ch. 10</b> Soon</button>
-    <button class="chip soon" data-ch="11" type="button"><span class="lock">🔒</span><b>Ch. 11</b> Soon</button>
+    <a class="chip open" data-ch="11" href="ch11/"><span class="dot" style="--c:#fbbf24"></span><b>Ch. 11</b> Monopoly</a>
     <a class="chip open" data-ch="12" href="ch12/"><span class="dot" style="--c:#f472b6"></span><b>Ch. 12</b> Price Discrimination</a>
     <details class="mat">
       <summary class="chip mat-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg><b>Materials</b></summary>
@@ -59,6 +59,6 @@ document.addEventListener('click',e=>{document.querySelectorAll('details.mat[ope
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.mat[open]').forEach(d=>d.open=false)});
 document.querySelectorAll('details.mat summary').forEach(s=>s.addEventListener('click',()=>setTimeout(()=>s.blur())));
 </script>
-  <script type="module" src="home/home.js"></script>
+  <script type="module" src="home/home.js?v=2"></script>
 </body>
 </html>

@@ -16,7 +16,8 @@ const CHAPTERS = [
     topics: ['Two markets, two prices', 'Why arbitrage gets in the way', 'Perfect price discrimination', 'Tying & bundling', 'All 38 practice problems, solved'] },
   // 10 and 11 share the outer orbit, on opposite sides
   { ch: 10, kind: 'soon', r: 18, a0: 5.4, size: 1.15, c1: 0x64748b, c2: 0xfbbf24 },
-  { ch: 11, kind: 'soon', r: 18, a0: 5.4 - Math.PI, size: 1.1, c1: 0x64748b, c2: 0xfbbf24 },
+  { ch: 11, title: 'Monopoly', url: 'ch11/', c1: 0xfbbf24, c2: 0x38bdf8, kind: 'crown', r: 18, a0: 5.4 - Math.PI, size: 1.25,
+    topics: ['Problem 27: competition or monopoly', 'Problem 32: higher cost, lower demand', 'Problem 34: an inferior good', 'Problem 35: more buyers, lower cost'] },
 ];
 const hex = (c) => '#' + c.toString(16).padStart(6, '0');
 
@@ -149,6 +150,7 @@ const planets = CHAPTERS.map((c, i) => {
   const tex = c.kind === 'smoke' ? planetTex('#0e7490', ['#22c55e', '#14b8a6', '#86efac', '#f472b6'], 11)
     : c.kind === 'trade' ? planetTex('#1e3a8a', ['#4f46e5', '#22c55e', '#a78bfa', '#38bdf8'], 29)
     : c.kind === 'prism' ? planetTex('#6d28d9', ['#f472b6', '#2dd4bf', '#c084fc', '#fbbf24'], 17)
+    : c.kind === 'crown' ? planetTex('#92400e', ['#fbbf24', '#f59e0b', '#38bdf8', '#fde68a'], 23)
     : planetTex('#334155', ['#475569', '#1e293b', '#64748b'], 47 + i);
   const globe = new THREE.Mesh(new THREE.SphereGeometry(c.size, 48, 32), new THREE.MeshStandardMaterial({
     map: tex, roughness: 0.75, metalness: 0.05, emissive: open ? c.c1 : 0x000000, emissiveIntensity: open ? 0.12 : 0,
@@ -167,6 +169,7 @@ const planets = CHAPTERS.map((c, i) => {
   if (c.kind === 'smoke') Object.assign(fx, smokeFx(body, c));
   if (c.kind === 'trade') Object.assign(fx, shipFx(body, c));
   if (c.kind === 'prism') Object.assign(fx, prismFx(body, c));
+  if (c.kind === 'crown') Object.assign(fx, crownFx(body, c));
   if (c.kind === 'soon') Object.assign(fx, scaffoldFx(body, c));
 
   // hit target slightly larger than the planet, easier to click
@@ -239,6 +242,19 @@ function prismFx(body, c) {
     fan.forEach((m, k) => { m.scale.x = Math.max(0.001, Math.min(1, u * 4 - 0.8 - k * 0.12)); m.material.opacity = 0.95 * Math.min(1, (1 - u) * 5); });
     g.position.y = c.size + 0.95 + Math.sin(t * 1.3) * 0.08;
   } };
+}
+
+function crownFx(body, c) {
+  // a gold crown for the only seller in the market
+  const g = new THREE.Group(); body.add(g);
+  const gold = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 0.4, metalness: 0.6, roughness: 0.3, side: THREE.DoubleSide });
+  g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.64, 0.34, 40, 1, true), gold));
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2, x = Math.cos(a) * 0.72, z = Math.sin(a) * 0.72;
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.62, 4), gold); tip.position.set(x, 0.42, z); tip.rotation.y = -a; g.add(tip);
+    const gem = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), new THREE.MeshBasicMaterial({ color: i % 2 ? 0x7dd3fc : 0xf9a8d4 })); gem.position.set(x, 0.78, z); g.add(gem);
+  }
+  return { update(dt, t) { g.rotation.y = t * 0.6; g.position.y = c.size + 0.35 + Math.sin(t * 1.3) * 0.08; } };
 }
 
 function scaffoldFx(body, c) {
