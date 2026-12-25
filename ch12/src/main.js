@@ -1,4 +1,4 @@
-import { startDeck } from './engine.js';
+import { startDeck } from './engine.js?v=3';
 import { FINALE, T } from './slides/theory.js';
 import { QUIZ } from './slides/quiz.js';
 import { PROBLEMS } from './slides/problems.js';

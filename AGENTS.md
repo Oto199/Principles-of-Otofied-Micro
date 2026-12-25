@@ -65,6 +65,8 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
   relative `<script src=".../analytics.js">` in `<head>`. It sends nothing unless `ID` is set and the host is microbyoto.me.
   The slide engines (`micro1/shared/deck.js`, `ch9/src/main.js`, `ch8/src/app.js`, `ch12/src/engine.js`) call `window.trackStep?.(n, title)` on each
   step change, giving events like `micro1/ch10 · step 5`. New pages must include the script; new engines must call `trackStep`.
+- **Ch. 12 bloom is off by default** (`?glow` turns it on for testing): on some graphics cards it turned one invalid pixel into a black box.
+  `?v=` on `lock.js`, `main.js` and `engine.js` forces browsers past their cache; raise it when these files change.
 - **Office-hour form:** `ask/` (one question per screen). For a new office hour edit `EVENT` (with a new `id`), the ticket and `STEPS` in
   `ask/ask.js`, and the description in `ask/index.html`. Votes are Umami events (`office hour · coming: yes`); written questions (and the optional name) are
   the data of the `office hour · question` event. If Umami is blocked, the page says so and offers Gmail.

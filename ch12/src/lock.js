@@ -1,7 +1,7 @@
 // Keeps the deck closed until OPEN, unless the password is typed. Only the SHA-256 of the password is stored here.
 // This is a curtain, not real security: the site is static and its files are public. Delete this file (and load main.js) to remove it.
 const OPEN = new Date('2026-12-25T11:00:00+04:00'), HASH = '2eb40e14d91341b3326eabe0c61e29d1757887b437c78fddc4fd2f23cb4dee9c', KEY = 'ch12:open';
-const start = () => { document.getElementById('gate')?.remove(); document.body.classList.remove('locked'); import('./main.js'); };
+const start = () => { document.getElementById('gate')?.remove(); document.body.classList.remove('locked'); import('./main.js?v=3'); };
 let known = false; try { known = localStorage.getItem(KEY) === HASH; } catch {}
 if (known || Date.now() >= OPEN) start();
 else {

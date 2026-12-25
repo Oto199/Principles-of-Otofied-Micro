@@ -36,7 +36,8 @@ export function startDeck(defs, sections) {
   const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.34, 0.5, 0.9); composer.addPass(bloom); composer.addPass(new OutputPass());
-  let useBloom = !small();
+  // off by default: on some graphics cards bloom spreads one invalid pixel into a large black box. Add ?glow to the address to test it.
+  let useBloom = !small() && new URLSearchParams(location.search).has('glow');
 
   // ---------- shared effects ----------
   const fx = makeFx(scene);
