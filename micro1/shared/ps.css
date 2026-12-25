@@ -13,3 +13,5 @@ h2, .crumb b { font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Ge
 @media (max-width: 899px) { .eqn { font-size: 13.5px; } .eqn > b { font-size: 17px; } }
 .ca { margin-top: 4px; font-size: 18px; font-weight: 600; line-height: 1.45; } #card .ca b { color: #6ee7b7; } .stp small { display: block; font-size: 13.5px; color: #a9bdb4; } .stp.idea { background: rgba(251,191,36,.1); border-radius: 11px; padding: 9px 11px; } .why { margin: 8px 0 0 !important; font-size: 15px !important; color: #cbd5e6; }
 @media (max-width: 899px) { .ca { font-size: 16.5px; } }
+
+.se { color: #34d399; } .ie { color: #60a5fa; } .en { color: #c084fc; } .hk { color: #f472b6; } .old3d { margin-top: 12px !important; font-size: 13.5px !important; } .old3d a { color: #a9bdb4; }

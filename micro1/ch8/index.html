@@ -3,39 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Slutsky Equation · Micro 1 · Ch. 8</title>
-  <meta name="description" content="Interactive 3D slides on the Slutsky equation: substitution and income effects, Giffen goods, Hicksian compensation and real-time pricing.">
+  <title>Chapter 8 · The Slutsky Equation · Micro 1</title>
+  <meta name="author" content="Otar Kantidze">
+  <meta name="description" content="The Slutsky equation in 7 short theory slides, then Problem set 7, Problems 1–7, solved step by step on live 3D graphs.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='2' stroke-linejoin='round'><path d='M2 20 9 7l4 6 3-4 6 11z'/></svg>">
-  <link rel="stylesheet" href="../shared/slides.css">
+  <link rel="stylesheet" href="../../ch12/style.css?v=9">
   <script src="../../ch9/vendor/gsap.min.js"></script>
   <script type="importmap">{ "imports": { "three": "../../ch9/vendor/three.module.js" } }</script>
   <script src="../../analytics.js"></script>
+  <link rel="stylesheet" href="../shared/ps.css?v=1">
 </head>
-<body data-s="1">
+<body>
   <canvas id="scene"></canvas>
   <div id="labels"></div>
+  <div id="loading">Setting up the graphs…</div>
 
-  <header class="top">
-    <a class="back" href="../" title="Micro 1: all chapters">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20 9 7l4 6 3-4 6 11z"/></svg>
-      <span>Micro 1</span>
-    </a>
-    <div class="crumb"><span>Lecture 7 · Varian Ch. 8</span><b>The Slutsky Equation</b></div>
-    <nav id="trail" aria-label="Steps"></nav>
+  <header class="top glass">
+    <a class="back" href="../" title="Micro 1: all chapters"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Micro 1</span></a>
+    <div class="crumb"><span>Problem set 7 · Varian Ch. 8</span><b>The Slutsky Equation</b></div>
+    <nav id="trail" aria-label="Slides"></nav>
     <div class="tools">
-      <button id="prev" aria-label="Previous step">‹</button>
-      <span id="count">1 / 8</span>
-      <button id="next" aria-label="Next step">›</button>
-      <button id="play" class="play" title="Space"><span id="play-l">Animate</span><kbd>Space</kbd></button>
-      <button id="reset" aria-label="Reset view" title="Reset view (R)">⟲</button>
-      <button id="full" aria-label="Fullscreen" title="Fullscreen (F)">⛶</button>
+      <button id="open-index" title="Find a slide or a problem (G)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Find a problem</span></button>
+      <button id="prev" aria-label="Previous slide">‹</button><span id="count"></span><button id="next" aria-label="Next slide">›</button>
+      <button id="reset" aria-label="Reset view" title="Reset view (R)">⟲</button><button id="full" aria-label="Fullscreen" title="Fullscreen (F)">⛶</button>
     </div>
   </header>
 
-  <main id="card" class="card"><div id="card-body"></div></main>
-  <footer class="hint"><kbd>←</kbd><kbd>→</kbd> steps · <kbd>Space</kbd> animate · <kbd>R</kbd> reset view · drag to orbit · <span class="wm">by Otar Kantidze</span></footer>
-
-  <div id="loading">Setting up base camp…</div>
-  <script type="module" src="main.js"></script>
+  <main id="card" class="glass"><div id="card-body"></div><footer id="foot"></footer></main>
+  <div id="index" role="dialog" aria-label="Find a slide or a problem"></div>
+  <footer class="hint"><kbd>←</kbd><kbd>→</kbd> slides · <kbd>Space</kbd> next stage · <kbd>G</kbd> find · drag to orbit <span>by Otar Kantidze</span></footer>
+  <noscript>This presentation needs JavaScript and WebGL.</noscript>
+  <script type="module" src="src/main.js?v=1"></script>
 </body>
 </html>
