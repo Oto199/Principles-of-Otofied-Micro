@@ -48,7 +48,7 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
 | Course | Home | World / metaphor | Chapters |
 |---|---|---|---|
 | **Principles of Otofied Micro** (intro micro) | `/` → `index.html`, `home/` | Space: solar system. Sun = stylized star with thin **Demand (blue) / Supply (pink)** Saturn-style rings; planets = chapters | Ch. 8 Externalities (`ch8/`), Ch. 9 International Trade (`ch9/`), Ch. 11 Monopoly (`ch11/`, 10 theory slides, then all 44 questions of Problem set 11 grouped by figure, and one extra example), Ch. 12 Price Discrimination (`ch12/`); Ch. 10 coming soon |
-| **Micro 1** (intermediate, Varian) | `/micro1/` → `micro1/index.html` | **The Utility Mountain**: terrain height = Cobb-Douglas utility, contour lines = indifference curves; chapters = camps on a trail to the summit | Ch. 8 Slutsky Equation (`micro1/ch8/`), Ch. 9 Buying and Selling (`micro1/ch9/`), Ch. 10 Intertemporal Choice (`micro1/ch10/`), Ch. 14 Consumer's Surplus (`micro1/ch14/`); locked: 12, 15, 16 |
+| **Micro 1** (intermediate, Varian) | `/micro1/` → `micro1/index.html` | **The Utility Mountain**: terrain height = Cobb-Douglas utility, contour lines = indifference curves; chapters = camps on a trail to the summit | Ch. 8 Slutsky Equation (`micro1/ch8/`), Ch. 9 Buying and Selling (`micro1/ch9/`), Ch. 10 Intertemporal Choice (`micro1/ch10/`), Ch. 14 Consumer's Surplus (`micro1/ch14/`), Ch. 15 Market Demand (`micro1/ch15/`, 10 theory slides, then Problem set 12, Problems 1–8); locked: 12, 16 |
 
 ## 2. Tech stack and rules
 
@@ -70,6 +70,7 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
 - **Ch. 12 theory slides stay simple:** short stage text, a `how()` box with the solving steps and jump buttons to the questions that use them,
   and the longer lecture text folded in `more()`.
 - **Ch. 11** (`ch11/src/`: `theory.js`, `problems.js` = questions, steps and graphs as data, `plot.js` = graph items with a first/last step and the question slides, `links.js` = the "?" menus; slide indexes in `data-go` count from 0) imports `ch12/src/engine.js` and `kit.js` and links `ch12/style.css`: keep the `?v=` numbers equal, and check Ch. 11 after changing them.
+- **Micro 1 Ch. 15** (`micro1/ch15/src/`: `theory.js`, `problems.js`, `graph.js`, `links.js`) uses the Principles Ch. 12 engine, `kit.js` and `style.css`, not `micro1/shared/`; its own `style.css` adds the mint colours and serif headings. Check it too after changing Ch. 12 files. No solution key was supplied for Problem set 12: the solutions were worked out here.
 - **Ch. 12 “?” buttons:** `ch12/src/links.js` maps every question and problem part to its theory slides; keep it in step with the `how()` boxes.
 - **Summary quiz:** `quiz/` (`questions.js` holds the questions, solutions and graphs; `index.html` is the student page: the solution opens as soon as an answer is picked or "Show solution" is tapped). The last Ch. 12 slide has a button to `quiz/`. Same questions in the same order for everyone; by request nothing is tracked, so this page does not load `analytics.js`.
 - **Feedback:** `feedback/` (question, bug, chapter request, idea; the name is optional). Messages are Umami events `feedback · bug` etc. with the text in the event data;

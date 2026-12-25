@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 15 · Market Demand · Micro 1</title>
+  <meta name="author" content="Otar Kantidze">
+  <meta name="description" content="Market demand and elasticity in ten short theory slides, then Problem set 12, Problems 1–8, solved step by step on live 3D graphs.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='2' stroke-linejoin='round'><path d='M2 20 9 7l4 6 3-4 6 11z'/></svg>">
+  <link rel="stylesheet" href="../../ch12/style.css?v=9">
+  <script src="../../ch9/vendor/gsap.min.js"></script>
+  <script type="importmap">{ "imports": { "three": "../../ch9/vendor/three.module.js" } }</script>
+  <script src="../../analytics.js"></script>
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div id="labels"></div>
+  <div id="loading">Setting up the graphs…</div>
+
+  <header class="top glass">
+    <a class="back" href="../" title="Micro 1: all chapters"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Micro 1</span></a>
+    <div class="crumb"><span>Problem set 12 · Varian Ch. 15</span><b>Market Demand</b></div>
+    <nav id="trail" aria-label="Slides"></nav>
+    <div class="tools">
+      <button id="open-index" title="Find a slide or a problem (G)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Find a problem</span></button>
+      <button id="prev" aria-label="Previous slide">‹</button><span id="count"></span><button id="next" aria-label="Next slide">›</button>
+      <button id="reset" aria-label="Reset view" title="Reset view (R)">⟲</button><button id="full" aria-label="Fullscreen" title="Fullscreen (F)">⛶</button>
+    </div>
+  </header>
+
+  <main id="card" class="glass"><div id="card-body"></div><footer id="foot"></footer></main>
+  <div id="index" role="dialog" aria-label="Find a slide or a problem"></div>
+  <footer class="hint"><kbd>←</kbd><kbd>→</kbd> slides · <kbd>Space</kbd> next stage · <kbd>G</kbd> find · drag to orbit <span>by Otar Kantidze</span></footer>
+  <noscript>This presentation needs JavaScript and WebGL.</noscript>
+  <script type="module" src="src/main.js?v=1"></script>
+</body>
+</html>

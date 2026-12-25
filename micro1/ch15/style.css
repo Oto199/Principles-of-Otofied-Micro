@@ -1,0 +1,13 @@
+/* Micro 1 look on top of ../../ch12/style.css: mint accents and serif headings */
+h2, .crumb b { font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif; }
+.kick, .solt, .ix h4 { color: #34d399; } .glass { background: linear-gradient(165deg, rgba(14,38,33,.9), rgba(8,20,20,.92)); border-color: rgba(52,211,153,.24); } .ix { background: #0d211c; }
+.say { background: rgba(52,211,153,.1); border-color: rgba(52,211,153,.32); line-height: 1.45; } .sec button.on { background: linear-gradient(90deg, #34d399, #fbbf24); } .sec button.was { background: rgba(52,211,153,.22); }
+.next { background: linear-gradient(90deg, #6ee7b7, #fde68a); } .pips .was::before { background: rgba(52,211,153,.5); } .pips .on::before { background: #34d399; } input[type=range] { accent-color: #34d399; }
+.eqn { display: grid; gap: 1px; margin-top: 9px; padding: 9px 13px; border-radius: 11px; background: rgba(255,255,255,.07); font-size: 14.5px; line-height: 1.4; color: #cbd5e6; } .eqn > b { font-size: 20px; line-height: 1.35; }
+.fr { display: inline-grid; vertical-align: middle; text-align: center; line-height: 1.15; margin: 0 3px; font-size: .92em; } .fr > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 5px 1px; } .fr > span:last-child { padding: 1px 5px 0; }
+.el { color: #4ade80; font-weight: 700; } .inel { color: #fb7185; font-weight: 700; } #card sup, #card sub { font-size: .72em; line-height: 0; }
+.stem { margin-bottom: 12px; } .stem .ctx { display: block; margin-bottom: 8px; color: #a9bdb4; font-size: .93em; } .qnav { flex-wrap: wrap; }
+.more .eqn { margin: 0 0 9px; } .sl span em { font-style: normal; } #card .more p { font-size: 14.5px; }
+.pips { flex: 1 1 0; min-width: 0; } .pips button { flex: 0 1 26px; min-width: 0; } #foot .next { flex: none; max-width: 62%; }
+.nw { white-space: nowrap; } .stem summary { cursor: pointer; } .stem details.ctx { font-size: .85em; } .say > .eqn:first-child { margin-top: 0; } .say ul { margin: 8px 0 0 !important; }
+@media (max-width: 899px) { .eqn { font-size: 13.5px; } .eqn > b { font-size: 17px; } }

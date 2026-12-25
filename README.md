@@ -25,6 +25,7 @@ A second course lives at **https://microbyoto.me/micro1/**: the *Utility Mountai
 | 10 | Intertemporal Choice (Varian ch. 10, Lecture 9, Problem set 9) | [`micro1/ch10/`](micro1/ch10/) | [/micro1/ch10/](https://microbyoto.me/micro1/ch10/) |
 | 12 | 🔒 | | |
 | 14 | Consumer's Surplus: Problem set 11 only, Problems 1–6 in order (Varian ch. 14) | [`micro1/ch14/`](micro1/ch14/) | [/micro1/ch14/](https://microbyoto.me/micro1/ch14/) |
+| 15 | Market Demand: 10 theory slides (elasticity, revenue, Laffer curve), then Problem set 12, Problems 1–8 (Varian ch. 15) | [`micro1/ch15/`](micro1/ch15/) | [/micro1/ch15/](https://microbyoto.me/micro1/ch15/) |
 | 15 | 🔒 | | |
 | 16 | 🔒 | | |
 
@@ -57,6 +58,7 @@ micro1/ch8/       Slutsky slides: main.js + slides/ (one module per step), no bu
 micro1/ch9/       Buying and Selling slides: main.js + slides/ (endowment maths in micro1/shared/endow.js)
 micro1/ch10/      Intertemporal Choice slides: main.js, kit.js (interest-rate helpers), slides/
 micro1/ch14/      Problem set 11: one step per problem (slides/p1…p6), parts from solutions.js; kit.js (slabs, partsUI)
+micro1/ch15/      Theory + Problem set 12; built on the engine of ch12/ (theory.js, problems.js, graph.js, links.js)
 ```
 
 The home page borrows three.js, OrbitControls, CSS2DRenderer and GSAP from `ch9/vendor/`, so no build step is needed.

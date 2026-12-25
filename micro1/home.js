@@ -17,7 +17,9 @@ const CHAPTERS = [
   ...[[12, 0.55]].map(([ch, t]) => ({ ch, t, open: false })),
   { ch: 14, t: 0.67, open: true, url: 'ch14/', title: "Consumer's Surplus", short: 'Surplus',
     pts: ['Problem set 11, Problems 1–6 in order', 'Every part (a, b, c…) worked step by step', 'CS, CV and EV; taxes, floors and ceilings'] },
-  ...[[15, 0.79], [16, 0.9]].map(([ch, t]) => ({ ch, t, open: false })),
+  { ch: 15, t: 0.79, open: true, url: 'ch15/', title: 'Market Demand', short: 'Market Demand',
+    pts: ['Theory in 10 short slides: elasticity, revenue, Laffer curve', 'Every Problem set 12 question, step by step', 'A “?” on each part opens its theory'] },
+  ...[[16, 0.9]].map(([ch, t]) => ({ ch, t, open: false })),
 ];
 
 // ---------- renderer / scene ----------
