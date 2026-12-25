@@ -49,6 +49,10 @@ const LuminosityHighPassShader = {
 
 			vec4 texel = texture2D( tDiffuse, vUv );
 
+			// local change: one invalid pixel (NaN or Inf) would be blurred into a large black box, so drop it here
+			if ( any( isnan( texel ) ) || any( isinf( texel ) ) ) texel = vec4( 0.0 );
+			texel = clamp( texel, 0.0, 100.0 );
+
 			float v = luminance( texel.xyz );
 
 			vec4 outputColor = vec4( defaultColor.rgb, defaultOpacity );

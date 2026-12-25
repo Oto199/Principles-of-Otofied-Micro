@@ -52,7 +52,7 @@ export function cartridge(c = '#22d3ee') { return G(box(0.8, 0.34, 0.75, '#1f293
 // hologram pedestal
 export function pedestal(model, color = C.cs) {
   const g = new THREE.Group(), p = platform(3.4, color); g.add(p);
-  const cone = new THREE.Mesh(new THREE.CylinderGeometry(4, 2.2, 5.2, 48, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { c: { value: new THREE.Color(color) } }, vertexShader: 'varying vec2 u; void main(){ u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'uniform vec3 c; varying vec2 u; void main(){ gl_FragColor=vec4(c*pow(1.-u.y,2.2)*.28,1.);\n#include <colorspace_fragment>\n}' }));
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(4, 2.2, 5.2, 48, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { c: { value: new THREE.Color(color) } }, vertexShader: 'varying vec2 u; void main(){ u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'uniform vec3 c; varying vec2 u; void main(){ gl_FragColor=vec4(c*pow(clamp(1.-u.y,0.,1.),2.2)*.28,1.);\n#include <colorspace_fragment>\n}' }));
   cone.position.y = 2.6; g.add(cone); const spin = new THREE.Group(); spin.add(model); g.add(spin); g.spin = spin; g.model = model; return g;
 }
 export { beam };

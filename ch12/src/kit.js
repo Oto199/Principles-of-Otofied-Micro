@@ -211,7 +211,7 @@ export function beam(color, width = 0.5) {
     vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: `uniform vec3 uC; uniform float uT, uA, uL, uG; varying vec2 vU;
       void main(){ float y = abs(vU.y - .5) * 2.; float core = exp(-y*y*38.), halo = exp(-y*y*5.) * .34;
-        float s = fract(vU.x * uL * .28 - uT * .7); float pulse = exp(-pow((s - .5) * 7., 2.));
+        float s = fract(vU.x * uL * .28 - uT * .7); float q = (s - .5) * 7.; float pulse = exp(-q * q);
         float head = 1. - smoothstep(uG - .02, uG + .001, vU.x);
         float a = (core * (.75 + pulse * .9) + halo * (.7 + pulse * .5)) * uA * head * smoothstep(0., .02, vU.x);
         gl_FragColor = vec4(mix(uC, vec3(1.), core * .35) * a, a);
