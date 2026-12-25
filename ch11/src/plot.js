@@ -1,8 +1,8 @@
 // Chapter 11 building blocks: graphs described as lists of items, and slides that hold several questions.
 import * as THREE from 'three';
 import { C, Chart, fmt, gsap, label, usd } from '../../ch12/src/kit.js';
-import { dn, qm, up } from './theory.js?v=9';
-import { clearBack, helpButton, helpMenu } from './links.js?v=9';
+import { dn, qm, up } from './theory.js?v=10';
+import { clearBack, helpButton, helpMenu } from './links.js?v=10';
 
 const FRONT = [-0.1, 0.13, 1], GREY = '#7f8ea8', VIEW = { dir: FRONT, target: [0, 5.9, 0], w: 18.5, h: 17.5 };
 export const big = (g, y) => { const l = label('', 'big', C.profit); l.position.set(0, y, 0); g.add(l); return l; };

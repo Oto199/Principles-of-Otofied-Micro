@@ -1,7 +1,7 @@
 // Extra example (not from the problem set).
 import * as THREE from 'three';
 import { C, Chart, gsap } from '../../ch12/src/kit.js';
-import { big } from './plot.js?v=9';
+import { big } from './plot.js?v=10';
 
 // ---------- extra example (not from the problem set): revenue is highest where MR = 0, profit where MR = MC ----------
 export const extra = { n: 'extra', q: 'A monopolist faces demand P = 20 − 2Q. Each unit costs $4 to make (MC = $4). Which price brings the highest <b>revenue</b>, and which brings the highest <b>profit</b>?',

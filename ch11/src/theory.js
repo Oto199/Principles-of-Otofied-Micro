@@ -141,6 +141,22 @@ THEORY.push({ sec: 0, kicker: 'Elasticity on a straight line', title: 'Same slop
     } };
 } });
 
+// Slide 6. The same idea as one short formula; the two towers are P and Q.
+THEORY.push({ sec: 0, kicker: 'Elasticity on a straight line', title: 'Slope or elasticity? The short way', create() {
+  const F = stairs(), at = (x) => ({ x, tw: 1, man: 1 });
+  const f = (p, q, e, note) => eq('P ÷ Q', `${p} ÷ ${q} = ${fmt(p / q, 1)}`, 'price tower ÷ quantity tower') + eq('Elasticity', `0.5 × ${fmt(p / q, 1)} = ${e}`, note);
+  const beats = [
+    F.beat('', '<b>Two different questions.</b>' + eq('Slope: how many dollars per unit?', '−2', 'the same everywhere') + eq('Elasticity: how many percent?', 'quantity % ÷ price %', 'different at every point'), { hs: 1 }, 'Slope: −2 everywhere'),
+    F.beat('The short formula', '<b>One formula for any point.</b> Use the slope without its minus sign.' + eq('Elasticity', '|E| = (1 ÷ slope) × (P ÷ Q)') + eq('First part', '1 ÷ 2 = 0.5', 'never changes, because the slope never changes'), {}, '|E| = 0.5 × (P ÷ Q)'),
+    F.beat('Top', '<b>Top:</b> high price, small quantity.' + f(16, 2, '4', `more than 1: demand is ${EL}`), at(2), 'Top: 0.5 × 8 = 4'),
+    F.beat('Middle', '<b>Middle:</b> walk down to $10.' + f(10, 5, '1', 'exactly 1'), at(5), 'Middle: 0.5 × 2 = 1', 2.4),
+    F.beat('Bottom', '<b>Bottom:</b> low price, large quantity.' + f(4, 8, '0.25', `less than 1: demand is ${IN}`), at(8), 'Bottom: 0.5 × 0.5 = 0.25', 2.4),
+    F.beat('All together', '<b>Only P ÷ Q changes.</b><table class="ar led"><tr><th></th><th>1 ÷ slope</th><th>P ÷ Q</th><th>|E|</th></tr><tr><td>Top</td><td>0.5</td><td>8</td><td><b>4</b></td></tr><tr><td>Middle</td><td>0.5</td><td>2</td><td><b>1</b></td></tr><tr><td>Bottom</td><td>0.5</td><td>0.5</td><td><b>0.25</b></td></tr></table>' + eq('Remember', 'Slope stays, P ÷ Q changes'), { hue: 1 }, 'Same slope. Elasticity: 4 → 1 → 0.25'),
+  ];
+  return { group: F.g, S: F.S, beats, render: F.render, view: { dir: [-0.12, 0.13, 1], target: [0, 5.7, 0], w: 19, h: 17.5 },
+    html: say + `<details class="more"><summary>Why does the formula work?</summary>${eq('One stair: quantity %', '1 ÷ Q')}${eq('One stair: price %', '2 ÷ P')}${eq('Divide them', '(1 ÷ Q) ÷ (2 ÷ P) = (1 ÷ 2) × (P ÷ Q)')}</details>` };
+} });
+
 THEORY.push({ sec: 0, kicker: 'Elasticity and revenue', title: 'Where is revenue highest?', create(ctx) {
   const F = line20();
   const beats = [
@@ -153,7 +169,7 @@ THEORY.push({ sec: 0, kicker: 'Elasticity and revenue', title: 'Where is revenue
     F.beat('The monopolist', '<b>The monopolist</b> sets MR = MC. Say each unit costs $4.' + eq('MR = MC', '20 − 4Q = 4, so Q = 4') + eq('Price', '20 − 2 × 4 = $12') + eq('So', '$12 is above $10', `it sells where demand is ${EL}`), { el: 1, mr: 1, mon: 1 }, 'Monopoly price: $12'),
   ];
   return { group: F.g, S: F.S, beats, render: F.render, view: VIEW,
-    html: say + '<details class="more"><summary>Try it: move along the demand curve</summary><label class="sl"><span><em>Quantity</em><b id="eq"></b></span><input id="eqs" type="range" min="0.5" max="9.5" step="0.5" value="3"></label><div id="eqo"></div></details><div class="use"><span>Use it in</span><button data-q="18">Question 18</button><button data-go="24">Extra example</button></div>',
+    html: say + '<details class="more"><summary>Try it: move along the demand curve</summary><label class="sl"><span><em>Quantity</em><b id="eq"></b></span><input id="eqs" type="range" min="0.5" max="9.5" step="0.5" value="3"></label><div id="eqo"></div></details><div class="use"><span>Use it in</span><button data-q="18">Question 18</button><button data-go="25">Extra example</button></div>',
     mount(el) {
       const s = el.querySelector('#eqs'), out = el.querySelector('#eqo');
       const show = () => { const q = +s.value, p = 20 - 2 * q, e = p / q / 2, m = 20 - 4 * q; el.querySelector('#eq').textContent = q; out.innerHTML = eq('Price', `20 − 2 × ${q} = $${p}`) + eq('Revenue', `${p} × ${q} = $${fmt(p * q, 1)}`) + eq('Elasticity', `½ × ${p} ÷ ${q} = ${+e.toFixed(2)}`, e > 1.001 ? EL : e < 0.999 ? IN : 'exactly 1: revenue is highest') + eq('MR', `20 − 4 × ${q} = ${m < 0 ? '−' : ''}$${Math.abs(m)}`); return [q, p * q]; };
