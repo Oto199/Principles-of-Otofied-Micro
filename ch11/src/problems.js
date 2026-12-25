@@ -1,7 +1,7 @@
 // Problem set 11 on monopoly: questions 1–40 and problems 41–44. Questions, options, answers and numbers from the problem set; graphs marked "illustrative" are added.
 import { C } from '../../ch12/src/kit.js';
-import { A, D, L, MC, MR, P, T, U, plot, questions, rect, seq, twoShifts } from './plot.js?v=16';
-import { extra } from './extra.js?v=16';
+import { A, D, L, MC, MR, P, T, U, plot, questions, rect, seq, twoShifts } from './plot.js?v=17';
+import { extra } from './extra.js?v=17';
 
 const { cs, lo, mr, mc, profit, loss, gain, hi } = C, GREY = '#94a3b8', ILL = 'illustrative numbers';
 
@@ -237,5 +237,5 @@ export const PROBLEMS = [
   mcq(q1, 'Revenue and marginal revenue'), mcq(q7, 'When MR = MC'), mcq(q10, 'Reading the graph'), mcq(q15, 'Figure 5: six areas'), mcq(q18, 'Elasticity and the markup'), mcq(q21, 'Figure 6: competition or monopoly'),
   mcq(q24, 'Figure 7: who gains, who loses'), mcq(q27, 'Figure 8: a new monopoly'), mcq(q29, 'When costs fall'), mcq(q32, 'Shifts in demand and cost'), mcq(q37, 'Policy and natural monopoly'),
   prob(p41, 'a patent'), prob(p42, 'the water filter'), prob(p43, 'a natural monopoly'), prob(p44, 'competition and monopoly'),
-  questions({ sec: 2, mark: '+', title: 'Extra example: revenue or profit', kicker: 'Extra example', items: [extra] }),
+  questions({ sec: 2, mark: '+', title: 'Extra: raise the price or not?', kicker: 'Extra example, not in the problem set', items: extra }),
 ];
