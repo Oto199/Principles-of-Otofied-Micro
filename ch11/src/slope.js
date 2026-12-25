@@ -30,7 +30,7 @@ function cart(name, color, cx, n, p) {
     sign.set(S.up > 0.5 ? `<s style="opacity:.5">$${p}</s> $${p + 2}` : `$${p}`).op(1);
     const l = S.lv; go.position.set(home.x + l * 1.2, home.y, home.z + l * 1.7); go.position.y += Math.abs(Math.sin(l * Math.PI * 4)) * 0.3; go.scale.setScalar(1.05 * Math.max(1 - l * l * l, 0.001)); go.tint(l > 0.05 ? C.loss : color); go.lit(1); spot.visible = l > 0.3;
     for (let i = 0; i < 44; i++) { const v = clamp(money - i); coins.put(i, 3.15, 0.08 + i * 0.145, 0.6, v); } coins.done();
-    cash.position.y = money * 0.145 + 0.75; cash.set(usd(money)).op(1);
+    nm.op(1); cash.position.y = money * 0.145 + 0.75; cash.set(usd(money)).op(1);
     pp.set(`+$2 on $${p}: +${pct(200 / p)}`).op(S.pp); ps.set(`1 of ${n} left: −${pct(100 / n)}`).op(S.ps); el.set(`${pct(100 / n)} ÷ ${pct(200 / p)} = ${fmt(p / n / 2)}`).op(S.e);
   } };
 }
@@ -88,7 +88,7 @@ const seesaw = { sec: 0, kicker: 'Elasticity on a straight line', title: 'The se
   };
   render();
   const at = (p) => ({ p, w: 1, a: tilt(p), man: 1 }), f = (p, note) => { const r = cin(p); return side(eq('People: 10 of ' + r.q, `10 ÷ ${r.q} = ${pct(r.a)}`), eq(`Price: $1 on $${p}`, `1 ÷ ${p} = ${pct(r.b)}`)) + eq('Elasticity', `${pct(r.a)} ÷ ${pct(r.b)} = ${fmt(r.e)}`, note); };
-  const beat = (lab, t, o, head = '', dur = 1.6) => ({ label: lab, say: t, to: { ...base, ...o, t: head ? 1 : 0 }, dur, ease: o.w ? 'back.out(1.4)' : undefined, run() { text = head; } });
+  const beat = (lab, t, o, head = '', dur = 1.6) => ({ label: lab, say: t, to: { ...base, ...o, t: head ? 1 : 0 }, dur, run() { text = head; } });
   return { group: g, S, render, view: { dir: [-0.08, 0.13, 1], target: [0, 5.7, 0], w: 19.5, h: 17.5 }, beats: [
     beat('', '<b>Another example: a cinema.</b> Every time the ticket costs <b>$1 more</b>, <b>10 people</b> stay at home. Always 10. That is the slope.' + eq('The seesaw', 'people % or price %?', 'the heavier side wins'), {}, 'Always: +$1, −10 people'),
     beat('Expensive ticket: $10', '<b>Only 20 people come.</b> If 10 stay at home, that is half of the cinema.' + f(10, `<b>people</b> are heavier: ${EL}`), at(10), 'People win: elastic'),
