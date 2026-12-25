@@ -1,7 +1,7 @@
 // Chapter 11: four theory slides (theory.js), then problems 27, 32, 34 and 35 of Problem set 11 (wording from the problem set). One slide per problem, one step per Space.
 // Uses the Ch. 12 engine, chart kit and style sheet; keep the ?v= numbers equal to the ones in ch12/.
 import * as THREE from 'three';
-import { startDeck } from '../../ch12/src/engine.js?v=3';
+import { startDeck } from '../../ch12/src/engine.js?v=4';
 import { C, Chart, fmt, gsap, label, usd } from '../../ch12/src/kit.js';
 import { THEORY, dn, qm, up } from './theory.js?v=2';
 import { clearBack, helpButton, helpMenu } from './links.js?v=2';

@@ -123,3 +123,12 @@ input[type=range] { width: 100%; accent-color: var(--c, #38bdf8); height: 22px; 
 /* last slide: the QR code of the quiz */
 .qr a { display: block; pointer-events: auto; border-radius: 24px; overflow: hidden; background: #fff; } .qr img { display: block; width: min(68vh, 46vw); height: auto; }
 @media (max-width: 899px) { .qr a { border-radius: 14px; } .qr img { width: min(calc(50vh - 92px), 76vw); } }
+
+/* PC and projector: the text card is on the left, with large text (src/engine.js centres the scene in the space on its right) */
+@media (min-width: 900px) {
+  #card { left: 12px; right: auto; width: 43vw; } #card-body { zoom: 1.12; padding: 20px 24px 16px; } #foot { zoom: 1.1; }
+  .hint { left: auto; right: 18px; }
+  .tick .in { font-size: 14.5px; } .axis .in { font-size: 15.5px; } .curve .in { font-size: 17px; } .ctitle .in { font-size: 21px; } .ctitle span { font-size: 17px; } .area .in { font-size: 17px; } .pill .in { font-size: 15.5px; } .tag .in { font-size: 15.5px; } .val .in { font-size: 19px; } .big .in { font-size: 25px; } .name .in { font-size: 16.5px; } .name small { font-size: 14.5px; }
+}
+@media (min-width: 1250px) and (min-height: 640px) { #card-body { zoom: 1.32; } #foot { zoom: 1.2; } }
+@media (min-width: 1800px) and (min-height: 850px) { #card-body { zoom: 1.65; } #foot { zoom: 1.4; } .lb .in { zoom: 1.2; } }

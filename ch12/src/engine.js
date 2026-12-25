@@ -116,7 +116,7 @@ export function startDeck(defs, sections) {
   const T = 2 * Math.tan((20 * Math.PI) / 180);
   function viewOf(s) {
     const v = s.view, c = $('card').getBoundingClientRect(), W = innerWidth, H = innerHeight;
-    const aw = small() ? W - 12 : c.left - 50, ah = small() ? c.top - 66 : H - 82 - 46;
+    const aw = small() ? W - 12 : W - c.right - 70, ah = small() ? c.top - 66 : H - 82 - 46;
     const D = Math.max((v.w * H) / (aw * T), (v.h * H) / (ah * T)), d = new THREE.Vector3(...v.dir).normalize().multiplyScalar(D);
     const t = new THREE.Vector3(...v.target); return { t, p: t.clone().add(d) };
   }
@@ -177,7 +177,7 @@ export function startDeck(defs, sections) {
     composer.setPixelRatio(ratio); composer.setSize(w, h);
     camera.aspect = w / h; camera.fov = 40;
     const c = $('card').getBoundingClientRect();
-    if (w >= 900) camera.setViewOffset(w, h, (w - c.left) / 2, -26, w, h);
+    if (w >= 900) camera.setViewOffset(w, h, -c.right / 2, -26, w, h);
     else camera.setViewOffset(w, h, 0, (h - c.top) / 2 - 34, w, h);
     camera.updateProjectionMatrix();
   }
