@@ -74,7 +74,7 @@ function done(sent) {
   const c = A.coming, fail = !stored;
   put(`<h1>${fail ? 'That did not go through' : sent ? 'Question sent' : c === 'no' ? 'Votes sent. We will miss you' : 'Votes sent. See you Friday'}</h1><p>${fail ? 'An ad blocker or a weak connection stopped it. Turn the blocker off and try again, or send your question by email.' : sent ? 'We will solve it at the office hour, right after Problem set 12.' : 'We are doing Problem set 12. What a surprise.'}</p>
     ${fail ? `<button class="btn go" id="again" style="width:100%">Try again</button><a class="btn" target="_blank" rel="noopener" href="${esc(gmail())}">Send it in Gmail</a>` : ''}${ticket}
-    ${fail ? '' : '<button class="btn" id="more" style="width:100%">Ask another question</button>'}${c === 'no' ? '' : `<a class="btn" target="_blank" rel="noopener" href="${calendar()}">Add it to Google Calendar</a>`}${Date.now() < new Date(EVENT.start) ? '' : '<a class="btn" href="../ch12/#22">Practice Problem set 12</a>'}`);
+    ${fail ? '' : '<button class="btn" id="more" style="width:100%">Ask another question</button>'}${c === 'no' ? '' : `<a class="btn" target="_blank" rel="noopener" href="${calendar()}">Add it to Google Calendar</a>`}<a class="btn" href="../ch12/#22">Practice Problem set 12</a>`);
   fan([P, L, S, T, G], -1);
   if (fail) $('#again').onclick = () => (sent || !voted ? last() : done()); else { A.text = ''; $('#more').onclick = last; }
 }

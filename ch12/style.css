@@ -90,11 +90,6 @@ input[type=range] { width: 100%; accent-color: var(--c, #38bdf8); height: 22px; 
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
-/* lock screen (src/lock.js) */
-.locked > :not(#gate) { display: none; }
-#gate { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; background: radial-gradient(circle at 50% 30%, #1b1442, #050814 65%); }
-#gate form { width: min(420px, 100%); padding: 24px; display: grid; gap: 12px; } #gate h1 { margin: 0; font-size: 26px; line-height: 1.15; } #gate p { margin: 0; line-height: 1.5; color: #cfd8e8; } #gate #wrong { color: var(--loss); } #gate #wrong:empty { display: none; } #left { color: #fde68a; font-variant-numeric: tabular-nums; }
-#gate label { font-size: 14px; color: #cfd8e8; } #gate input { display: block; width: 100%; margin-top: 5px; padding: 12px; font: inherit; font-size: 16px; color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 12px; background: rgba(5,8,20,.7); } #gate .next { justify-content: center; } #gate a { color: #7dd3fc; font-size: 14px; }
 
 /* theory slides: solving steps, jump buttons, folded lecture text */
 .say { min-height: 0; font-size: 16.5px; }

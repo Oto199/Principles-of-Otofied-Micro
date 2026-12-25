@@ -66,7 +66,7 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
   The slide engines (`micro1/shared/deck.js`, `ch9/src/main.js`, `ch8/src/app.js`, `ch12/src/engine.js`) call `window.trackStep?.(n, title)` on each
   step change, giving events like `micro1/ch10 · step 5`. New pages must include the script; new engines must call `trackStep`.
 - **Ch. 12 bloom is off by default** (`?glow` turns it on for testing): on some graphics cards it turned one invalid pixel into a black box.
-  `?v=` on `lock.js`, `main.js` and `engine.js` forces browsers past their cache; raise it when these files change.
+  `?v=` on `main.js` and `engine.js` forces browsers past their cache; raise it when these files change.
 - **Ch. 12 theory slides stay simple:** short stage text, a `how()` box with the solving steps and jump buttons to the questions that use them,
   and the longer lecture text folded in `more()`.
 - **Ch. 12 “?” buttons:** `ch12/src/links.js` maps every question and problem part to its theory slides; keep it in step with the `how()` boxes.
@@ -135,7 +135,6 @@ Typical step list for a chapter (what the Slutsky deck does):
 ch12/src/engine.js   startDeck(slides, sections): slides built on first visit, bloom (off on phones and slow machines), camera flights,
                      view = { dir, target, w, h } → the camera distance is computed so the box fits next to the card on any screen,
                      beats (Space plays a slide's next stage), "Find a problem" panel, #7 = slide 7, #q20 = question 20
-ch12/src/lock.js     password screen until 2026-12-25 11:00 Tbilisi time, then loads main.js by itself (a curtain, not real security)
 ch12/src/kit.js      colours, labels, Chart (upright 3D chart: lines, extruded areas, points, price sheets), pawns, tokens, beams, bars
 ch12/src/scenes.js   Markets (P = a − bQ in one or two markets), Stairs (willingness-to-pay staircase), Blocks (separate vs bundle).
                      Each draws itself from a flat numeric state S, so any stage can be tweened into any other
