@@ -9,14 +9,14 @@ const gsap = window.gsap;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CHAPTERS = [
   { ch: 8, t: 0.13, open: true, url: 'ch8/', title: 'The Slutsky Equation', short: 'Slutsky',
-    pts: ['Pivot and shift: substitution vs. income effect', 'Normal, inferior and Giffen goods', 'Slutsky vs. Hicks, real-time pricing', 'Every Problem set 7 question'] },
+    pts: ['Theory in 7 short slides: substitution and income effects', 'Every Problem set 7 question, step by step', 'A “?” on each part opens its theory'] },
   { ch: 9, t: 0.28, open: true, url: 'ch9/', title: 'Buying and Selling', short: 'Buying & Selling',
-    pts: ['Endowments: gross and net demand', 'Three effects: substitution, ordinary and endowment income', 'Who wins: net buyers vs net sellers', 'Labor supply, overtime and welfare kinks', 'Every Problem set 8 question'] },
+    pts: ['Theory in 8 short slides: three effects, labor supply', 'Every Problem set 8 question, step by step', 'A “?” on each part opens its theory'] },
   { ch: 10, t: 0.42, open: true, url: 'ch10/', title: 'Intertemporal Choice', short: 'Intertemporal',
-    pts: ['Present and future value', 'Borrowers, lenders and the interest rate', 'Inflation and the real interest rate', 'What capital markets are worth', 'Every Problem set 9 question'] },
+    pts: ['Theory in 8 short slides: saving, borrowing, inflation', 'Every Problem set 9 question, step by step', 'A “?” on each part opens its theory'] },
   ...[[12, 0.55]].map(([ch, t]) => ({ ch, t, open: false })),
   { ch: 14, t: 0.67, open: true, url: 'ch14/', title: "Consumer's Surplus", short: 'Surplus',
-    pts: ['Problem set 11, Problems 1–6 in order', 'Every part (a, b, c…) worked step by step', 'CS, CV and EV; taxes, floors and ceilings'] },
+    pts: ['Theory in 9 short slides: CS, CV, EV, taxes', 'Every Problem set 11 question, step by step', 'A “?” on each part opens its theory'] },
   { ch: 15, t: 0.79, open: true, url: 'ch15/', title: 'Market Demand', short: 'Market Demand',
     pts: ['Theory in 10 short slides: elasticity, revenue, Laffer curve', 'Every Problem set 12 question, step by step', 'A “?” on each part opens its theory'] },
   ...[[16, 0.9]].map(([ch, t]) => ({ ch, t, open: false })),

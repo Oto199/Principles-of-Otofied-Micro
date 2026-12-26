@@ -20,13 +20,12 @@ A second course lives at **https://microbyoto.me/micro1/**: the *Utility Mountai
 
 | Chapter | Topic | Folder | Link |
 |---|---|---|---|
-| 8 | The Slutsky Equation (Varian ch. 8, Lecture 7, Problem set 7) | [`micro1/ch8/`](micro1/ch8/) | [/micro1/ch8/](https://microbyoto.me/micro1/ch8/) |
-| 9 | Buying and Selling (Varian ch. 9, Lecture 8, Problem set 8) | [`micro1/ch9/`](micro1/ch9/) | [/micro1/ch9/](https://microbyoto.me/micro1/ch9/) |
-| 10 | Intertemporal Choice (Varian ch. 10, Lecture 9, Problem set 9) | [`micro1/ch10/`](micro1/ch10/) | [/micro1/ch10/](https://microbyoto.me/micro1/ch10/) |
+| 8 | The Slutsky Equation: 7 theory slides, then Problem set 7, Problems 1–7 (Varian ch. 8) | [`micro1/ch8/`](micro1/ch8/) | [/micro1/ch8/](https://microbyoto.me/micro1/ch8/) |
+| 9 | Buying and Selling: 8 theory slides, then Problem set 8, Problems 1–8 (Varian ch. 9) | [`micro1/ch9/`](micro1/ch9/) | [/micro1/ch9/](https://microbyoto.me/micro1/ch9/) |
+| 10 | Intertemporal Choice: 8 theory slides, then Problem set 9, Problems 1–7 (Varian ch. 10) | [`micro1/ch10/`](micro1/ch10/) | [/micro1/ch10/](https://microbyoto.me/micro1/ch10/) |
 | 12 | 🔒 | | |
-| 14 | Consumer's Surplus: Problem set 11 only, Problems 1–6 in order (Varian ch. 14) | [`micro1/ch14/`](micro1/ch14/) | [/micro1/ch14/](https://microbyoto.me/micro1/ch14/) |
+| 14 | Consumer's Surplus: 9 theory slides, then Problem set 11, Problems 1–6 (Varian ch. 14) | [`micro1/ch14/`](micro1/ch14/) | [/micro1/ch14/](https://microbyoto.me/micro1/ch14/) |
 | 15 | Market Demand: 10 theory slides (elasticity, revenue, Laffer curve), then Problem set 12, Problems 1–8 (Varian ch. 15) | [`micro1/ch15/`](micro1/ch15/) | [/micro1/ch15/](https://microbyoto.me/micro1/ch15/) |
-| 15 | 🔒 | | |
 | 16 | 🔒 | | |
 
 ## Exercise PDFs
@@ -53,12 +52,9 @@ ch9/              International Trade: runs straight from src/, `npm run build:c
 ch11/             Monopoly: eleven theory slides and all of Problem set 11, reusing the ch12 engine, chart kit and style sheet
 ch12/             Price Discrimination: runs straight from src/, no build step (15 theory slides, 34 multiple-choice questions, problems 35–38)
 micro1/           Micro 1 course: home page (index.html, home.js, home.css)
-micro1/shared/    shared by all Micro 1 chapters: deck runner, diagram helpers, effect bars, endowment maths, slide theme, the utility-mountain mesh
-micro1/ch8/       Slutsky slides: main.js + slides/ (one module per step), no build step
-micro1/ch9/       Buying and Selling slides: main.js + slides/ (endowment maths in micro1/shared/endow.js)
-micro1/ch10/      Intertemporal Choice slides: main.js, kit.js (interest-rate helpers), slides/
-micro1/ch14/      Problem set 11: one step per problem (slides/p1…p6), parts from solutions.js; kit.js (slabs, partsUI)
-micro1/ch15/      Theory + Problem set 12; built on the engine of ch12/ (theory.js, problems.js, steps.js, graph.js, text.js, links.js)
+micro1/shared/    ps.js, ps-text.js, ps.css: the "theory + problem set" format of all Micro 1 chapters (on the engine of ch12/); the other files belong to the earlier 3D decks
+micro1/chN/       index.html + src/ (theory.js, problems.js, steps.js, main.js), no build step
+micro1/chN/3d.html  the earlier 3D version of Ch. 8, 9, 10 and 14 (main.js + slides/ + solutions.js in the same folder)
 ```
 
 The home page borrows three.js, OrbitControls, CSS2DRenderer and GSAP from `ch9/vendor/`, so no build step is needed.

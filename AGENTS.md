@@ -48,7 +48,7 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
 | Course | Home | World / metaphor | Chapters |
 |---|---|---|---|
 | **Principles of Otofied Micro** (intro micro) | `/` → `index.html`, `home/` | Space: solar system. Sun = stylized star with thin **Demand (blue) / Supply (pink)** Saturn-style rings; planets = chapters | Ch. 8 Externalities (`ch8/`), Ch. 9 International Trade (`ch9/`), Ch. 11 Monopoly (`ch11/`, 11 theory slides, then all 44 questions of Problem set 11 grouped by figure, and one extra example), Ch. 12 Price Discrimination (`ch12/`); Ch. 10 coming soon |
-| **Micro 1** (intermediate, Varian) | `/micro1/` → `micro1/index.html` | **The Utility Mountain**: terrain height = Cobb-Douglas utility, contour lines = indifference curves; chapters = camps on a trail to the summit | Ch. 8 Slutsky Equation (`micro1/ch8/`), Ch. 9 Buying and Selling (`micro1/ch9/`), Ch. 10 Intertemporal Choice (`micro1/ch10/`), Ch. 14 Consumer's Surplus (`micro1/ch14/`), Ch. 15 Market Demand (`micro1/ch15/`, 10 theory slides, then Problem set 12, Problems 1–8); locked: 12, 16 |
+| **Micro 1** (intermediate, Varian) | `/micro1/` → `micro1/index.html` | **The Utility Mountain**: terrain height = Cobb-Douglas utility, contour lines = indifference curves; chapters = camps on a trail to the summit | Ch. 8 Slutsky Equation (`micro1/ch8/`), Ch. 9 Buying and Selling (`micro1/ch9/`), Ch. 10 Intertemporal Choice (`micro1/ch10/`), Ch. 14 Consumer's Surplus (`micro1/ch14/`), Ch. 15 Market Demand (`micro1/ch15/`): every chapter = 7–10 short theory slides, then its whole problem set, part by part; locked: 12, 16 |
 
 ## 2. Tech stack and rules
 
@@ -70,7 +70,8 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
 - **Ch. 12 theory slides stay simple:** short stage text, a `how()` box with the solving steps and jump buttons to the questions that use them,
   and the longer lecture text folded in `more()`.
 - **Ch. 11** (`ch11/src/`: `theory.js`, `slope.js` = slides 5–7 (slope and elasticity: demand as a row of people with maximum prices, the same row at two possible prices of one seller, then a seesaw), `problems.js` = questions, steps and graphs as data, `plot.js` = graph items with a first/last step and the question slides, `links.js` = the "?" menus; slide indexes in `data-go` count from 0) imports `ch12/src/engine.js` and `kit.js` and links `ch12/style.css`: keep the `?v=` numbers equal, and check Ch. 11 after changing them.
-- **Micro 1 Ch. 15** (`micro1/ch15/src/`: `theory.js`, `problems.js` = questions and graphs, `steps.js` = solutions in words: idea, one small calculation per click, answer, meaning; `graph.js`, `text.js`, `links.js`) uses the Principles Ch. 12 engine, `kit.js` and `style.css`, not `micro1/shared/`; its own `style.css` adds the mint colours and serif headings. Check it too after changing Ch. 12 files. No solution key was supplied for Problem set 12: the solutions were worked out here.
+- **Micro 1 chapters (8, 9, 10, 14, 15) share one format**, `micro1/shared/ps.js` + `ps-text.js` + `ps.css`, on the Principles Ch. 12 engine, `kit.js` and `style.css` (check them too after changing Ch. 12 files). A chapter folder has `src/theory.js` (slides, plus `S` = slide titles and `M` = which theory slides the "?" of each part opens), `src/problems.js` (question texts and graphs), `src/steps.js` (solutions in words: idea, one small calculation per click `'words :: calculation :: note'`, answer, meaning) and `src/main.js` (`setup({ STEPS, S, M })`, then `startDeck`). In a graph, item `f` = the list of steps that reveals it; lists + 1 = the result. All imports of `ps.js` must use the same `?v=`, or two copies load and `setup` is lost. Ch. 15 re-exports it through `graph.js` / `text.js` and keeps `S`, `M` in `links.js`.
+- **`micro1/ch{8,9,10,14}/3d.html`** = the earlier 3D decks (`main.js`, `slides/`, `solutions.js`, engine `micro1/shared/deck.js`), linked from the first theory slide. Keep them working. Problem sets 7, 8, 9 and 11 came with solutions; for Problem set 12 the solutions were worked out here.
 - **Ch. 12 “?” buttons:** `ch12/src/links.js` maps every question and problem part to its theory slides; keep it in step with the `how()` boxes.
 - **Summary quiz:** `quiz/` (`questions.js` holds the questions, solutions and graphs; `index.html` is the student page: the solution opens as soon as an answer is picked or "Show solution" is tapped). The last Ch. 12 slide has a button to `quiz/`. Same questions in the same order for everyone; by request nothing is tracked, so this page does not load `analytics.js`.
 - **Feedback:** `feedback/` (question, bug, chapter request, idea; the name is optional). Messages are Umami events `feedback · bug` etc. with the text in the event data;
@@ -82,10 +83,10 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
 - Contact email is assembled at runtime (`['otar.kantidze','iset.ge'].join('@')`) to avoid scrapers. "Oto Kant" (Facebook) and the email are on `feedback/`, not on the home pages.
   Home pages have **no "by Otar Kantidze" byline**; slides have a small "by Otar Kantidze" watermark in the footer.
 
-## 3. Slide-deck architecture (Micro 1 pattern; Principles ch9 is the same idea)
+## 3. Slide-deck architecture (the earlier Micro 1 3D decks, now `3d.html`; Principles ch9 is the same idea)
 
-Micro 1 chapters share their engine in `micro1/shared/`; a chapter folder only holds its page and its slides
-(`micro1/ch8/` and `micro1/ch9/` are the reference implementations):
+The current Micro 1 format is described in section 2 (`shared/ps.js`). The earlier 3D decks share their engine in `micro1/shared/`;
+a chapter folder only holds the page (`3d.html`) and its slides:
 
 ```
 shared/deck.js    startDeck([...slide makers]): one scene; slides are laid out along x every SPACING=80 units; camera flies
@@ -96,7 +97,7 @@ shared/map.js     COL palette, fmt/sgn number formatting, Diagram class (3D indi
 shared/bars.js    3D effect bars: default substitution / income / total, or any names + colors (ch9 uses four)
 shared/slides.css topographic theme for all chapter decks
 shared/mountain.js the utility-mountain mesh (home page and slides)
-chN/index.html    top bar (back link "Micro 1", crumb, step trail markers, prev/next, Space action button, reset, fullscreen),
+chN/3d.html       top bar (back link "Micro 1", crumb, step trail markers, prev/next, Space action button, reset, fullscreen),
                   #card side panel (text + controls), footer with key hints and watermark; links ../shared/slides.css
                   plus an optional chN/style.css for chapter-only classes
 chN/main.js       imports the slide modules and calls startDeck([...])
@@ -175,8 +176,8 @@ the card or top bar at 1440×860 and at phone width (390px: card becomes a botto
 ## 6. How to add things
 
 **New Micro 1 chapter N**
-1. Copy `micro1/ch9/index.html` and `main.js` to `micro1/chN/`; write `slides/` for the new steps (reuse `../../shared/map.js`
-   and `bars.js`); update the title/crumb/step count in `index.html` and the imports in `main.js`.
+1. Copy `micro1/ch9/index.html` and `micro1/ch9/src/` to `micro1/chN/`; write `theory.js` (with `S`, `M`), `problems.js`, `steps.js`; update titles, crumb and
+   counts in `index.html` and the section names in `main.js`. Theory: 7–10 short slides, idea before numbers, one calculation per step.
 2. In `micro1/home.js` `CHAPTERS`, set that chapter `open: true` with `url: 'chN/'`, `title`, `short` (label on the mountain) and `pts` (hover bullets).
 3. In `micro1/index.html`, add an open chip `<a class="chip open" data-ch="N" href="chN/">…` and update the locked chip text (e.g. `Ch. 12–16`). Chip titles sit in `<span class="ct">`, hidden on phones.
 4. Update the README tables.

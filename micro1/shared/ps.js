@@ -69,7 +69,7 @@ export const pair = (a, b) => (ctx) => { const g = new THREE.Group(), x = plot({
 // beats: [[button, text], …]; use: [[problem, part], …]; tr: a slider { name, min, max, step, value, draw(z, value or null), info(value) → [shown value, html] }
 export const how = (title, steps, use) => `<details class="more"><summary>In the problems: ${title}</summary><div class="how"><ol>${steps.map((x) => `<li>${x}</li>`).join('')}</ol><div class="use"><span>Use it in</span>${use.map(([n, l]) => `<button data-q="${n}" data-part="${l}">Problem ${n} (${l})</button>`).join('')}</div></div></details>`;
 export const more = (title, h) => `<details class="more"><summary>${title}</summary>${h}</details>`;
-export const old3d = '<p class="old3d"><a href="3d.html">⛰️ Open the 3D mountain version of this chapter</a></p>';
+export const old3d = '<p class="old3d"><a href="3d.html">⛰️ Open the earlier 3D version of this chapter</a></p>';
 export const theory = ({ kicker, title, scene, beats, html, tr }) => ({ sec: 0, kicker, title, create(ctx) {
   const z = scene(ctx), S = {};
   return { group: z.group, S, render() {}, view: VIEW, beats: beats.map(([lab, say], k) => ({ label: lab, say: nb(say), run() { tr?.draw(z, null); z.show(k); } })),
