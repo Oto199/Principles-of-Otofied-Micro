@@ -25,7 +25,7 @@ button, .btn { font: inherit; color: inherit; cursor: pointer; background: none;
 b { font-weight: 400; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; } header b, .sticky b { text-decoration: none; }
 /* page 1: the answers are the rows of a payoff matrix */
 .mhead, .coming button { display: grid; grid-template-columns: 1fr 72px 72px; align-items: center; } .mhead { padding: 0 8px; font-size: 18px; line-height: 1.1; color: #5b6a9c; } .mhead i { font-style: normal; text-align: center; } .coming em { font-style: normal; font-size: 27px; text-align: center; } .coming .say { grid-column: 1 / -1; }
-.rules { margin: 0 0 8px; padding-left: 22px; line-height: 1.4; } .share { grid-template-columns: 1fr 1fr; } .share button { text-align: center; font-size: 28px; }
+.rules { margin: 0 0 8px; padding-left: 22px; line-height: 1.4; } .bura { grid-template-columns: 1fr 1fr; } .bura button { text-align: center; font-size: 26px; }
 #art { height: 128px; margin: 4px 0 8px; } .doodle { display: block; width: 100%; height: 100%; overflow: visible; } .doodle text { font-family: Gochi, cursive; }
 .f { animation: boil .54s steps(1) infinite; } .f1 { animation-delay: .18s; } .f2 { animation-delay: .36s; } .f { opacity: 0; } @keyframes boil { 0% { opacity: 1; } 33.34% { opacity: 0; } }
 .row { display: flex; gap: 10px; } .row button, .btn { min-height: 52px; padding: 10px 18px; font-size: 22px; text-align: center; border: 2.5px solid var(--ink); border-radius: 200px 14px 180px 14px / 14px 180px 14px 200px; background: #fff; text-decoration: none; }

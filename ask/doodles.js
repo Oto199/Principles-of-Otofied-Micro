@@ -20,8 +20,8 @@ export function doodle([w, h, items], still) {
 const man = (x, y, arms = [-16, 18, 16, 18], mood = 'smile', col = W, s = INK) => [c(x, y - 66, 28, col, s), l(x, y - 52, x, y - 24, s), l(x, y - 24, x - 11, y, s), l(x, y - 24, x + 11, y, s), l(x, y - 44, x + arms[0], y - 44 + arms[1], s), l(x, y - 44, x + arms[2], y - 44 + arms[3], s),
   l(x - 5, y - 70, x - 5, y - 67, s, 3), l(x + 5, y - 70, x + 5, y - 67, s, 3), p({ smile: `M${x - 6} ${y - 61} Q${x} ${y - 55} ${x + 6} ${y - 61}`, flat: `M${x - 6} ${y - 60} L${x + 6} ${y - 60}`, sad: `M${x - 6} ${y - 57} Q${x} ${y - 63} ${x + 6} ${y - 57}` }[mood], null, s)];
 const shop = (x, y, col, price) => [r(x - 32, y - 50, 64, 50, W), p(`M${x - 38} ${y - 50} L${x - 30} ${y - 68} L${x + 30} ${y - 68} L${x + 38} ${y - 50} Z`, col), r(x - 8, y - 22, 16, 22, YEL), t(x, y - 30, price, 19, RED)];
-const pizza = (x, y, d) => [c(x, y, d, YEL, BRN), l(x - d / 2, y, x + d / 2, y, BRN), l(x, y - d / 2, x, y + d / 2, BRN), c(x - d / 5, y - d / 5, 8, RED, RED), c(x + d / 5, y - d / 6, 8, RED, RED), c(x + d / 6, y + d / 5, 8, RED, RED), c(x - d / 5, y + d / 6, 8, RED, RED)];
-const half = (x, y, d, s) => [p(`M${x} ${y - d / 2} A${d / 2} ${d / 2} 0 0 ${s > 0 ? 1 : 0} ${x} ${y + d / 2} Z`, YEL, BRN), c(x + s * d / 5, y - d / 6, 7, RED, RED), c(x + s * d / 5, y + d / 6, 7, RED, RED)];
+// three cards; open ones show 6, 7, 8
+const hand = (x, y, open) => ['6', '7', '8'].flatMap((n, i) => { const a = x - 14 + i * 12, b = y - 14 + Math.abs(i - 1) * 3; return [r(a, b, 20, 30, W), ...(open ? [t(a + 8, b + 15, n, 15, RED)] : [l(a + 5, b + 6, a + 15, b + 24, RED, 1.4), l(a + 15, b + 6, a + 5, b + 24, RED, 1.4)])]; });
 const die = (x, y) => [r(x - 21, y - 21, 42, 42, W), ...[[-10, -10], [0, 0], [10, 10]].map(([a, b]) => c(x + a, y + b, 6, INK))];
 const cloud = (x, y, a, b) => [e(x, y, a, b, W)], floor = l(14, 112, 306, 112, INK, 1.6), q = (x, y, z = 34, col = RED) => t(x, y, '?', z, col), S = (...i) => [320, 120, [[floor], ...i]];
 export const SCENES = {
@@ -37,9 +37,9 @@ export const SCENES = {
   'mode theory': S([p('M88 104 Q122 86 160 104 Q198 86 232 104 L232 34 Q198 16 160 34 Q122 16 88 34 Z', W), l(160, 34, 160, 104), ...[46, 58, 70, 82].flatMap((y) => [l(102, y - 4, 146, y, INK, 1.4), l(174, y, 218, y - 4, INK, 1.4)]), t(270, 60, 'aha!', 24, RED)]),
   'mode problems': S(man(64, 112, [-16, 18, 40, -10], 'smile', YEL), [r(110, 14, 180, 80, W), l(128, 82, 270, 82), l(128, 82, 128, 24), l(132, 30, 260, 76, RED), l(132, 76, 260, 30, GRN), c(196, 53, 8, INK)]),
   'mode game': S(man(74, 112, [-16, 18, 26, -10], 'smile', YEL), man(246, 112, [-26, -10, 16, 18], 'smile', PNK), [...die(136, 72), ...die(186, 88), l(112, 40, 104, 32, RED), l(210, 52, 218, 42, RED)]),
-  share: S(man(84, 112, undefined, 'flat', YEL), man(236, 112, undefined, 'flat', PNK), pizza(160, 74, 66), [q(84, 28, 24), q(236, 28, 24)]),
-  'share share': S(man(84, 112, [-16, 18, 24, 4], 'smile', YEL), man(236, 112, undefined, 'flat', PNK), half(138, 72, 58, -1), half(152, 72, 58, 1), [q(236, 28, 24)]),
-  'share steal': S(man(96, 112, [-30, -20, 2, -48], 'smile', YEL), pizza(86, 20, 34), man(256, 112, [-22, -14, 22, -14], 'sad', PNK), [l(130, 70, 160, 70, INK, 1.6), l(126, 84, 168, 84, INK, 1.6), l(130, 98, 156, 98, INK, 1.6), t(256, 26, 'hey!', 20)]),
+  bura: S(man(56, 112, [-16, 18, 24, -2], 'sad', YEL), man(264, 112, [-24, -2, 16, 18], 'flat', PNK), hand(82, 66, true), hand(238, 66), [r(140, 78, 40, 26, W), r(144, 74, 40, 26, YEL), q(264, 28, 24)]),
+  'bura bluff': S(man(56, 112, [-16, -22, 24, -2], 'smile', YEL), man(264, 112, [-24, -2, 16, 18], 'sad', PNK), hand(82, 66, true), hand(238, 66), [t(160, 40, 'DAVI!', 38, RED), l(112, 18, 100, 8, RED), l(208, 18, 220, 8, RED), q(264, 28, 24)]),
+  'bura quiet': S(man(56, 112, [-16, 18, 24, -2], 'sad', YEL), man(264, 112, [-24, -2, 18, -20], 'smile', PNK), hand(82, 66, true), hand(238, 66), [c(140, 40, 5, INK), c(156, 40, 5, INK), c(172, 40, 5, INK), t(56, 28, '-1', 24, RED), t(264, 28, '+1', 24, GRN)]),
   write: S(man(80, 112, [-16, 18, 14, -34], 'smile', YEL), man(150, 112, [-16, 18, 16, 18], 'smile', PNK), man(220, 112, [-16, 18, 14, -34]), [q(110, 34, 30), q(250, 34, 30)]),
   bye: S(...[40, 100, 160, 220, 280].map((x, i) => man(x, 112, [i % 2 ? -18 : -20, i % 2 ? -26 : 14, i % 2 ? 18 : 20, i % 2 ? 14 : -26], 'smile', [YEL, PNK, W][i % 3]))),
   crash: S([p('M120 96 L210 60 L176 104 L160 88 Z', W), p('M160 88 L210 60 L150 100 Z', W), l(222, 50, 232, 38, RED), l(206, 46, 208, 32, RED), l(228, 66, 244, 62, RED), t(84, 74, 'ouch', 24, RED)]),
@@ -51,5 +51,5 @@ export function deskArt(el) {
   put('6vw', '16vh', 230, -12, [230, 60, [[r(40, 16, 150, 26, YEL, D), r(10, 16, 30, 26, PNK, D), p('M190 16 L224 29 L190 42 Z', W, D)]]]);
   put('8vw', '58vh', 190, 10, SCENES.plane);
   put('84vw', '12vh', 150, 8, [150, 150, [[c(75, 75, 120, W, D), c(75, 75, 92, BRN, D), p('M128 50 Q160 75 128 100', null, D, 5)]]]);
-  put('82vw', '62vh', 170, -8, [170, 120, [[...pizza(80, 60, 104)]]]);
+  put('82vw', '60vh', 190, -8, [56, 44, [hand(24, 20, true)]]);
 }

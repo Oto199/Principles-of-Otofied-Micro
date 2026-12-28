@@ -1,6 +1,6 @@
 // The last office hour: a note passed around in class, on a hand-drawn notepad. For another office hour edit EVENT and STEPS, and give EVENT.id and EVENT.tag new values.
 import rough from './vendor/rough.esm.js';
-import { deskArt, doodle, SCENES } from './doodles.js?v=3';
+import { deskArt, doodle, SCENES } from './doodles.js?v=4';
 
 // tag: the start of every event name in the statistics. end: when the page closes (never shown). calEnd: the length of the calendar entry.
 const EVENT = { id: 'last-dec29', tag: 'last office hour', topic: 'Oligopoly and game theory', start: '2026-12-29T17:30:00+04:00', end: '2026-12-29T20:00:00+04:00', calEnd: '2026-12-29T18:30:00+04:00', where: '5.1' };
@@ -15,8 +15,9 @@ const STEPS = [
     ['oligopoly', 'Oligopoly', 'A few big firms, all watching each other.'], ['game theory', 'Game theory', 'I think that you think that I think…'], ['both', 'Both', 'Good, because it is one story: firms are players.']] },
   { key: 'mode', h: 'What should we do?', p: 'Circle what would help you most.', o: [
     ['theory', 'Explain the theory', 'Slowly, from the beginning.'], ['problems', 'Solve problems', 'Step by step, on the board.'], ['game', 'Play a real game', 'You against each other. Then we explain what happened.']] },
-  { key: 'share', h: 'One pizza, two people', p: 'You and one classmate choose <b>in secret</b>.', extra: '<ul class="rules"><li>Both share: <b>half each</b></li><li>One steals: the thief eats <b>all of it</b></li><li>Both steal: it falls on the floor, <b>nobody eats</b></li></ul>', o: [
-    ['share', 'Share', ''], ['steal', 'Steal', '']] },
+  // bluffing pays when p·1 − (1 − p)·2 > −1, so when the friend folds with probability p > 1/3
+  { key: 'bura', h: 'One hand of Bura', p: 'You have terrible cards, but your friend <b>does not know</b>. Do you say “Davi!”?', extra: '<ul class="rules"><li>You say it, your friend folds: <b>+1</b></li><li>You say it, your friend accepts: <b>−2</b></li><li>You stay quiet and lose the hand: <b>−1</b></li></ul>', o: [
+    ['bluff', '“Davi!”', ''], ['quiet', 'Stay quiet', '']] },
 ];
 const A = {}, N = STEPS.length + 1, $ = (s) => document.querySelector(s), card = $('#card'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, gsap = window.gsap;
 const mail = ['otar.kantidze', 'iset.ge'].join('@'), KEY = 'ask:' + EVENT.id;
@@ -80,7 +81,7 @@ function last() {
     if (stored) {
       if (!voted) for (const s of STEPS) window.track(`${EVENT.tag} · ${s.key}: ${A[s.key]}`);
       if (t) window.track(`${EVENT.tag} · question`, { ...chunks(t), name: A.name.trim() || 'anonymous' });
-      voted = true; try { localStorage.setItem(KEY, JSON.stringify({ coming: A.coming, share: A.share })); } catch {}
+      voted = true; try { localStorage.setItem(KEY, JSON.stringify({ coming: A.coming, bura: A.bura })); } catch {}
       await fly();
     }
     done(t, stored ? 'drop' : 'flip');
@@ -94,10 +95,10 @@ async function fly() {
     .to(x, { x: -innerWidth * 0.16, y: 50, rotation: 22, duration: 0.45, ease: 'power1.inOut' }).to(x, { x: innerWidth * 0.75, y: -innerHeight * 0.8, rotation: -24, duration: 0.95, ease: 'power2.in' }).set(x, { opacity: 0 });
 }
 function done(sent, how) {
-  const c = A.coming, fail = !stored, steal = A.share === 'steal';
-  const about = sent ? 'Your question landed on my desk.' : steal ? 'You wanted the whole pizza, as the theory predicts. If your classmate read the same theory, it is on the floor now.' : 'You shared the pizza. Your classmate can now take all of it, so let’s hope they are nice.';
+  const c = A.coming, fail = !stored, bluff = A.bura === 'bluff';
+  const about = sent ? 'Your question landed on my desk.' : bluff ? 'You said “Davi!” with terrible cards. Respect. It pays off if your friend folds more than 1 time in 3.' : 'You stayed quiet and lost 1 point. A bluff is better if your friend folds more than 1 time in 3.';
   put(`<h1>${fail ? 'The plane did not arrive' : c === 'no' ? 'Got it. I will miss you' : c === 'idk' ? 'Got it. I hope you can come' : 'Got it. See you on Tuesday'}</h1><p>${fail ? 'An ad blocker or a weak connection stopped it. Turn the blocker off and try again, or send your question by email.' : about}</p>
-    ${fail || sent ? '' : '<p>On Tuesday we will see if this class shares or steals.</p>'}${ticket}<div id="art" aria-hidden="true"></div>
+    ${fail || sent ? '' : '<p>On Tuesday we will see how many of you bluff.</p>'}${ticket}<div id="art" aria-hidden="true"></div>
     ${fail ? `<button class="btn go" id="again">Try again</button><a class="btn" target="_blank" rel="noopener" href="${esc(gmail())}">Send it in Gmail</a>` : `${c === 'no' ? '' : `<a class="btn go" target="_blank" rel="noopener" href="${calendar()}">Add it to Google Calendar</a>`}<button class="btn" id="more">Ask another question</button>`}`, how);
   art(fail ? 'crash' : 'bye');
   if (fail) $('#again').onclick = () => (sent || !voted ? last() : done()); else { A.text = ''; $('#more').onclick = last; }
@@ -115,7 +116,7 @@ deskArt($('#desk'));
 let lw = innerWidth; addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; const b = $('.opts .on'); if (b) circle(b); } });
 const start = () => {
   if (Date.now() > new Date(EVENT.end)) { put(`<h1>This was the last page</h1><p>The last office hour is over. Thank you for the whole semester. You can still ask me by email.</p><div id="art" aria-hidden="true"></div><a class="btn go" target="_blank" rel="noopener" href="${esc(gmail())}">Ask in Gmail</a><a class="btn" href="../">Open the chapters</a>`, 'drop'); art('bye'); }
-  else if (saved) { A.coming = saved.coming; A.share = saved.share; done(); $('h1').textContent = 'I already have your note'; $('.page p').textContent = 'You can still add a question.'; } else show('drop');
+  else if (saved) { A.coming = saved.coming; A.bura = saved.bura; done(); $('h1').textContent = 'I already have your note'; $('.page p').textContent = 'You can still add a question.'; } else show('drop');
 };
 // wait a moment for the handwriting fonts, so the pen circle fits the text
 Promise.race([Promise.all(['20px Gochi', '20px Patrick'].map((f) => document.fonts.load(f))), new Promise((f) => setTimeout(f, 1500))]).catch(() => {}).then(start);
