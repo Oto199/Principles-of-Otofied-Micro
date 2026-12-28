@@ -1,0 +1,39 @@
+// The summary quiz: five questions. Used by the last part of the slides (quiz.js) and by the phone page (quiz/game-theory/).
+// g: the game as data. { m: matrix } or { t: tree }; steps: [text, commands for the 3D picture, headline].
+export const PARK = '<b>The park.</b> Two households, A and B, each have $20. Each one decides at the same time: <b>contribute $5</b> to a park, or not. The value of the park is <b>1.5 × all contributions</b>. This value is split equally between the two, no matter who paid.';
+const park = (k) => { const s = 5 * k * 1.5 / 2; return [[[15 + 2 * s, 15 + 2 * s], [15 + s, 20 + s]], [[20 + s, 15 + s], [20, 20]]]; };
+const HH = (p) => ({ A: 'Household A', B: 'Household B', r: ['Contribute', 'Don’t'], c: ['Contribute', 'Don’t'], p, sub: 'money left + share of the park, in $' });
+const entry = (stay, fight, acc) => ({ p: 'Entrant', w: 0, k: [['Stay out', stay], ['Enter', { p: 'Incumbent', w: 1, k: [['Fight', fight], ['Accommodate', acc]] }]] });
+
+export const QUIZ = [
+  { g: { m: { A: 'Macrohard', B: 'Microsoft', r: ['Standard A', 'Standard B'], c: ['Standard A', 'Standard B'], p: [[[100, 50], [0, 0]], [[0, 0], [50, 100]]] } }, a: 3, th: [4],
+    q: 'Macrohard and Microsoft choose a standard for their new devices at the same time. Macrohard has a cost advantage with <b>A</b>, Microsoft with <b>B</b>. With different standards both get zero. <b>Which statement correctly describes the outcome of this game?</b>',
+    o: ['Macrohard has a dominant strategy to choose Standard A, so (Standard A, Standard A) is the only equilibrium.', 'Microsoft has a dominant strategy to choose Standard B, so (Standard B, Standard B) is the only equilibrium.', 'This is a Prisoner’s Dilemma, and the unique Nash Equilibrium is (Standard B, Standard A).', 'There are two pure-strategy Nash Equilibria: (Standard A, Standard A) and (Standard B, Standard B).'],
+    idea: 'Each firm has a favourite, but the most important thing is to have the <b>same</b> standard.',
+    s: [['<b>Macrohard.</b> Microsoft takes A: 100 > 0. Microsoft takes B: 50 > 0. :: Do the same as Microsoft :: no dominant strategy', 'A', 'Macrohard: do the same'], ['<b>Microsoft.</b> Macrohard takes A: 50 > 0. Macrohard takes B: 100 > 0. :: Do the same as Macrohard', 'B', 'Microsoft: do the same']],
+    fin: ['<b>D.</b> Two equilibria: (A, A) and (B, B).', 'N', 'Two Nash equilibria'], why: 'A favourite is not a dominant strategy. If Microsoft takes B, Macrohard earns 50 with B and 0 with its favourite A.' },
+  { g: { t: entry([0, 100], [-10, -10], [40, 40]), sub: 'first number: Entrant, second number: Incumbent, in $' }, a: 1, th: [9, 10],
+    q: 'An <b>Entrant</b> decides whether to stay out or enter. If it enters, the <b>Incumbent</b> decides whether to fight (price war) or accommodate. <b>If the Entrant acts rationally and uses backward induction, what will they do?</b>',
+    o: ['Stay Out, because they fear the price war.', 'Enter, knowing the Incumbent’s threat to fight is not credible.', 'Stay Out, because $0 is better than −$10.', 'Enter, because the Entrant has a dominant strategy to Enter regardless of the Incumbent’s response.'],
+    idea: 'Look forward, then think backward. What will the Incumbent do <b>after</b> the entry?',
+    s: [['<b>Incumbent.</b> Compare the second numbers. :: 40 > −10 → accommodate', 'n1', 'Incumbent: 40 > −10'], ['<b>Entrant.</b> It knows the answer. :: 40 > 0 → enter', 'n', 'Entrant: 40 > 0'], ['<b>Why not D?</b> If the Incumbent did fight, staying out would be better: 0 > −10. So Enter is <b>not</b> dominant.', 'v10', 'D is wrong: 0 > −10']],
+    fin: ['<b>B.</b> Enter: the threat is not credible.', 'path', 'Enter → Accommodate'], why: 'A threat that hurts the person who makes it is an empty threat.' },
+  { ctx: PARK, g: { m: HH(park(1)) }, a: 3, th: [3, 6],
+    q: '<b>Which statement correctly identifies the Nash equilibrium (NE) and the socially efficient outcome?</b>',
+    o: ['NE: (Contribute, Contribute); Efficient: (Contribute, Contribute).', 'NE: (Don’t Contribute, Don’t Contribute); Efficient: (Don’t Contribute, Don’t Contribute).', 'NE: (Contribute, Contribute); Efficient: (Don’t Contribute, Don’t Contribute).', 'NE: (Don’t Contribute, Don’t Contribute); Efficient: (Contribute, Contribute).'],
+    idea: 'I pay $5. How much of it comes back to <b>me</b>?',
+    s: [['<b>The park grows.</b> :: 1.5 × 5 = $7.50', '', '$5 → park worth $7.50'], ['<b>My half.</b> :: 7.50 ÷ 2 = $3.75', '', 'I get back $3.75'], ['<b>Is it worth it for me?</b> :: 3.75 < 5 → don’t contribute :: always, whatever the neighbour does', 'A B N', '3.75 < 5: don’t'], ['<b>And for both together?</b> Both pay $10, the park is worth $15. :: 15 > 10 → contribute', 'o0,0', 'Together: 15 > 10']],
+    fin: ['<b>D.</b> NE: nobody contributes. Efficient: both contribute.', 'o0,0', '20 each, not 22.50 each'], why: 'A free-rider problem is a prisoners’ dilemma: the other half of my $7.50 goes to the neighbour, so I don’t count it.' },
+  { ctx: PARK, g: { m: { ...HH(park(1.2)), alt: { b: park(1.4) } } }, a: 0, th: [6, 3],
+    q: 'Now the government adds a <b>matching grant</b> to the pot. Case 1: an extra <b>20%</b> of the contributions. Case 2: an extra <b>40%</b>. <b>What are the Nash equilibria for Case 1 and Case 2?</b>',
+    o: ['Case 1: (Don’t, Don’t); Case 2: (Contribute, Contribute).', 'Case 1: (Contribute, Contribute); Case 2: (Contribute, Contribute).', 'Case 1: (Contribute, Contribute); Case 2: (Don’t, Don’t).', 'Case 1: (Don’t, Don’t); Case 2: (Don’t, Don’t).'],
+    idea: 'The same question: I pay $5. Does more than $5 come back to me?', h0: 'Case 1: +20%',
+    s: [['<b>Case 1.</b> My $5 becomes: :: 5 × 1.20 = $6', '', 'Case 1: $5 → $6'], ['The park grows, and I get half. :: 1.5 × 6 ÷ 2 = $4.50', '', 'I get back $4.50'], ['Compare with my cost. :: 4.50 < 5 → don’t', 'A B N', '4.50 < 5: still don’t'], ['<b>Case 2.</b> My $5 becomes: :: 5 × 1.40 = $7', 'u @b', 'Case 2: $5 → $7'], ['My half: :: 1.5 × 7 ÷ 2 = $5.25', '', 'I get back $5.25'], ['Compare. :: 5.25 > 5 → contribute', 'A B N', '5.25 > 5: contribute']],
+    fin: ['<b>A.</b> 20%: nobody contributes. 40%: both contribute.', 'N', '40% is enough, 20% is not'], why: 'The same idea as the pollution tax: change the payoffs, and a dominant strategy flips.' },
+  { g: { t: entry([0, 100], [-10, -10], [40, 40]), t2: entry([0, 80], [-10, 30], [40, 20]), at: 3, sub: 'illustrative numbers; first: Entrant, second: Incumbent' }, a: 2, th: [10],
+    q: 'An Incumbent threatens to slash prices if an Entrant comes in. Now the threat is <b>not credible</b>: a price war would hurt the Incumbent more than accommodating. <b>Which action would best serve as a credible commitment to deter entry?</b>',
+    o: ['Hoarding cash reserves to ensure the firm stays liquid during a recession.', 'Investing in flexible machinery that allows the firm to switch products if the market gets crowded.', 'Spending non-recoverable (sunk) costs that lower the marginal cost of production.', 'Keeping the factory small to avoid “over-investing” in a risky market.'],
+    idea: 'The Incumbent must change its <b>own</b> payoffs, so that fighting becomes the best thing to do.',
+    s: [['<b>Before:</b> fighting is worse for the Incumbent. :: 40 > −10 → the Entrant comes in', 'n1 n path', 'Before: an empty threat'], ['<b>Build big, before the entry.</b> The money is gone (sunk), but each unit is now cheap to make.', '', 'After: a big, cheap factory'], ['With low marginal cost, a low price and many units pay off. :: 30 > 20 → fight', 'n1', 'Now fighting is better'], ['<b>The Entrant sees the factory.</b> :: 0 > −10 → stay out', 'n', 'Entrant: 0 > −10']],
+    fin: ['<b>C.</b> Sunk costs that lower the marginal cost.', 'path', 'Now the threat is real'], why: 'DuPont did this. B and D do the opposite: they make it easy to go away. Cash (A) does not change which action is best.' },
+];

@@ -14,6 +14,9 @@ const CHAPTERS = [
     topics: ['World price & gains from trade', 'Tariffs & deadweight loss', 'Tariffs vs. import quotas', 'Arguments against trade', 'Live trade calculator'] },
   { ch: 12, title: 'Price Discrimination', url: 'ch12/', c1: 0xf472b6, c2: 0x2dd4bf, kind: 'prism', r: 14.5, a0: 3.85, size: 1.35,
     topics: ['Two markets, two prices', 'Why arbitrage gets in the way', 'Perfect price discrimination', 'Tying & bundling', 'All 38 practice problems, solved'] },
+  // shares the orbit of 12
+  { ch: 13, title: 'Game Theory', url: 'ch13/', c1: 0xff7f5c, c2: 0xffffff, kind: 'paper', r: 14.5, a0: 1.3, size: 1.25,
+    topics: ['A hand-drawn notepad, not 3D', 'Payoff matrices & best responses', 'Game trees, from the end', 'The whole problem set, step by step', 'Short phone quiz'] },
   // 10 and 11 share the outer orbit, on opposite sides
   { ch: 10, kind: 'soon', r: 18, a0: 5.4, size: 1.15, c1: 0x64748b, c2: 0xfbbf24 },
   { ch: 11, title: 'Monopoly', url: 'ch11/', c1: 0xfbbf24, c2: 0x38bdf8, kind: 'crown', r: 18, a0: 5.4 - Math.PI, size: 1.25,
@@ -141,6 +144,16 @@ function planetTex(base, spots, seed) {
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
+// a ball of squared paper with noughts and crosses drawn on it
+function paperTex() {
+  const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512;
+  const g = cv.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, 1024, 512); g.strokeStyle = '#a9bdf0'; g.lineWidth = 2;
+  for (let x = 0; x < 1024; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 512); g.moveTo(0, x); g.lineTo(1024, x); g.stroke(); }
+  g.lineWidth = 11; g.lineCap = 'round';
+  for (let i = 0; i < 8; i++) { const x = 64 + i * 128, y = 170 + (i % 3) * 85; g.beginPath(); if (i % 2) { g.strokeStyle = '#d42c22'; g.moveTo(x - 26, y - 26); g.lineTo(x + 26, y + 26); g.moveTo(x + 26, y - 26); g.lineTo(x - 26, y + 26); } else { g.strokeStyle = '#2440b8'; g.arc(x, y, 30, 0, 7); } g.stroke(); }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
 const pickables = [];
 const planets = CHAPTERS.map((c, i) => {
   const holder = new THREE.Group();        // moves along the orbit
@@ -151,6 +164,7 @@ const planets = CHAPTERS.map((c, i) => {
     : c.kind === 'trade' ? planetTex('#1e3a8a', ['#4f46e5', '#22c55e', '#a78bfa', '#38bdf8'], 29)
     : c.kind === 'prism' ? planetTex('#6d28d9', ['#f472b6', '#2dd4bf', '#c084fc', '#fbbf24'], 17)
     : c.kind === 'crown' ? planetTex('#92400e', ['#fbbf24', '#f59e0b', '#38bdf8', '#fde68a'], 23)
+    : c.kind === 'paper' ? paperTex()
     : planetTex('#334155', ['#475569', '#1e293b', '#64748b'], 47 + i);
   const globe = new THREE.Mesh(new THREE.SphereGeometry(c.size, 48, 32), new THREE.MeshStandardMaterial({
     map: tex, roughness: 0.75, metalness: 0.05, emissive: open ? c.c1 : 0x000000, emissiveIntensity: open ? 0.12 : 0,
@@ -170,6 +184,7 @@ const planets = CHAPTERS.map((c, i) => {
   if (c.kind === 'trade') Object.assign(fx, shipFx(body, c));
   if (c.kind === 'prism') Object.assign(fx, prismFx(body, c));
   if (c.kind === 'crown') Object.assign(fx, crownFx(body, c));
+  if (c.kind === 'paper') Object.assign(fx, planeFx(body, c));
   if (c.kind === 'soon') Object.assign(fx, scaffoldFx(body, c));
 
   // hit target slightly larger than the planet, easier to click
@@ -255,6 +270,17 @@ function crownFx(body, c) {
     const gem = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), new THREE.MeshBasicMaterial({ color: i % 2 ? 0x7dd3fc : 0xf9a8d4 })); gem.position.set(x, 0.78, z); g.add(gem);
   }
   return { update(dt, t) { g.rotation.y = t * 0.6; g.position.y = c.size + 0.35 + Math.sin(t * 1.3) * 0.08; } };
+}
+
+function planeFx(body, c) {
+  // a paper plane flying round the planet
+  const g = new THREE.Group(); body.add(g);
+  const v = [[0, 0, 0.75], [-0.5, 0.1, -0.5], [0, 0, -0.35], [0, 0, 0.75], [0, 0, -0.35], [0.5, 0.1, -0.5], [0, 0, 0.75], [0, 0, -0.35], [0, -0.28, -0.45]];
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(v.flat(), 3)); geo.computeVertexNormals();
+  const plane = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.35, side: THREE.DoubleSide }));
+  plane.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x2440b8 }))); g.add(plane);
+  const R = c.size + 0.85;
+  return { update(dt, t) { const a = t * 0.9; plane.position.set(Math.sin(a) * R, 0.75 + Math.sin(t * 1.7) * 0.3, Math.cos(a) * R); plane.rotation.set(0, a + Math.PI / 2, -0.35); } };
 }
 
 function scaffoldFx(body, c) {

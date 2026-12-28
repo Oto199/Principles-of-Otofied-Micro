@@ -13,6 +13,7 @@ The home page is a small 3D solar system. Hover over a planet to see what the ch
 | 10 | 🔒 | | |
 | 11 | Monopoly (theory and all of Problem set 11) | [`ch11/`](ch11/) | [/ch11/](https://microbyoto.me/ch11/) |
 | 12 | Price Discrimination and Pricing Strategy (Lecture 12, Cowen & Tabarrok ch. 14, Problem set 12) | [`ch12/`](ch12/) | [/ch12/](https://microbyoto.me/ch12/) |
+| 13 | Game Theory (theory, recitation and the whole problem set) | [`ch13/`](ch13/) | [/ch13/](https://microbyoto.me/ch13/) (quiz: [/quiz/game-theory/](https://microbyoto.me/quiz/game-theory/)) |
 
 ## Micro 1 (intermediate microeconomics)
 
@@ -44,13 +45,14 @@ index.html        home page (3D chapter planets)
 analytics.js      visitor statistics (Umami Cloud, cookieless): page views + which step people reach
 home/             home page script and styles
 feedback/         anonymous questions, bug reports and chapter requests at /feedback/ (stored as Umami events)
-quiz/             summary quiz at /quiz/ (questions with solutions)
+quiz/             summary quizzes at /quiz/ (Ch. 12) and /quiz/game-theory/ (Ch. 13), questions with solutions
 ask/              office-hour form at /ask/ (not linked from the home page): votes and written questions are stored as Umami events
 ch8/              Externalities: source in src/, `npm run build` writes index.html and quiz.html
 materials/         exercise PDFs and answer keys, one folder per chapter
 ch9/              International Trade: runs straight from src/, `npm run build:css` rebuilds Tailwind
 ch11/             Monopoly: eleven theory slides and all of Problem set 11, reusing the ch12 engine, chart kit and style sheet
 ch12/             Price Discrimination: runs straight from src/, no build step (15 theory slides, 34 multiple-choice questions, problems 35–38)
+ch13/             Game Theory: a hand-drawn 2D notepad (rough.js and fonts from ask/vendor/), no build step
 micro1/           Micro 1 course: home page (index.html, home.js, home.css)
 micro1/shared/    ps.js, ps-text.js, ps.css: the "theory + problem set" format of all Micro 1 chapters (on the engine of ch12/); the other files belong to the earlier 3D decks
 micro1/chN/       index.html + src/ (theory.js, problems.js, steps.js, main.js), no build step

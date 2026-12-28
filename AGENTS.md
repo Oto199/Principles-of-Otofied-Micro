@@ -47,7 +47,7 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
 
 | Course | Home | World / metaphor | Chapters |
 |---|---|---|---|
-| **Principles of Otofied Micro** (intro micro) | `/` → `index.html`, `home/` | Space: solar system. Sun = stylized star with thin **Demand (blue) / Supply (pink)** Saturn-style rings; planets = chapters | Ch. 8 Externalities (`ch8/`), Ch. 9 International Trade (`ch9/`), Ch. 11 Monopoly (`ch11/`, 11 theory slides, then all 44 questions of Problem set 11 grouped by figure, and one extra example), Ch. 12 Price Discrimination (`ch12/`); Ch. 10 coming soon |
+| **Principles of Otofied Micro** (intro micro) | `/` → `index.html`, `home/` | Space: solar system. Sun = stylized star with thin **Demand (blue) / Supply (pink)** Saturn-style rings; planets = chapters | Ch. 8 Externalities (`ch8/`), Ch. 9 International Trade (`ch9/`), Ch. 11 Monopoly (`ch11/`, 11 theory slides, then all 44 questions of Problem set 11 grouped by figure, and one extra example), Ch. 12 Price Discrimination (`ch12/`), Ch. 13 Game Theory (`ch13/`, a 2D notepad); Ch. 10 coming soon |
 | **Micro 1** (intermediate, Varian) | `/micro1/` → `micro1/index.html` | **The Utility Mountain**: terrain height = Cobb-Douglas utility, contour lines = indifference curves; chapters = camps on a trail to the summit | Ch. 8 Slutsky Equation (`micro1/ch8/`), Ch. 9 Buying and Selling (`micro1/ch9/`), Ch. 10 Intertemporal Choice (`micro1/ch10/`), Ch. 14 Consumer's Surplus (`micro1/ch14/`), Ch. 15 Market Demand (`micro1/ch15/`): every chapter = 7–10 short theory slides, then its whole problem set, part by part; locked: 12, 16 |
 
 ## 2. Tech stack and rules
@@ -74,6 +74,11 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
 - **`micro1/ch{8,9,10,14}/3d.html`** = the earlier 3D decks (`main.js`, `slides/`, `solutions.js`, engine `micro1/shared/deck.js`), linked from the first theory slide. Keep them working. Problem sets 7, 8, 9 and 11 came with solutions; for Problem set 12 the solutions were worked out here.
 - **Ch. 12 “?” buttons:** `ch12/src/links.js` maps every question and problem part to its theory slides; keep it in step with the `how()` boxes.
 - **Summary quiz:** `quiz/` (`questions.js` holds the questions, solutions and graphs; `index.html` is the student page: the solution opens as soon as an answer is picked or "Show solution" is tapped). The last Ch. 12 slide has a button to `quiz/`. Same questions in the same order for everyone; by request nothing is tracked, so this page does not load `analytics.js`.
+- **Ch. 13** (`ch13/`) is 2D on purpose: a hand-drawn notepad like `ask/` (made for the last office hour; the TA asked for a look far from the 3D decks). `game.js` = drawings
+  (`mat`, `tree`, `cross`, `bars`, `free`; each step redraws the sheet, only new marks are drawn with the pen; underlines and equilibria are computed from the payoffs),
+  `deck.js` = the notepad engine, content in `theory.js`, `recitation.js`, `problems.js`, `quizdata.js`; `end.js` = cover, AISET, goodbye. Row player = red, column player = blue,
+  equilibrium = yellow, better for both = green. The hand font has no digits (its 5 looks like an S). Raise every `?v=` in `ch13/` and `quiz/game-theory/` together.
+- **Game theory quiz:** `quiz/game-theory/` shows the questions of `ch13/src/quizdata.js` with the Ch. 13 notepad; no tracking there either.
 - **Feedback:** `feedback/` (question, bug, chapter request, idea; the name is optional). Messages are Umami events `feedback · bug` etc. with the text in the event data;
   `?about=ch10` preselects a chapter request. `feedback/evaluation.js` holds the end-of-semester reminder on both home pages (`URL` is the Moodle form; it stops after `UNTIL`).
 - **Office-hour form:** `ask/`, "the last office hour" as a note on a hand-drawn notepad: 2D only, no three.js, on purpose different from the decks. `ask.js` = questions and flow,
