@@ -1,81 +1,78 @@
-// Office-hour questions. Edit EVENT and STEPS for the next one, and give EVENT.id a new value so people can vote again.
+// The last office hour, as a game in five rounds. For another office hour edit EVENT and STEPS, and give EVENT.id and EVENT.tag new values.
 import * as THREE from 'three';
-import { beam, gsap, pawn, V } from '../ch12/src/kit.js';
-import { prismMesh } from '../ch12/src/props.js';
+import { box, gsap, pawn, solid } from '../ch12/src/kit.js';
 
-// end: when the page closes (never shown). calEnd: the length of the calendar entry.
-const EVENT = { id: 'ps12-dec25', topic: 'Problem set 12 (Ch. 12, Price Discrimination)', start: '2026-12-25T11:00:00+04:00', end: '2026-12-25T14:00:00+04:00', calEnd: '2026-12-25T12:00:00+04:00', where: '5.2' };
-const P = '#f472b6', L = '#a78bfa', S = '#38bdf8', T = '#2dd4bf', G = '#fbbf24';
-const ticket = `<div class="ticket"><div class="d">Friday<b>25</b>December</div><div class="t"><b>Starts at 11:00am</b>Office hour in 5.2<br>with Otar Kantidze</div></div>`;
-// options: [value stored in the statistics, text, small print, colour]
+// tag: the start of every event name in the statistics. end: when the page closes (never shown). calEnd: the length of the calendar entry.
+const EVENT = { id: 'last-dec29', tag: 'last office hour', topic: 'Oligopoly and game theory', start: '2026-12-29T17:30:00+04:00', end: '2026-12-29T20:00:00+04:00', calEnd: '2026-12-29T18:30:00+04:00', where: '5.1' };
+const M = '#4ade9b', R = '#f0716c', B = '#6db3ff', G = '#f5c451';
+const ticket = `<div class="ticket"><div class="d">Tuesday<b>29</b>December</div><div class="t"><b>17:30 to 18:30</b>Room 5.1<br>with Otar Kantidze</div></div>`;
+// options: [value stored in the statistics, text, small print, colour, comment after the click]
 const STEPS = [
-  { key: 'plan', h: 'What should we do at the office hour?', p: 'A completely free choice.', o: [
-    ['PS12', 'Problem set 12', 'The classic.', P], ['PS12 hardest first', 'Problem set 12, hardest first', 'Straight to the long problems, 35–38.', L],
-    ['PS12 from the start', 'Problem set 12, from question 1', 'Warm up with the multiple choice.', T], ['PS12 (tried to escape)', 'Anything but Problem set 12', 'Go on, press it.', G]] },
-  { key: 'coming', h: 'Will you be able to come?', p: ticket, o: [['yes', 'Yes, see you there', '', T], ['no', 'No, I can’t', '', P], ['idk', 'I don’t know yet', '', G]] },
-  { key: 'length', h: 'How long should we go?', p: 'We start at 11:00am. How much time do you want?', o: [['45 min', '45 minutes', '', S], ['1 hour', '1 hour', '', T], ['1.5 hours', '1.5 hours', '', L], ['until done', 'Until Problem set 12 gives up', '', P]] },
+  { key: 'coming', scene: 'matrix', h: 'Will you come on Tuesday?', p: `${ticket}<div class="mhead"><span>Your payoff if your friend…</span><i>comes</i><i>stays home</i></div>`, o: [
+    ['yes', 'I come', '', M, 'Correct. 10 beats 2 and 8 beats 1, so coming is your <b>dominant strategy</b>.', ['10', '8']],
+    ['no', 'I stay home', '', R, 'A <b>dominated strategy</b>, but I understand.', ['2', '1']],
+    ['idk', 'I don’t know yet', '', G, 'Some days yes, some days no: a <b>mixed strategy</b>.', ['?', '?']]] },
+  { key: 'focus', scene: 'topics', h: 'Two chapters, one hour', p: 'What should we spend it on?', o: [
+    ['oligopoly', 'Oligopoly', 'A few big firms, and each one watches the others.', B], ['game theory', 'Game theory', 'What is my best move if you do yours?', R], ['both', 'Both', 'Firms are players too, so it is one story.', G]] },
+  { key: 'mode', scene: 'tools', h: 'How should we play it?', p: 'Pick what would help you most.', o: [
+    ['theory', 'Explain the theory', 'Slowly, from the beginning.', B], ['problems', 'Solve problems', 'Step by step, on the board.', M], ['game', 'Play a real game', 'You against each other. Then we explain what happened.', G]] },
+  { key: 'share', scene: 'split', h: 'Share or steal?', p: 'You and one classmate have 100 points. You choose in secret.', extra: '<ul class="rules"><li>Both share: <b>50 each</b></li><li>One steals: the thief takes <b>all 100</b></li><li>Both steal: <b>nobody gets anything</b></li></ul>', o: [
+    ['share', 'Share', '', M], ['steal', 'Steal', '', R]], after: '<p class="quiet">You play only once. Nobody can punish you later.</p>' },
 ];
 const A = {}, N = STEPS.length + 1, $ = (s) => document.querySelector(s), card = $('#card'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mail = ['otar.kantidze', 'iset.ge'].join('@'), KEY = 'ask:' + EVENT.id;
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY)); } catch {}
-let k = 0, dodges = 0, voted = !!saved, stored = true;
+let k = 0, voted = !!saved, stored = true;
 
-const letter = () => { const t = (A.text || '').trim(), n = (A.name || '').trim(); return { su: 'Office hour, December 25: my question', body: `Hi Oto,\n\n${t}${n ? `\n\n${n}` : ''}` }; };
+const letter = () => { const t = (A.text || '').trim(), n = (A.name || '').trim(); return { su: 'Last office hour, December 29: my question', body: `Hi Oto,\n\n${t}${n ? `\n\n${n}` : ''}` }; };
 const gmail = () => { const m = letter(); return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(mail)}&su=${encodeURIComponent(m.su)}&body=${encodeURIComponent(m.body)}`; };
 const stamp = (d) => new Date(d).toISOString().replace(/[-:]|\.\d+/g, '');
-const calendar = () => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Office hour in Principles of Micro - Otar Kantidze')}&dates=${stamp(EVENT.start)}/${stamp(EVENT.calEnd)}&location=${encodeURIComponent(EVENT.where)}&details=${encodeURIComponent(EVENT.topic + '. Starts at 11:00am, may run longer.')}`;
+const calendar = () => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Last office hour in Principles of Micro - Otar Kantidze')}&dates=${stamp(EVENT.start)}/${stamp(EVENT.calEnd)}&location=${encodeURIComponent('Room ' + EVENT.where)}&details=${encodeURIComponent(EVENT.topic)}`;
 
 function put(html) { card.innerHTML = `<div class="in">${html}</div>`; scrollTo(0, 0); if (!still) gsap.from(card.firstChild, { y: 26, opacity: 0, duration: 0.45, ease: 'power2.out' }); }
-const pips = () => `<div class="pips" role="img" aria-label="Question ${k + 1} of ${N}">${Array.from({ length: N }, (_, i) => `<i class="${i <= k ? 'on' : ''}"></i>`).join('')}</div>`;
+const round = () => `<div class="round" role="img" aria-label="Round ${k + 1} of ${N}"><span>${k === N - 1 ? 'Last round' : `Round ${k + 1}`}</span>${Array.from({ length: N }, (_, i) => `<i class="${i < k ? 'was' : i === k ? 'on' : ''}"></i>`).join('')}</div>`;
 
 function show() {
   const s = STEPS[k]; if (!s) return last();
-  put(`${pips()}<h1>${s.h}</h1>${s.p[0] === '<' ? s.p : `<p>${s.p}</p>`}<div class="opts">${s.o.map((o, i) => `<button data-i="${i}" style="--c:${o[3]}" aria-pressed="${A[s.key] === o[0]}" class="${A[s.key] === o[0] ? 'on' : ''}"><span>${o[1]}</span>${o[2] ? `<small>${o[2]}</small>` : ''}</button>`).join('')}</div>
-    <div class="row">${k ? '<button id="back">Back</button>' : ''}<button class="go" id="next" ${A[s.key] ? '' : 'disabled'}>Next</button></div>`);
-  fan(s.o.map((o) => o[3]), s.o.findIndex((o) => o[0] === A[s.key]));
-  card.querySelectorAll('[data-i]').forEach((b) => (b.onclick = () => {
-    const i = +b.dataset.i;
-    if (!k && i === 3 && dodges < 3) return dodge(b);
-    A[s.key] = s.o[i][0]; card.querySelectorAll('[data-i]').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); $('#next').disabled = false; pick(i);
-  }));
+  const pay = (o) => (o[5] ? o[5].map((x) => `<em>${x}</em>`).join('') : '');
+  put(`${round()}<h1>${s.h}</h1>${s.p[0] === '<' ? s.p : `<p>${s.p}</p>`}${s.extra || ''}<div class="opts ${s.key}">${s.o.map((o, i) => `<button data-i="${i}" style="--c:${o[3]}"><span>${o[1]}</span>${pay(o)}${o[2] ? `<small>${o[2]}</small>` : ''}${o[4] ? `<small class="say" hidden>${o[4]}</small>` : ''}</button>`).join('')}</div>${s.after || ''}<div class="row">${k ? '<button id="back">Back</button>' : ''}<button class="go" id="next">Next round</button></div>`);
+  const mark = (i) => {
+    card.querySelectorAll('[data-i]').forEach((x, j) => { x.classList.toggle('on', i === j); x.setAttribute('aria-pressed', i === j); const c = x.querySelector('.say'); if (c) c.hidden = i !== j; });
+    $('#next').disabled = i < 0; pick(i);
+  };
+  scene(s.scene); mark(s.o.findIndex((o) => o[0] === A[s.key]));
+  card.querySelectorAll('[data-i]').forEach((b) => (b.onclick = () => { A[s.key] = s.o[+b.dataset.i][0]; mark(+b.dataset.i); }));
   $('#next').onclick = () => { k++; show(); }; if (k) $('#back').onclick = () => { k--; show(); };
-}
-// the fourth option of question 1 slips away three times, then gives in
-function dodge(b) {
-  const t = [['Problem set 12?', 'The button moved. Try again.'], ['Problem set 12, but sadder', 'Almost had it.'], ['Fine. Problem set 12.', 'There was never another way.']][dodges++];
-  b.children[0].textContent = t[0]; b.children[1].textContent = t[1];
-  if (!still) gsap.fromTo(b, { x: dodges % 2 ? 70 : -70, rotation: dodges % 2 ? 7 : -7 }, { x: 0, rotation: 0, duration: 0.9, ease: 'elastic.out(1,.45)' });
-  if (dodges === 3) b.click();
 }
 // one event per question; Umami keeps at most 500 characters per field, so long questions are split into parts
 const chunks = (t) => Object.fromEntries((t.match(/[\s\S]{1,450}/g) || []).map((x, i) => [i ? `question ${i + 1}` : 'question', x]));
 // the statistics script can be blocked by an ad blocker: wait for it a little, and tell the student if it is missing
 const ready = async () => { for (let i = 0; i < 12 && !window.umami; i++) await new Promise((f) => setTimeout(f, 250)); return !!window.umami; };
 function last() {
-  put(`${voted ? '' : pips()}<h1>Anything else you want us to solve?</h1><p>Write the question or the problem number, and we will do it.${voted ? '' : ' You can also leave this empty.'}</p>
-    <label>Your questions<textarea id="text" maxlength="1800" placeholder="For example: Problem 36, part (d)">${esc(A.text || '')}</textarea></label><label>Your name (optional)<input id="name" maxlength="80" autocomplete="name" value="${esc(A.name || '')}"></label>
-    <div class="row"><button id="back">Back</button><button class="go" id="send">${voted ? 'Send' : 'Finish'}</button></div><p class="quiet">Only Oto sees your question. Can’t wait until Friday? <a class="lnk" id="now" target="_blank" rel="noopener">Ask me right now in Gmail</a></p>`);
-  fan([P, L, S, T, G], -1);
+  put(`${voted ? '' : round()}<h1>${voted ? 'One more question?' : 'Your last move'}</h1><p>Is there a question or a problem you want me to solve on Tuesday?${voted ? '' : ' You can also leave this empty.'}</p>
+    <label>Your question<textarea id="text" maxlength="1800" placeholder="For example: why do cartels fall apart?">${esc(A.text || '')}</textarea></label><label>Your name (optional)<input id="name" maxlength="80" autocomplete="name" value="${esc(A.name || '')}"></label>
+    <div class="row"><button id="back">Back</button><button class="go" id="send">${voted ? 'Send' : 'Finish the game'}</button></div><p class="quiet">Only Oto sees what you write. You can also <a class="lnk" id="now" target="_blank" rel="noopener">ask me in Gmail</a>.</p>`);
+  scene('class');
   const f = () => { A.text = $('#text').value; A.name = $('#name').value; $('#now').href = gmail(); if (voted) $('#send').disabled = !A.text.trim(); }; f(); $('#text').oninput = $('#name').oninput = f;
   $('#back').onclick = () => { if (voted) { A.text = ''; stored = true; return done(); } k--; show(); };
   $('#send').onclick = async () => {
     const b = $('#send'), t = A.text.trim(); b.disabled = true; $('#back').disabled = true; b.textContent = 'Sending…'; stored = await ready();
     if (stored) {
-      if (!voted) for (const s of STEPS) window.track(`office hour · ${s.key}: ${A[s.key]}`);
-      if (t) window.track('office hour · question', { ...chunks(t), name: A.name.trim() || 'anonymous' });
-      voted = true; try { localStorage.setItem(KEY, JSON.stringify({ coming: A.coming })); } catch {}
-      launch();
+      if (!voted) for (const s of STEPS) window.track(`${EVENT.tag} · ${s.key}: ${A[s.key]}`);
+      if (t) window.track(`${EVENT.tag} · question`, { ...chunks(t), name: A.name.trim() || 'anonymous' });
+      voted = true; try { localStorage.setItem(KEY, JSON.stringify({ coming: A.coming, share: A.share })); } catch {}
     }
     done(t);
   };
 }
 function done(sent) {
-  const c = A.coming, fail = !stored;
-  put(`<h1>${fail ? 'That did not go through' : sent ? 'Question sent' : c === 'no' ? 'Votes sent. We will miss you' : 'Votes sent. See you Friday'}</h1><p>${fail ? 'An ad blocker or a weak connection stopped it. Turn the blocker off and try again, or send your question by email.' : sent ? 'We will solve it at the office hour, right after Problem set 12.' : 'We are doing Problem set 12. What a surprise.'}</p>
-    ${fail ? `<button class="btn go" id="again" style="width:100%">Try again</button><a class="btn" target="_blank" rel="noopener" href="${esc(gmail())}">Send it in Gmail</a>` : ''}${ticket}
-    ${fail ? '' : '<button class="btn" id="more" style="width:100%">Ask another question</button>'}${c === 'no' ? '' : `<a class="btn" target="_blank" rel="noopener" href="${calendar()}">Add it to Google Calendar</a>`}<a class="btn" href="../ch12/#22">Practice Problem set 12</a>`);
-  fan([P, L, S, T, G], -1);
+  const c = A.coming, fail = !stored, steal = A.share === 'steal';
+  const about = sent ? 'I got your question. We will look at it on Tuesday.' : steal ? 'You chose to steal, as the theory predicts. But if your classmate read the same theory, you both have 0.' : 'You chose to share. Your classmate can now take all 100, so let’s hope they are nice.';
+  put(`<h1>${fail ? 'That did not go through' : c === 'no' ? 'Game over. I will miss you' : c === 'idk' ? 'Game over. I hope you can come' : 'Game over. See you on Tuesday'}</h1><p>${fail ? 'An ad blocker or a weak connection stopped it. Turn the blocker off and try again, or send your question by email.' : about}</p>
+    ${fail ? `<button class="btn go" id="again">Try again</button><a class="btn" target="_blank" rel="noopener" href="${esc(gmail())}">Send it in Gmail</a>` : sent ? '' : '<p>On Tuesday we will see if this class shares or steals.</p>'}${ticket}
+    ${c === 'no' || fail ? '' : `<a class="btn go" target="_blank" rel="noopener" href="${calendar()}">Add it to Google Calendar</a>`}${fail ? '' : '<button class="btn" id="more">Ask another question</button><p class="bye">Thank you for playing the whole semester.</p>'}`);
+  scene('class'); if (!fail) party();
   if (fail) $('#again').onclick = () => (sent || !voted ? last() : done()); else { A.text = ''; $('#more').onclick = last; }
 }
 
@@ -86,36 +83,71 @@ function tick() {
 }
 tick(); setInterval(tick, 15000);
 
-// ---------- the prism: one beam in, one coloured beam per answer ----------
-let fan = () => {}, pick = () => {}, launch = () => {};
+// ---------- the game table: one small 3D scene per round ----------
+let scene = () => {}, pick = () => {}, party = () => {};
 try {
   const r = new THREE.WebGLRenderer({ canvas: $('#sky'), antialias: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, 0.1, 400); sc.background = new THREE.Color('#060913');
-  sc.add(new THREE.HemisphereLight('#dbeafe', '#312e81', 1.6)); const sun = new THREE.DirectionalLight('#fff', 2.2); sun.position.set(5, 9, 10); sc.add(sun);
-  const n = 700, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) pos.set([(Math.random() - 0.5) * 160, (Math.random() - 0.5) * 110, -20 - Math.random() * 90], i * 3);
-  const stars = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(pos, 3)), new THREE.PointsMaterial({ color: '#b9c8ee', size: 0.22 })); sc.add(stars);
-  const g = new THREE.Group(); sc.add(g); const prism = prismMesh(1.7, 1.5); prism.position.set(-0.8, 0, 0); g.add(prism);
-  const white = beam('#ffffff', 1).ends(V(-6, -0.6), V(-1.5, 0)); g.add(white);
-  const rays = Array.from({ length: 5 }, () => { const b = beam('#ffffff', 1), p = pawn('#ffffff', 0.85); g.add(b, p); return { b, p, o: 0, to: 0, y: 0, grow: 0 }; });
-  let warp = 0;
-  fan = (cols, on) => { rays.forEach((x, i) => { x.to = i < cols.length ? 1 : 0; if (!x.to) return; x.b.color(cols[i]); x.p.tint(cols[i]); x.y = cols.length > 1 ? 2.5 - (5 * i) / (cols.length - 1) : 0; x.grow = 0; if (!still) gsap.to(x, { grow: 1, duration: 0.8, delay: i * 0.08 }); else x.grow = 1; }); pick(on); };
-  pick = (on) => rays.forEach((x, i) => { x.sel = on < 0 ? 0.75 : i === on ? 1 : 0.22; if (i === on && !still) gsap.fromTo(x, { jump: 1 }, { jump: 0, duration: 0.8, ease: 'bounce.out' }); });
-  launch = () => { if (still) return; gsap.fromTo(g.position, { y: g.position.y }, { y: 26, duration: 1.1, ease: 'power3.in', onComplete: () => { g.position.y = -16; gsap.to(g.position, { y: 0, duration: 1.2, ease: 'power3.out' }); } }); warp = 1; gsap.delayedCall(1.6, () => (warp = 0)); };
+  const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, 0.1, 400); sc.background = new THREE.Color('#06120e');
+  sc.add(new THREE.HemisphereLight('#fff4d6', '#0b3b2a', 1.5)); const sun = new THREE.DirectionalLight('#fff', 2.4); sun.position.set(4, 9, 10); sc.add(sun);
+  const g = new THREE.Group(), items = new THREE.Group(); g.rotation.x = 0.42; g.position.y = -0.75; items.position.z = 0.7; items.scale.setScalar(1.08); g.add(items); sc.add(g);
+  const at = (m, x, y = 0, z = 0) => { m.position.set(x, y, z); return m; }, grp = (...a) => { const o = new THREE.Group(); if (a.length) o.add(...a); return o; };
+  const cyl = (a, b, h, c, o) => new THREE.Mesh(new THREE.CylinderGeometry(a, b, h, 48), solid(c, o));
+  // the table: green felt with a gold edge
+  g.add(at(cyl(5.9, 5.9, 0.3, '#0f5a3e', { roughness: 0.95, metalness: 0, emissiveIntensity: 0.12 }), 0, -0.17), at(cyl(6.1, 6, 0.24, '#b98a2e', { metalness: 0.7, roughness: 0.3 }), 0, -0.24));
+  const text = (s, c = '#fff', h = 0.8) => {
+    const v = document.createElement('canvas'); v.width = 512; v.height = 128; const x = v.getContext('2d'); x.font = '700 92px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = c; x.fillText(s, 256, 68);
+    const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(v), transparent: true, depthTest: false })); m.material.map.colorSpace = THREE.SRGBColorSpace; m.scale.set(h * 4, h, 1); return m;
+  };
+  // each scene is a list of parts; a part lights up when the chosen answer is in its `on` list
+  const part = (o, on, x, y = 0, z = 0) => ({ o: at(grp(o), x, y, z), on, y, v: 0.75, to: 0.75 });
+  const block = (h, c, s) => grp(at(box(1.9, 0.12, 1.5, '#17382c'), 0, 0.06), at(box(1.1, h, 0.9, c), 0, 0.12 + h / 2), at(text(s, '#fff', 0.85), 0, h + 0.6, 0.2));
+  const factory = (c) => { const o = grp(at(box(1.7, 1.1, 1.2, c), 0, 0.55), at(box(0.3, 1.3, 0.3, '#d8dee9'), -0.55, 1.6), at(box(0.3, 0.9, 0.3, '#d8dee9'), 0, 1.4)); for (const x of [-0.5, 0, 0.5]) o.add(at(box(0.28, 0.3, 0.05, '#fff3c4', { emissiveIntensity: 0.9 }), x, 0.55, 0.62)); return o; };
+  const board = () => { const o = grp(); for (let i = 0; i < 16; i++) o.add(at(box(0.7, 0.12, 0.7, (i + (i >> 2)) % 2 ? '#f3ead6' : '#8c2f39', { metalness: 0, emissiveIntensity: 0.05 }), ((i % 4) - 1.5) * 0.7, 0.06, ((i >> 2) - 1.5) * 0.7)); o.add(at(pawn('#f8f4ea', 1.2), -0.35, 0.12, 0.35), at(pawn(R, 1.2), 0.35, 0.12, -0.35)); return o; };
+  const book = () => { const o = grp(); for (const s of [-1, 1]) { const p = grp(at(box(1.3, 0.16, 1.8, '#fdf6e3', { metalness: 0, emissiveIntensity: 0.08 }), s * 0.65, 0.12), at(box(1.4, 0.06, 1.9, B), s * 0.7, 0)); for (let i = 0; i < 5; i++) p.add(at(box(0.9, 0.02, 0.07, '#7c8aa0'), s * 0.68, 0.21, -0.6 + i * 0.28)); p.rotation.z = s * 0.2; o.add(p); } o.position.y = 0.2; o.rotation.x = 0.35; return grp(o); };
+  const easel = () => { const o = grp(at(box(2.3, 1.6, 0.1, '#143d30'), 0, 1.5), at(box(2.5, 0.1, 0.16, '#b98a4e'), 0, 0.68), at(box(2.5, 0.1, 0.16, '#b98a4e'), 0, 2.32), at(text('P = MC', '#eafff4', 0.8), 0, 1.5, 0.1)); for (const x of [-0.8, 0.8]) o.add(at(box(0.1, 0.8, 0.1, '#b98a4e'), x, 0.35)); return o; };
+  const die = (a, s = 1) => {
+    const o = grp(box(1.15, 1.15, 1.15, '#fbf7ee', { metalness: 0, roughness: 0.25, emissiveIntensity: 0.05 })), dot = new THREE.SphereGeometry(0.1, 14, 10), m = solid('#1b1b1f');
+    [[[0, 0]], [[-1, -1], [1, 1]], [[-1, -1], [0, 0], [1, 1]]].forEach((f, i) => f.forEach(([p, q]) => { const d = new THREE.Mesh(dot, m), v = [p * 0.3, q * 0.3]; v.splice([2, 1, 0][i], 0, 0.56); d.position.set(...v); o.add(d); }));
+    o.rotation.y = a; o.scale.setScalar(s); return o;
+  };
+  const coins = () => { const o = grp(); for (let i = 0; i < 6; i++) o.add(at(cyl(0.55, 0.55, 0.16, G, { metalness: 0.65, roughness: 0.25, emissiveIntensity: 0.3 }), 0, 0.1 + i * 0.19)); return o; };
+  const make = {
+    matrix: () => [part(block(2.4, M, '10'), [0], -0.9, 0, -1.7), part(block(1.9, M, '8'), [0], 2, 0, -1.7), part(block(0.6, R, '2'), [1], -0.9, 0, 1), part(block(0.3, R, '1'), [1], 2, 0, 1), part(pawn(G, 1.9), [0, 1], -3.6, 0, 0)],
+    topics: () => [part(grp(at(factory(B), -0.95, 0, -0.3), at(factory('#9aa7ff'), 0.95, 0, 0.3)), [0, 2], -2.5), part(board(), [1, 2], 2.6, 0, 0.2)],
+    tools: () => [part(book(), [0], -3.4, 0, 0.4), part(easel(), [1], 0, 0, -0.6), part(grp(at(die(0.5), -0.5, 0.58, 0.3), at(die(-0.3, 0.8), 0.7, 0.46, -0.2)), [2], 3.4, 0, 0.4)],
+    split: () => [part(pawn(M, 2), [0, 1], -3.2), part(pawn(B, 2), [0], 3.2), ...[0, 1].map((i) => { const p = part(coins(), [0, 1], i ? 0.65 : -0.65, 0, 0.6); p.coin = i; return p; })],
+    class: () => [M, G, B, R, '#f8f4ea', B, M, G, R].map((c, i) => part(pawn(c, i < 5 ? 1.6 : 1.4), [0], i < 5 ? (i - 2) * 1.6 : (i - 6.5) * 1.6, 0, i < 5 ? 1 : -0.9)),
+  };
+  const built = {}; let now = [], name = '';
+  scene = (s) => {
+    if (s === name) return; name = s; now.forEach((p) => (p.o.visible = false));
+    now = built[s] ??= make[s]().map((p) => { p.mats = []; p.o.traverse((m) => m.isMesh && p.mats.push([m.material, m.material.color.clone(), m.material.emissive.clone()])); items.add(p.o); return p; });
+    now.forEach((p, i) => { p.o.visible = true; p.to = 0.8; if (!still) gsap.fromTo(p.o.scale, { x: 0.01, y: 0.01, z: 0.01 }, { x: 1, y: 1, z: 1, duration: 0.7, delay: i * 0.07, ease: 'back.out(1.6)' }); });
+  };
+  pick = (i) => now.forEach((p) => {
+    p.to = i < 0 || (name === 'matrix' && i === 2) ? 0.8 : p.on.includes(i) ? 1 : 0.28;
+    if (p.coin !== undefined) { const x = i < 0 ? [-0.65, 0.65][p.coin] : i === 0 ? [-1.7, 1.7][p.coin] : [-1.9, -0.7][p.coin]; if (still) p.o.position.x = x; else gsap.to(p.o.position, { x, duration: 0.7, ease: 'power2.inOut' }); }
+    else if (i >= 0 && p.to === 1 && !still) gsap.fromTo(p.o.position, { y: p.y + 0.7 }, { y: p.y, duration: 0.7, ease: 'bounce.out' });
+  });
+  // confetti
+  const n = 260, conf = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.16, 0.26), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), n), d = new THREE.Object3D(), bits = Array.from({ length: n }, (_, i) => { conf.setColorAt(i, new THREE.Color([M, G, B, R, '#f8f4ea'][i % 5])); return { x: (Math.random() - 0.5) * 16, y: 6 + Math.random() * 12, z: -3 + Math.random() * 5, s: 1.6 + Math.random() * 1.8, a: Math.random() * 6 }; });
+  conf.visible = false; conf.frustumCulled = false; sc.add(conf); let cheer = 0;
+  party = () => { cheer = 1; if (still || conf.visible) return; bits.forEach((b) => (b.y = 6 + Math.random() * 12)); conf.visible = true; };
   const fit = () => {
     const w = innerWidth, h = innerHeight, wide = w >= 1000; r.setSize(w, h); cam.aspect = w / h;
-    const top = parseFloat(getComputedStyle(card).paddingTop) || h * 0.41, aw = wide ? w - 520 - w * 0.06 : w, ah = wide ? h : top - 44;
-    cam.position.z = Math.max((13.5 * h) / aw, (7.6 * h) / ah) / (2 * Math.tan((20 * Math.PI) / 180));
+    const top = parseFloat(getComputedStyle(card).paddingTop) || h * 0.36, aw = wide ? w - 540 - w * 0.06 : w, ah = wide ? h : top - 44;
+    cam.position.z = Math.max((13 * h) / aw, (6.9 * h) / ah) / (2 * Math.tan((20 * Math.PI) / 180));
     if (wide) cam.setViewOffset(w, h, (w - aw) / 2, 0, w, h); else cam.setViewOffset(w, h, 0, h / 2 - (44 + ah / 2), w, h); cam.updateProjectionMatrix();
   };
   // phones fire resize when the address bar or keyboard moves: refit only when the width changes there
-  let lw = innerWidth; addEventListener('resize', () => { if (innerWidth === lw && matchMedia('(pointer: coarse)').matches) return; lw = innerWidth; fit(); }); fit(); const ck = new THREE.Clock();
+  let lw = innerWidth; addEventListener('resize', () => { if (innerWidth === lw && matchMedia('(pointer: coarse)').matches) return; lw = innerWidth; fit(); }); fit(); const ck = new THREE.Clock(), dark = new THREE.Color('#12251e');
   (function loop() {
-    const dt = Math.min(ck.getDelta(), 0.05), t = still ? 0 : ck.elapsedTime; prism.rotation.y = Math.sin(t * 0.5) * 0.35; white.set(1); white.tick(t);
-    rays.forEach((x, i) => { x.o += ((x.to ? x.sel ?? 0.75 : 0) - x.o) * Math.min(1, dt * 7); x.b.ends(V(0.1, 0), V(4.4, x.y)).set(x.o, x.grow); x.b.tick(t); x.p.visible = x.o > 0.03 && x.grow > 0.6; x.p.position.set(5, x.y - 0.5 + (x.jump || 0) * 0.9 + Math.sin(t * 1.5 + i) * 0.05, 0); x.p.lit(x.o); });
-    for (let i = 0; i < n; i++) { const y = pos[i * 3 + 1] - dt * (0.4 + warp * 130); pos[i * 3 + 1] = still ? pos[i * 3 + 1] : y < -55 ? y + 110 : y; } stars.geometry.attributes.position.needsUpdate = true;
+    const dt = Math.min(ck.getDelta(), 0.05), t = still ? 0 : ck.elapsedTime; g.rotation.y = Math.sin(t * 0.4) * 0.16;
+    now.forEach((p, i) => { p.v += (p.to - p.v) * Math.min(1, dt * 7); for (const [m, c, e] of p.mats) { m.color.copy(dark).lerp(c, p.v); m.emissive.copy(e).multiplyScalar(p.v); } if (name === 'class' && cheer && !still) p.o.position.y = Math.abs(Math.sin(t * 3 + i * 0.7)) * 0.5; });
+    if (conf.visible) { let live = 0; bits.forEach((b, i) => { b.y -= b.s * dt; if (b.y > -9) live++; d.position.set(b.x + Math.sin(t + b.a) * 0.4, b.y, b.z); d.rotation.set(t * 2 + b.a, t + b.a, 0); d.updateMatrix(); conf.setMatrixAt(i, d.matrix); }); conf.instanceMatrix.needsUpdate = true; if (!live) conf.visible = false; }
     r.render(sc, cam); requestAnimationFrame(loop);
   })();
-} catch (e) { $('#sky').remove(); }
+} catch (e) { console.warn(e); $('#sky').remove(); }
 
-if (Date.now() > new Date(EVENT.end)) { put(`<h1>This office hour is over</h1><p>You can still ask me by email.</p><a class="btn go" target="_blank" rel="noopener" href="${esc(gmail())}">Ask in Gmail</a><a class="btn" href="../ch12/">Open Chapter 12</a>`); fan([P, L, S, T, G], -1); }
-else if (saved) { A.coming = saved.coming; done(); $('h1').textContent = 'You already voted'; $('p').textContent = 'You can still add a question.'; } else show();
+if (Date.now() > new Date(EVENT.end)) { put(`<h1>The game is over</h1><p>The last office hour has finished. Thank you for playing. You can still ask me by email.</p><a class="btn go" target="_blank" rel="noopener" href="${esc(gmail())}">Ask in Gmail</a><a class="btn" href="../">Open the chapters</a>`); scene('class'); }
+else if (saved) { A.coming = saved.coming; A.share = saved.share; done(); $('h1').textContent = 'You already played'; $('.in p').textContent = 'Your answers are saved. You can still add a question.'; } else show();

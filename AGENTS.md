@@ -76,9 +76,9 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
 - **Summary quiz:** `quiz/` (`questions.js` holds the questions, solutions and graphs; `index.html` is the student page: the solution opens as soon as an answer is picked or "Show solution" is tapped). The last Ch. 12 slide has a button to `quiz/`. Same questions in the same order for everyone; by request nothing is tracked, so this page does not load `analytics.js`.
 - **Feedback:** `feedback/` (question, bug, chapter request, idea; the name is optional). Messages are Umami events `feedback · bug` etc. with the text in the event data;
   `?about=ch10` preselects a chapter request. `feedback/evaluation.js` holds the end-of-semester reminder on both home pages (`URL` is the Moodle form; it stops after `UNTIL`).
-- **Office-hour form:** `ask/` (one question per screen). For a new office hour edit `EVENT` (with a new `id`), the ticket and `STEPS` in
-  `ask/ask.js`, and the description in `ask/index.html`. Votes are Umami events (`office hour · coming: yes`); written questions (and the optional name) are
-  the data of the `office hour · question` event. If Umami is blocked, the page says so and offers Gmail.
+- **Office-hour form:** `ask/`, now "the last office hour" as a game in five rounds (attendance payoff matrix, topic, format, share or steal, own question). For another
+  one edit `EVENT` (new `id` and `tag`) and `STEPS` in `ask/ask.js`, the `ticket`, and the description and noscript text in `ask/index.html`. Votes are Umami events
+  (`last office hour · coming: yes`, also `focus`, `mode`, `share`); written questions (and the optional name) are the data of `last office hour · question`. If Umami is blocked, the page says so and offers Gmail.
 - Respect `prefers-reduced-motion` (skip fly-in animations, no autorotate).
 - Contact email is assembled at runtime (`['otar.kantidze','iset.ge'].join('@')`) to avoid scrapers. "Oto Kant" (Facebook) and the email are on `feedback/`, not on the home pages.
   Home pages have **no "by Otar Kantidze" byline**; slides have a small "by Otar Kantidze" watermark in the footer.
