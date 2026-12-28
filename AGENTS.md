@@ -78,7 +78,7 @@ Two courses, each with its own 3D home page and a **course switch** (top-left pi
   `?about=ch10` preselects a chapter request. `feedback/evaluation.js` holds the end-of-semester reminder on both home pages (`URL` is the Moodle form; it stops after `UNTIL`).
 - **Office-hour form:** `ask/`, "the last office hour" as a note on a hand-drawn notepad: 2D only, no three.js, on purpose different from the decks. `ask.js` = questions and flow,
   `doodles.js` = the drawings (`SCENES['<question key> <answer>']`, rough.js in `ask/vendor/`, with the Gochi Hand and Patrick Hand fonts). For another one edit `EVENT` (new `id` and
-  `tag`), `STEPS`, the `ticket`, and the description and noscript text in `ask/index.html`. Votes are Umami events (`last office hour · coming: yes`, also `focus`, `mode`, `bura`);
+  `tag`), `STEPS`, the `ticket`, and the description and noscript text in `ask/index.html`. Votes are Umami events (`last office hour · coming: yes`, also `focus`, `mode`, `length`, `bura`);
   written questions (and the optional name) are the data of `last office hour · question`. If Umami is blocked, the page says so and offers Gmail.
 - Respect `prefers-reduced-motion` (skip fly-in animations, no autorotate).
 - Contact email is assembled at runtime (`['otar.kantidze','iset.ge'].join('@')`) to avoid scrapers. "Oto Kant" (Facebook) and the email are on `feedback/`, not on the home pages.

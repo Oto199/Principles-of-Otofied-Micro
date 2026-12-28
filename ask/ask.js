@@ -1,10 +1,10 @@
 // The last office hour: a note passed around in class, on a hand-drawn notepad. For another office hour edit EVENT and STEPS, and give EVENT.id and EVENT.tag new values.
 import rough from './vendor/rough.esm.js';
-import { deskArt, doodle, SCENES } from './doodles.js?v=4';
+import { deskArt, doodle, SCENES } from './doodles.js?v=5';
 
 // tag: the start of every event name in the statistics. end: when the page closes (never shown). calEnd: the length of the calendar entry.
 const EVENT = { id: 'last-dec29', tag: 'last office hour', topic: 'Oligopoly and game theory', start: '2026-12-29T17:30:00+04:00', end: '2026-12-29T20:00:00+04:00', calEnd: '2026-12-29T18:30:00+04:00', where: '5.1' };
-const ticket = `<div class="sticky"><b>Tuesday, 29 December</b><span>17:30 to 18:30, Room 5.1</span></div>`;
+const ticket = `<div class="sticky"><b>Tuesday, 29 December</b><span>starts at 17:30, Room 5.1</span></div>`;
 // options: [value stored in the statistics, text, red-pen comment after the click, payoffs]
 const STEPS = [
   { key: 'coming', h: 'Will you come?', p: `${ticket}<div class="mhead"><span>What you get if your friend…</span><i>comes</i><i>stays home</i></div>`, o: [
@@ -15,6 +15,8 @@ const STEPS = [
     ['oligopoly', 'Oligopoly', 'A few big firms, all watching each other.'], ['game theory', 'Game theory', 'I think that you think that I think…'], ['both', 'Both', 'Good, because it is one story: firms are players.']] },
   { key: 'mode', h: 'What should we do?', p: 'Circle what would help you most.', o: [
     ['theory', 'Explain the theory', 'Slowly, from the beginning.'], ['problems', 'Solve problems', 'Step by step, on the board.'], ['game', 'Play a real game', 'You against each other. Then we explain what happened.']] },
+  { key: 'length', h: 'How long should it be?', p: 'We start at 17:30.', o: [
+    ['less than 1 hour', 'Less than 1 hour', 'Diminishing returns, I understand.'], ['1 hour', '1 hour', 'The classic.'], ['more than 1 hour', 'More than 1 hour', 'Careful, I might accept.'], ['until MB = MC', 'Until MB = MC', 'The only correct answer.']] },
   // bluffing pays when p·1 − (1 − p)·2 > −1, so when the friend folds with probability p > 1/3
   { key: 'bura', h: 'One hand of Bura', p: 'You have terrible cards, but your friend <b>does not know</b>. Do you say “Davi!”?', extra: '<ul class="rules"><li>You say it, your friend folds: <b>+1</b></li><li>You say it, your friend accepts: <b>−2</b></li><li>You stay quiet and lose the hand: <b>−1</b></li></ul>', o: [
     ['bluff', '“Davi!”', ''], ['quiet', 'Stay quiet', '']] },
@@ -55,7 +57,7 @@ function circle(b) {
 
 function show(how) {
   const s = STEPS[k]; if (!s) return last();
-  put(`${num()}<h1>${s.h}</h1>${s.p[0] === '<' ? s.p : `<p>${s.p}</p>`}${s.extra || ''}<div class="opts ${s.key}">${s.o.map((o, i) => `<button data-i="${i}"><span class="tx"><i>${'abc'[i]})</i> ${o[1]}</span>${(o[3] || []).map((x) => `<em>${x}</em>`).join('')}${o[2] ? `<small class="say" hidden>${o[2]}</small>` : ''}</button>`).join('')}</div>
+  put(`${num()}<h1>${s.h}</h1>${s.p[0] === '<' ? s.p : `<p>${s.p}</p>`}${s.extra || ''}<div class="opts ${s.key}">${s.o.map((o, i) => `<button data-i="${i}"><span class="tx"><i>${'abcd'[i]})</i> ${o[1]}</span>${(o[3] || []).map((x) => `<em>${x}</em>`).join('')}${o[2] ? `<small class="say" hidden>${o[2]}</small>` : ''}</button>`).join('')}</div>
     <div id="art" aria-hidden="true"></div><div class="row">${k ? '<button id="back">Back</button>' : ''}<button class="go" id="next">Turn the page</button></div>`, how);
   const mark = (i) => {
     card.querySelectorAll('.page:not(.leaving) [data-i]').forEach((x, j) => { x.classList.toggle('on', i === j); x.setAttribute('aria-pressed', i === j); const c = x.querySelector('.say'); if (c) c.hidden = i !== j; if (i !== j) x.querySelector('.pen')?.remove(); else circle(x); });
