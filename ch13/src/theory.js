@@ -1,6 +1,6 @@
 // Theory from Lecture 13 (Game Theory and Strategic Play), with the lecture's games and numbers. Added classics with illustrative numbers: chicken, the bus inspector, five famous games.
-import { BLUE, GOLD, INK, RED, T, bars, findp, free, mat, seq, tree } from './game.js?v=5';
-import { how, more, theory } from './deck.js?v=5';
+import { BLUE, GOLD, INK, RED, T, bars, findp, free, mat, seq, tree } from './game.js?v=6';
+import { how, more, theory } from './deck.js?v=6';
 
 const PD = { A: 'You', B: 'Josie', r: ['Confess', 'Hold out'], c: ['Confess', 'Hold out'], p: [[[-5, -5], [0, -10]], [[-10, 0], [-2, -2]]], sub: 'years in prison, with a minus' };
 const ADS = { A: 'Hang Ten', B: 'La Jolla', r: ['Advertise', 'Don’t'], c: ['Advertise', 'Don’t'], p: [[[400, 400], [700, 300]], [[300, 700], [800, 800]]], sub: 'profit in $' };
@@ -103,7 +103,7 @@ export const THEORY = [
     ['If you surf', 'Gina again. :: 300 > 200 → she works', 'n1', 'You surf → Gina works'],
     ['Now you', 'You already know her answers. Compare <span class="ra">your</span> numbers. :: 500 > 300 → you surf', 'n', 'You: surf'],
     ['The result', '<b>You surf, Gina works: 500, 300.</b> You moved first and got the better place: a <b>first-mover advantage</b>.', 'path', 'First-mover advantage']],
-  how('Backward induction', ['Go to the <b>last</b> player. Choose the best branch.', 'Forget the other branches.', 'Go one step back and repeat.'], ['R3', 'R5', 'E3', 'M4', 'H3', 'H5', 'Q2'])),
+  how('Backward induction', ['Go to the <b>last</b> player. Choose the best branch.', 'Forget the other branches.', 'Go one step back and repeat.', 'The answer has a long name: <b>subgame perfect Nash equilibrium (SPNE)</b>. It means: no empty threats.'], ['R3', 'R5', 'E3', 'M4', 'H3', 'H5', 'Q2'])),
 
   theory('Commitment', 'Throw the keys into the ocean', 'fewer choices can make you stronger', seq([0, tree({ t: SURF_TREE, sub: 'first number: you, second number: Gina' })], [1, tree({ t: KEYS, sub: 'first number: you, second number: Gina' })]), [
     ['', 'Gina does not like her 300. Can she change the game <b>before</b> you choose?', 'path', 'Before: Gina gets 300'],
