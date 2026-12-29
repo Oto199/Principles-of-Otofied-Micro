@@ -1,6 +1,6 @@
-// Theory from Lecture 13 (Game Theory and Strategic Play), with the lecture's games and numbers. Added classics with illustrative numbers: chicken, the bus inspector, five famous games.
-import { BLUE, INK, RED, T, findp, free, mat, seq, tree } from './game.js?v=10';
-import { how, more, theory } from './deck.js?v=10';
+// Theory from Lecture 13 (Game Theory and Strategic Play), with the lecture's games and numbers. Added classics with illustrative numbers: chicken, the bus inspector.
+import { BLUE, INK, RED, T, findp, free, mat, seq, tree } from './game.js?v=11';
+import { how, more, theory } from './deck.js?v=11';
 
 const PD = { A: 'You', B: 'Josie', r: ['Confess', 'Hold out'], c: ['Confess', 'Hold out'], p: [[[-5, -5], [0, -10]], [[-10, 0], [-2, -2]]], sub: 'years in prison, with a minus' };
 const ADS = { A: 'Hang Ten', B: 'La Jolla', r: ['Advertise', 'Don’t'], c: ['Advertise', 'Don’t'], p: [[[400, 400], [700, 300]], [[300, 700], [800, 800]]], sub: 'profit in $' };
@@ -10,7 +10,6 @@ const POL = { A: 'Firm 1', B: 'Firm 2', r: ['Pollute', 'Don’t'], c: ['Pollute'
 const KICK = { A: 'Striker', B: 'Goalie', r: ['Left', 'Right'], c: ['Left', 'Right'], p: [[[-1, [1, '+1']], [[1, '+1'], -1]], [[[1, '+1'], -1], [-1, [1, '+1']]]], sub: '+1 for a goal or a save, −1 for the other player' };
 const BUS = { A: 'Inspector', B: 'You', r: ['Check', 'No check'], c: ['No ticket', 'Ticket'], p: [[-4, -1], [0, -1]], t: [['−4p', '+ 0(1 − p)'], ['−1']], e: ['p = 1/4'], sub: 'in GEL, illustrative numbers' };
 const CHICKEN = { A: 'You', B: 'Giorgi', r: ['Turn', 'Straight'], c: ['Turn', 'Straight'], p: [[[0, 0], [-1, 1]], [[1, -1], [-10, -10]]], sub: 'illustrative numbers' };
-const DATE = { A: 'Husband', B: 'Wife', r: ['Boxing', 'Opera'], c: ['Boxing', 'Opera'], p: [[[2, 1], [0, 0]], [[0, 0], [1, 2]]] }, STAG = { A: 'Hunter 1', B: 'Hunter 2', r: ['Stag', 'Hare'], c: ['Stag', 'Hare'], p: [[[10, 10], [0, 3]], [[3, 0], [3, 3]]] };
 // two cars on one road
 const car = (R, x, s, col) => { const X = (v) => x + s * v; return [R('path', [`M${X(-100)} 400 L${X(-100)} 352 L${X(-62)} 346 L${X(-36)} 304 L${X(30)} 304 L${X(58)} 346 L${X(104)} 356 L${X(108)} 400 Z`], col, { fill: col, fillStyle: 'hachure', fillWeight: 2.4, hachureGap: 9, strokeWidth: 3.4 }), ...[-58, 60].map((v) => R('circle', [X(v), 402, 48], INK, { fill: '#fff', fillStyle: 'solid', strokeWidth: 3.4 })), ...[330, 352, 376].map((y, i) => R('line', [X(-120), y, X(-160 - i * 12), y], col))]; };
 const ROAD = free(560, ({ put, R }) => { put(R('line', [20, 430, 880, 430], INK, { strokeWidth: 3.4 })); [...car(R, 215, 1, RED), ...car(R, 685, -1, BLUE)].forEach((c) => put(c)); put(T(215, 270, 'You', 46, RED)); put(T(685, 270, 'Giorgi', 46, BLUE)); put(R('path', ['M450 320 L462 352 L496 344 L474 370 L500 394 L464 390 L450 422 L436 390 L400 394 L426 370 L404 344 L438 352 Z'], '#c98a00', { fill: '#ffd23f', fillStyle: 'solid', strokeWidth: 3 })); put(T(450, 384, '?', 42, RED)); });
@@ -119,15 +118,6 @@ export const THEORY = [
     ['The result', 'Both get 10, but <b>15 and 15 was possible</b>. A promise alone does not change his payoffs.', 'path', 'No trust: 10, 10'],
     ['Why do we trust in real life?', '<b>Reputation.</b> If we meet again, cheating today costs him tomorrow. And some people simply feel bad when they cheat.', '', 'We meet again → trust pays']],
   how('Does a promise help?', ['Ask: when the moment comes, does the player <b>want</b> to keep it?', 'If not, nobody believes it.'], ['R5', 'M10', 'H9'])),
-
-  theory('General knowledge', 'Five famous games', 'how to recognize them', seq([0, mat({ ...PD, sub: 'years in prison' })], [1, mat(CHICKEN)], [2, mat(DATE)], [3, mat(STAG)], [4, mat(KICK)]), [
-    ['', '<b>1. Prisoners’ dilemma.</b> Everybody has a dominant choice, and both lose. :: Cartels, pollution, doping', 'A B N o1,1', 'Prisoners’ dilemma'],
-    ['Number 2', '<b>2. Chicken</b> (also called Hawk and Dove). Do the opposite of the other. :: Conflicts, group projects', 'A B N', 'Chicken'],
-    ['Number 3', '<b>3. Battle of the sexes.</b> Both want to be together, but each has a different favourite. :: Technical standards, where to eat', 'A B N', 'Battle of the sexes'],
-    ['Number 4', '<b>4. Stag hunt.</b> Together you catch a stag, alone only a hare. It is a question of <b>trust</b>. :: Teamwork, bank runs', 'A B N', 'Stag hunt'],
-    ['Number 5', '<b>5. Matching pennies</b>, or penalty kicks. What I win, you lose. So <b>mix</b>. :: Sport, poker, inspections', 'A B', 'Matching pennies']],
-  how('Look at the underlines', ['One cell, another is better for both: <b>dilemma</b>.', 'Two cells, opposite choices: <b>chicken</b>.', 'Two cells, same choices: <b>coordination</b>.', 'No cell: <b>mix</b>.'], ['E5', 'M11', 'M1', 'M8', 'M3']),
-  more('Who was Nash?', '<ul><li><b>John Nash</b> wrote about this equilibrium in 1950, when he was 21. He got the Nobel Prize in 1994. The film: A Beautiful Mind.</li><li><b>Thomas Schelling</b> (Nobel Prize 2005) studied threats and commitment, like the steering wheel.</li></ul>')),
 
   theory('Before the problems', 'Which tool do I need?', 'matrix, tree or mixing', seq([0, mat(ADS)], [1, tree({ t: SURF_TREE })], [2, mat(KICK)]), [
     ['', '<b>Same time?</b> Draw a <b>matrix</b> and underline the best answers.', 'A B N', 'Same time → matrix'],

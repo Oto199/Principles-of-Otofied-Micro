@@ -1,6 +1,6 @@
 // Recitation questions of Chapter 13: the hook and Questions 1–5, with the answers of the recitation slides, in small steps.
-import { findp, mat, seq, tree } from './game.js?v=10';
-import { problems } from './deck.js?v=10';
+import { findp, mat, seq, tree } from './game.js?v=11';
+import { problems } from './deck.js?v=11';
 const one = (n, title, intro, items) => problems({ sec: 1, mark: 'R' + n, kicker: n ? `Question ${n}` : 'Warm-up', title, intro, items: items.map((x) => ({ id: 'R' + n, ...x })) });
 
 const SPLIT = { A: 'You', B: 'Other', r: ['Split', 'Steal'], c: ['Split', 'Steal'], p: [[[50, 50], [0, 100]], [[100, 0], [0, 0]]], sub: 'in $1,000' };
