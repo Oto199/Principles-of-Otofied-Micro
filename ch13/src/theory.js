@@ -1,6 +1,6 @@
 // Theory from Lecture 13 (Game Theory and Strategic Play), with the lecture's games and numbers. Added classics with illustrative numbers: chicken, the bus inspector, five famous games.
-import { BLUE, GOLD, INK, RED, T, bars, findp, free, mat, seq, tree } from './game.js?v=9';
-import { how, more, theory } from './deck.js?v=9';
+import { BLUE, INK, RED, T, findp, free, mat, seq, tree } from './game.js?v=10';
+import { how, more, theory } from './deck.js?v=10';
 
 const PD = { A: 'You', B: 'Josie', r: ['Confess', 'Hold out'], c: ['Confess', 'Hold out'], p: [[[-5, -5], [0, -10]], [[-10, 0], [-2, -2]]], sub: 'years in prison, with a minus' };
 const ADS = { A: 'Hang Ten', B: 'La Jolla', r: ['Advertise', 'Don’t'], c: ['Advertise', 'Don’t'], p: [[[400, 400], [700, 300]], [[300, 700], [800, 800]]], sub: 'profit in $' };
@@ -37,7 +37,7 @@ export const THEORY = [
     ['If Josie confesses?', 'Look only at the <b>first column</b> and only at <span class="ra">your</span> numbers. :: −5 > −10 → confess :: we underline your best answer', 'A0', 'If she confesses: confess'],
     ['If Josie holds out?', 'Now the <b>second column</b>. :: 0 > −2 → confess', 'A1', 'If she holds out: confess'],
     ['What did we see?', '<b>Confess is your best answer both times.</b> This is a <b>dominant strategy</b>: best, whatever the other player does.', 'A', 'Confess is dominant for you']],
-  how('Best response', ['Fix one choice of the other player.', 'Compare <b>your own</b> payoffs there. Underline the biggest.', 'Always the same row? Then it is dominant.'], ['E1', 'M5', 'Q3'])),
+  how('Best response', ['Fix one choice of the other player.', 'Compare <b>your own</b> payoffs there. Underline the biggest.', 'Always the same row? Then it is <b>dominant</b>.', 'A row that is worse every time is <b>dominated</b>: cross it out.'], ['E1', 'M5', 'M7', 'H1', 'Q3'])),
 
   theory('The most famous game', 'The prisoners’ dilemma', 'two smart players, one bad result', mat(PD), [
     ['', 'You and Josie, two prisoners. You found your answer: confess. Now Josie thinks in the same way.', 'A', ''],
@@ -95,14 +95,6 @@ export const THEORY = [
     ['4. Make them equal', '<b>First column = second column.</b> This is your equation. :: −4p = −1', '=', 'No ticket = Ticket'],
     ['5. Solve', 'The inspector checks 1 ride of 4. With more or fewer checks, you would know what to do. :: p = 1 ÷ 4', 'e1', 'p = 1/4']],
   how('Any p question', ['Who mixes? Write p and 1 − p next to <b>their</b> choices.', 'Take the <b>other</b> player’s numbers.', 'Number × its p, then add. Twice.', 'Make the two sums equal. Solve.'], ['R4, task 3', 'H2', 'H7', 'H8'])),
-
-  theory('Real people', 'Guess 2/3 of the average', 'do people play the equilibrium?', bars({ max: 100, sub: 'highest sensible guess after 0, 1, 2, … steps of thinking', list: [['0', 100, BLUE], ['1', 67, BLUE], ['2', 45, BLUE], ['3', 30, BLUE], ['4', 20, BLUE], ['…', 0, GOLD], ['people', 23, RED, '≈ 23']] }), [
-    ['', 'Everyone picks a number from 0 to 100. The winner is closest to <b>2/3 of the average</b>. What do you pick?', 'b1', 'What would you pick?'],
-    ['One step', 'Even if everyone says 100, the target is 67. So nobody should say more than 67. :: 2/3 × 100 ≈ 67', 'b2', 'Nobody above 67'],
-    ['Again and again', 'But if everyone knows that, the target is at most 45. Then 30, then 20… :: 2/3 × 67 ≈ 45', 'b5', '67, 45, 30, 20, …'],
-    ['The equilibrium', '<b>Only 0 is left.</b> If everyone says 0, nobody wants to change.', 'b6', 'Nash equilibrium: 0'],
-    ['Real people', 'In the first round the average is about <b>23</b>. People think one or two steps ahead. After about 10 rounds they get close to 0.', 'b7', 'First round: about 23']],
-  how('When does the theory work well?', ['<b>High stakes:</b> mistakes are expensive.', '<b>Experience:</b> in 459 real penalty kicks, players mixed almost exactly as the theory says.'], ['H1', 'M7'])),
 
   theory('Moves one after another', 'Start from the end', 'game tree and backward induction', tree({ t: SURF_TREE, sub: 'first number: you, second number: Gina' }), [
     ['', 'Work or surf again, but now <b>you choose first</b> and Gina sees it. We draw a <b>game tree</b>.', '', ''],

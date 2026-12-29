@@ -1,6 +1,6 @@
 // The notepad: left page = words, right page = drawing (on phones the drawing is above the words). Slides are theory slides, slides with several problems, or free pages.
 // One click = one row of text and one move of the drawing. Words are written as 'text :: calculation :: small note'. The drawings are in game.js.
-import { width } from './game.js?v=9';
+import { width } from './game.js?v=10';
 
 const $ = (s, r = document) => r.querySelector(s), reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, ctx = { reduced };
 const arrow = '<svg class="arr" viewBox="0 0 34 18" aria-label="so"><path d="M2 10 Q15 6 31 9 M23 2 Q27 7 32 9 Q27 12 24 17"/></svg>';
