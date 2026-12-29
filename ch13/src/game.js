@@ -1,4 +1,4 @@
-// The pictures of Chapter 13, drawn by hand with rough.js: payoff matrix, game tree, chart for mixed strategies, bars.
+// The pictures of Chapter 13, drawn by hand with rough.js: payoff matrix, game tree, rounds for mixed strategies, bars.
 // A picture is a factory (ctx) → { el, show(list, quick) }. show() gets the commands of every step so far, [[commands, headline], …], and works
 // out the state from the beginning, so any step can be opened directly. Best responses and equilibria are computed from the payoffs.
 import rough from '../../ask/vendor/rough.esm.js';
@@ -93,17 +93,21 @@ export const tree = ({ t: root, sub = '' }) => (ctx) => {
   });
 };
 
-// ---------- mixed strategies: two straight payoff lines over a probability; they cross where the player does not care ----------
-// lines: [[name, colour, value at 0, value at 1], …]; commands: 1, 2 = draw a line, x = the crossing point
-export const cross = ({ title, sub, xl, y: [lo, hi, st], lines, x, xt }) => (ctx) => {
-  const X0 = 110, X1 = 790, Y0 = 600, Y1 = 190, px = (v) => X0 + v * (X1 - X0), py = (v) => Y0 - ((v - lo) / (hi - lo)) * (Y0 - Y1);
-  return sheet(690, ctx.reduced, ({ list, put, R, head }) => { const cmd = list.map(([q]) => q ?? '').join(' ').split(' ');
-    put(T(W / 2, 98, title, 38, INK)); put(T(W / 2, 134, sub, Math.min(31, (31 * 860) / width(sub, 31)), '#5b6a9c'));
-    put(R('line', [X0, Y0, X1 + 40, Y0])); put(R('line', [X0, Y0 + 6, X0, Y1 - 22])); put(R('path', [`M${X1 + 28} ${Y0 - 9} L${X1 + 42} ${Y0} L${X1 + 28} ${Y0 + 9}`])); put(T(X1 + 62, Y0 + 12, xl, 38, INK));
-    for (let v = lo; v <= hi + 1e-9; v += st) { put(S('line', { x1: X0, x2: X1, y1: py(v), y2: py(v), stroke: v === 0 ? INK : '#b9c6e6', 'stroke-width': v === 0 ? 2 : 1.4 })); put(T(X0 - 14, py(v) + 10, num(v), 30, '#5b6a9c', 'end')); } [0, 0.5, 1].forEach((v) => !(cmd.includes('x') && Math.abs(v - x) < 0.12) && put(T(px(v), Y0 + 38, v === 0.5 ? '1/2' : v, 30, '#5b6a9c')));
-    lines.forEach(([n, col, a, b], i) => { if (!cmd.includes(String(i + 1))) return; put(R('line', [px(0), py(a), px(1), py(b)], col, { strokeWidth: 5 }), 'l' + i); const right = Math.abs(lines[1 - i][3] - b) / (hi - lo) > 0.2, up = b >= a; if (right && !up) { const low = lines[1 - i][3] > b, v = low ? 0.82 : 0.74; put(T(low ? px(v) : Math.min(px(v), 890 - width(n, 38)), py(a + (b - a) * v) + (low ? 32 : -14), n, 38, col, low ? 'end' : 'start'), 'n' + i); return; } put(T(px(right ? 0.97 : 0.04), py(right ? a + (b - a) * 0.97 : a + (b - a) * 0.04) + (up && right ? -22 : -20), n, 38, col, right ? 'end' : 'start'), 'n' + i); });
-    if (cmd.includes('x')) { const v = lines[0][2] + (lines[0][3] - lines[0][2]) * x; put(S('line', { x1: px(x), x2: px(x), y1: py(v), y2: Y0, stroke: GOLD, 'stroke-width': 3, 'stroke-dasharray': '9 8' }), 'g'); put(R('circle', [px(x), py(v), 40], GOLD, { strokeWidth: 5 }), 'x'); put(S('rect', { x: px(x) - 44, y: Y0 + 10, width: 88, height: 46, rx: 6, fill: YEL }), 'b'); put(T(px(x), Y0 + 46, xt, 40, INK), 'xt'); }
-    headline(put, head); });
+// ---------- mixed strategies without algebra: n rounds, the other player does "hit" in k of them; both of my choices are added up ----------
+// rows: [[my choice, payoff in a hit round, payoff in a miss round], …]; command kN = N hit rounds
+export const tries = ({ n, who, hit, miss, rows, col = RED, sub = '' }) => (ctx) => {
+  const X = 176, TW = 150, CW = (W - X - TW - 14) / n, CH = 104, Y = 218, H = Y + 2 * CH + 74, z = Math.min(52, ...rows.flatMap((r) => [r[1], r[2]]).map((v) => ((CW - 12) / width(num(v), 100)) * 100));
+  return sheet(H, ctx.reduced, ({ list, put, R, head }) => {
+    const q = list.map(([c]) => /k(\d+)/.exec(c ?? '')?.[1]).filter((x) => x != null).at(-1), k = +(q ?? 0), sum = rows.map((r) => k * r[1] + (n - k) * r[2]), eq = sum[0] === sum[1], win = sum[0] > sum[1] ? 0 : 1;
+    put(T(X + (CW * n) / 2, 112, who, Math.min(36, (36 * CW * n) / width(who, 36)), INK)); put(T(W - TW / 2, Y - 24, 'total', 34, '#5b6a9c'));
+    const hz = Math.min(32, ...[hit, miss].map((t) => ((CW - 10) / width(t, 100)) * 100));
+    for (let i = 0; i < n; i++) { const on = i < k, x = X + CW * i; put(R('rectangle', [x + 3, Y - 74, CW - 6, 62], INK, { fill: on ? YEL : '#fff', fillStyle: 'solid', strokeWidth: 2 }), `h${i}${on}`); put(T(x + CW / 2, Y - 34, on ? hit : miss, hz, INK), `t${i}${on}`); }
+    rows.forEach(([name, a, b], r) => { const y = Y + r * CH, best = eq || r === win; if (best) put(S('rect', { x: W - TW + 4, y: y + 6, width: TW - 8, height: CH - 12, fill: eq ? YEL : PALE }));
+      put(R('line', [10, y, W, y], '#b9c6e6', { strokeWidth: 1.6 })); put(fit(X - 14, y + 64, name, 40, INK, 'end', 158));
+      for (let i = 0; i < n; i++) { const v = i < k ? a : b; put(T(X + CW * (i + 0.5), y + 68, num(v), z, v < 0 ? '#8792b3' : col), `c${r}${i}${i < k}`); }
+      put(T(W - TW / 2, y + 70, num(sum[r]), Math.min(56, (56 * (TW - 20)) / width(num(sum[r]), 56)), col), `s${r}${sum[r]}`, best ? 1 : 0.4); if (best && !eq) put(R('ellipse', [W - TW / 2, y + CH / 2, TW - 6, CH - 10], GREEN, { strokeWidth: 4.5 }), 'w' + r + k); });
+    put(R('line', [10, Y + 2 * CH, W, Y + 2 * CH], '#b9c6e6', { strokeWidth: 1.6 })); if (sub) put(T(W / 2, H - 14, sub, Math.min(31, (31 * 860) / width(sub, 31)), '#5b6a9c')); headline(put, head);
+  });
 };
 
 // ---------- a row of bars: [[name, value, colour, text], …]; command bN = show the first N bars ----------

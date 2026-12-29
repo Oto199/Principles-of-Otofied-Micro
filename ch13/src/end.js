@@ -1,7 +1,7 @@
 // The cover, AISET and the goodbye. The New Year tree is a game tree.
-import { BLUE, GREEN, INK, RED, S, T, W, YEL, free } from './game.js?v=2';
-import { deck } from './deck.js?v=2';
-import { qr } from './quiz.js?v=2';
+import { BLUE, GREEN, INK, RED, S, T, W, YEL, free } from './game.js?v=4';
+import { deck } from './deck.js?v=4';
+import { qr } from './quiz.js?v=4';
 import { URL as EVAL, evaluation } from '../../feedback/evaluation.js?v=3';
 const ctx = { reduced: matchMedia('(prefers-reduced-motion: reduce)').matches }, PNK = '#ff9db0';
 
@@ -9,7 +9,7 @@ export const COVER = { sec: 0, kicker: 'The last office hour', title: 'Game theo
   const z = free(640, ({ put, R, man }) => { put(R('line', [60, 590, 840, 590], INK, { strokeWidth: 3 })); man('a', 250, 588, '', RED, { s: 2.1 }); man('b', 650, 588, '', BLUE, { s: 2.1 });
     put(R('ellipse', [450, 170, 620, 190], INK, { fill: '#fff', fillStyle: 'solid' })); put(R('circle', [285, 296, 34], INK, { fill: '#fff', fillStyle: 'solid' })); put(R('circle', [264, 338, 18], INK, { fill: '#fff', fillStyle: 'solid' })); put(R('circle', [615, 296, 34], INK, { fill: '#fff', fillStyle: 'solid' })); put(R('circle', [636, 338, 18], INK, { fill: '#fff', fillStyle: 'solid' }));
     put(T(450, 160, 'I think that you think', 50, INK)); put(T(450, 214, 'that I think…', 50, INK)); })(ctx);
-  return { art: z.el, enter: () => z.show([['', '']], true), html: () => '<p class="lead">Chapter 13 of Principles of Micro, on one notepad.</p><div class="how"><ol><li>The theory, in 12 small pages</li><li>Recitation questions</li><li>The whole problem set, step by step</li><li>A short quiz</li></ol></div><p class="note">Space = next step. Arrows = turn the page. By Otar Kantidze.</p>' };
+  return { art: z.el, enter: () => z.show([['', '']], true), html: () => '<p class="lead">Chapter 13 of Principles of Micro, on one notepad.</p><div class="how"><ol><li>The theory, in 15 small pages</li><li>Recitation questions</li><li>The whole problem set, step by step</li><li>A short quiz</li></ol></div><p class="note">Space = next step. Arrows = turn the page. By Otar Kantidze.</p>' };
 } };
 
 // the end-of-semester evaluation (the link and its last day are in feedback/evaluation.js; after that day the page is gone)

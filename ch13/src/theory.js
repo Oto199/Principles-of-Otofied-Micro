@@ -1,6 +1,6 @@
-// Twelve theory slides from Lecture 13 (Game Theory and Strategic Play). The games and the numbers are the lecture's.
-import { BLUE, GOLD, GREEN, RED, bars, cross, mat, seq, tree } from './game.js?v=2';
-import { how, more, theory } from './deck.js?v=2';
+// Theory from Lecture 13 (Game Theory and Strategic Play), with the lecture's games and numbers. Added classics with illustrative numbers: chicken, the ticket inspector, five famous games.
+import { BLUE, GOLD, INK, RED, T, bars, free, mat, seq, tree, tries } from './game.js?v=4';
+import { how, more, theory } from './deck.js?v=4';
 
 const PD = { A: 'You', B: 'Josie', r: ['Confess', 'Hold out'], c: ['Confess', 'Hold out'], p: [[[-5, -5], [0, -10]], [[-10, 0], [-2, -2]]], sub: 'years in prison, with a minus' };
 const ADS = { A: 'Hang Ten', B: 'La Jolla', r: ['Advertise', 'Don’t'], c: ['Advertise', 'Don’t'], p: [[[400, 400], [700, 300]], [[300, 700], [800, 800]]], sub: 'profit in $' };
@@ -8,6 +8,11 @@ const SURF = { A: 'You', B: 'Gina', r: ['Work', 'Surf'], c: ['Work', 'Surf'], p:
 const POL = { A: 'Firm 1', B: 'Firm 2', r: ['Pollute', 'Don’t'], c: ['Pollute', 'Don’t'], p: [[[50, 50], [90, 5]], [[5, 90], [70, 70]]], sub: 'weekly profit, in $1,000',
   alt: { tax: [[[[50, '50−T'], [50, '50−T']], [[90, '90−T'], 5]], [[5, [90, '90−T']], [70, 70]]], t50: [[[0, 0], [40, 5]], [[5, 40], [70, 70]]] } };
 const KICK = { A: 'Striker', B: 'Goalie', r: ['Left', 'Right'], c: ['Left', 'Right'], p: [[[-1, [1, '+1']], [[1, '+1'], -1]], [[[1, '+1'], -1], [-1, [1, '+1']]]], sub: '+1 for a goal or a save, −1 for the other player' };
+const CHICKEN = { A: 'You', B: 'Giorgi', r: ['Turn', 'Straight'], c: ['Turn', 'Straight'], p: [[[0, 0], [-1, 1]], [[1, -1], [-10, -10]]], sub: 'illustrative numbers' };
+const DATE = { A: 'Husband', B: 'Wife', r: ['Boxing', 'Opera'], c: ['Boxing', 'Opera'], p: [[[2, 1], [0, 0]], [[0, 0], [1, 2]]] }, STAG = { A: 'Hunter 1', B: 'Hunter 2', r: ['Stag', 'Hare'], c: ['Stag', 'Hare'], p: [[[10, 10], [0, 3]], [[3, 0], [3, 3]]] };
+// two cars on one road
+const car = (R, x, s, col) => { const X = (v) => x + s * v; return [R('path', [`M${X(-100)} 400 L${X(-100)} 352 L${X(-62)} 346 L${X(-36)} 304 L${X(30)} 304 L${X(58)} 346 L${X(104)} 356 L${X(108)} 400 Z`], col, { fill: col, fillStyle: 'hachure', fillWeight: 2.4, hachureGap: 9, strokeWidth: 3.4 }), ...[-58, 60].map((v) => R('circle', [X(v), 402, 48], INK, { fill: '#fff', fillStyle: 'solid', strokeWidth: 3.4 })), ...[330, 352, 376].map((y, i) => R('line', [X(-120), y, X(-160 - i * 12), y], col))]; };
+const ROAD = free(560, ({ put, R }) => { put(R('line', [20, 430, 880, 430], INK, { strokeWidth: 3.4 })); [...car(R, 215, 1, RED), ...car(R, 685, -1, BLUE)].forEach((c) => put(c)); put(T(215, 270, 'You', 46, RED)); put(T(685, 270, 'Giorgi', 46, BLUE)); put(R('path', ['M450 320 L462 352 L496 344 L474 370 L500 394 L464 390 L450 422 L436 390 L400 394 L426 370 L404 344 L438 352 Z'], '#c98a00', { fill: '#ffd23f', fillStyle: 'solid', strokeWidth: 3 })); put(T(450, 384, '?', 42, RED)); });
 export const SURF_TREE = { p: 'You', w: 0, k: [['Work', { p: 'Gina', w: 1, k: [['Work', [400, 400]], ['Surf', [300, 500]]] }], ['Surf', { p: 'Gina', w: 1, k: [['Work', [500, 300]], ['Surf', [200, 200]]] }]] };
 const KEYS = { p: 'You', w: 0, k: [['Both work', [400, 400]], ['Both surf', [200, 200]]] };
 const TRUST = { p: 'You', w: 0, k: [['Don’t trust', [10, 10]], ['Trust', { p: 'Bernie', w: 1, k: [['Defect', [0, 30]], ['Cooperate', [15, 15]]] }]] };
@@ -27,8 +32,8 @@ export const THEORY = [
     ['What did we see?', '<b>Confess is your best answer both times.</b> This is a <b>dominant strategy</b>: best, whatever the other player does.', 'A', 'Confess is dominant for you']],
   how('Best response', ['Fix one choice of the other player.', 'Compare <b>your own</b> payoffs there. Underline the biggest.', 'Always the same row? Then it is dominant.'], ['E1', 'M5', 'Q3'])),
 
-  theory('The prisoners’ dilemma', 'Two smart players, one bad result', 'dominant strategy equilibrium', mat(PD), [
-    ['', 'You have your answers. Now Josie thinks in the same way.', 'A', ''],
+  theory('The most famous game', 'The prisoners’ dilemma', 'two smart players, one bad result', mat(PD), [
+    ['', 'You and Josie, two prisoners. You found your answer: confess. Now Josie thinks in the same way.', 'A', ''],
     ['If you confess?', 'For <span class="rb">Josie</span> fix the <b>row</b> and compare the <b>second</b> numbers. :: −5 > −10 → confess', 'B0', 'Josie: confess'],
     ['If you hold out?', 'The second row. :: 0 > −2 → confess', 'B1', 'Josie: confess again'],
     ['Where do they end?', '<b>Two underlines in one cell:</b> both confess. :: 5 years each', 'N', 'Equilibrium: both confess'],
@@ -48,7 +53,16 @@ export const THEORY = [
     ['You', 'Gina works: 500 > 400, you surf. Gina surfs: 300 > 200, you work. :: Do the opposite of Gina', 'A', 'You: do the opposite'],
     ['Gina', 'She thinks the same way: she does the opposite of you.', 'B', 'Gina: do the opposite'],
     ['The equilibria', '<b>One works, the other surfs.</b> Two equilibria, and each of you likes a different one.', 'N', 'Who will be the one to work?']],
-  how('Same or opposite?', ['Both want the <b>same</b> choice: a coordination game.', 'Both want the <b>opposite</b>: a game of chicken.'], ['R1', 'M11', 'H11'])),
+  how('Same or opposite?', ['Both want the <b>same</b> choice: a coordination game.', 'Both want the <b>opposite</b>: a game of chicken (next page).'], ['R1', 'M11'])),
+
+  theory('A must-know classic', 'The game of chicken', 'do the opposite of the other', seq([0, ROAD], [1, mat(CHICKEN)]), [
+    ['', 'You and Giorgi drive <b>straight at each other</b>. The one who turns away loses face: “chicken!” If nobody turns, you crash.', '', 'Who turns first?'],
+    ['The payoffs', 'Losing face is a little bad. A crash is <b>very</b> bad. :: −1 is much better than −10', 'f1,1', 'Nobody turns: crash'],
+    ['If Giorgi goes straight?', 'Better a chicken than a crash. :: −1 > −10 → turn', 'A1', 'He goes straight: turn'],
+    ['If Giorgi turns?', 'Then you can be the hero. :: 1 > 0 → straight', 'A0', 'He turns: go straight'],
+    ['The equilibria', '<b>One turns, the other one goes straight.</b> Two Nash equilibria, no dominant strategy.', 'A B N', 'Do the opposite'],
+    ['The famous trick', 'Throw your <b>steering wheel</b> out of the window, so that Giorgi sees it. You can’t turn any more, so Giorgi must.', 'u xr0 A B N', 'You can’t turn, so you win']],
+  how('Chicken or prisoners’ dilemma?', ['Dilemma: one choice is <b>always</b> the best.', 'Chicken: do the <b>opposite</b> of the other.', 'Real life: the Cuban missile crisis, or who washes the dishes.'], ['R1', 'M11', 'H8', 'H11'])),
 
   theory('Tragedy of the commons', 'Two firms, one canal', 'pollution and a tax', mat(POL), [
     ['', 'Clean filters cost money. Dirty water hurts both firms. Will they pollute?', '', ''],
@@ -58,13 +72,22 @@ export const THEORY = [
     ['Try T = 50', 'We need both conditions, so <b>T > 45</b>. With T = 50, clean is dominant.', '@t50 A B N', 'With T = 50: both are clean']],
   how('How big must the tax be?', ['Write the condition for each choice of the other player.', 'Take the stricter one.'], ['M2', 'H11', 'Q4'])),
 
-  theory('Zero-sum games', 'Be unpredictable', 'penalty kicks and mixed strategies', seq([0, mat(KICK)], [3, cross({ title: 'How often should the striker kick left?', sub: 'p = probability of kicking left', xl: 'p', yl: 'Goalie’s average', y: [-1, 1, 0.5], lines: [['dive left', RED, -1, 1], ['dive right', BLUE, 1, -1]], x: 0.5, xt: '½' })]), [
+  theory('Zero-sum games', 'Be unpredictable', 'penalty kicks and mixed strategies', seq([0, mat(KICK)], [3, tries({ n: 4, col: BLUE, who: '4 kicks. How many go left?', hit: 'left', miss: 'right', rows: [['Dive left', 1, -1], ['Dive right', -1, 1]], sub: 'the goalie’s payoff for each kick' })]), [
     ['', 'What one player wins, the other one loses: a <b>zero-sum game</b>. The goalie wants the same side, the striker wants the other side.', '', ''],
     ['Best answers', 'Every cell has only <b>one</b> underline. Somebody always wants to change.', 'A B', 'No cell with two underlines'],
     ['So what now?', '<b>If you are predictable, you lose.</b> So choose at random: a <b>mixed strategy</b>.', '', 'Mix: flip a coin'],
-    ['How often left?', 'Kick left too often, and the goalie dives left. Kick right too often, and the goalie dives right.', '1 2', 'The goalie’s two choices'],
-    ['The right mix', '<b>Make the other player not care.</b> The two lines cross at ½. :: p = 1 − p → p = ½', 'x', 'At ½ the goalie does not care']],
-  how('Find a mixed equilibrium', ['Take the <b>other</b> player’s payoffs.', 'Write the average payoff of both choices.', 'Make them equal. Solve for p.'], ['M3', 'H2', 'H7', 'H8'])),
+    ['Mostly left?', 'You kick left <b>3 times of 4</b>. The goalie sees the pattern. :: 1 + 1 + 1 − 1 = 2 → dives left', 'k3', '3 of 4 left: the goalie wins'],
+    ['Half and half', 'You kick left <b>2 times of 4</b>. Now both sides are the same for the goalie. :: 0 = 0 → no pattern to use', 'k2', '2 of 4: nothing to use']],
+  how('Why do we mix?', ['A pattern helps the <b>other</b> player.', 'So mix until <b>both of their choices are equally good</b>.', 'That is why we count with <b>their</b> payoffs.'], ['M3', 'E4'])),
+
+  theory('Probabilities without fear', 'How often should the inspector come?', 'find the probability by counting', tries({ n: 4, who: '4 bus rides. How often is there an inspector?', hit: 'check', miss: 'no check', rows: [['No ticket', -4, 0], ['Ticket', -1, -1]], sub: 'your payoff for each ride, in GEL (illustrative numbers)' }), [
+    ['', 'A ticket costs 1 GEL. The fine is 4 GEL. <b>Nobody ever checks.</b> What do you do? :: 0 > −4 → no ticket', 'k0', 'No checks: ride for free'],
+    ['Check every ride?', 'You pay the fine 4 times. :: −16 < −4 → buy a ticket', 'k4', '4 of 4: everybody buys'],
+    ['Check half?', 'Still a bad idea to ride for free. :: −8 < −4 → buy a ticket', 'k2', '2 of 4: still too many'],
+    ['Check 1 of 4?', '<b>Now both choices cost the same.</b> :: −4 = −4 → p = 1/4', 'k1', '1 of 4: exactly equal'],
+    ['And what is p?', '<b>p is only a short name for “1 of 4”.</b> The fine comes with probability p, the ticket always costs 1. :: 4 × p = 1 → p = 1/4', 'k1', '4 × p = 1'],
+    ['Why equal?', 'Fewer checks: everybody rides for free. More checks: everybody buys, and the inspector works for nothing. <b>Only at 1/4 nobody has a better choice.</b>', 'k1', 'Equal = nobody wants to change']],
+  how('Any probability question', ['Imagine 3, 4 or 10 rounds.', 'Add up the payoffs of <b>both</b> choices.', 'Equal? That is your p.', 'Multiple choice? Just try the options.'], ['R4, task 3', 'H2', 'H7', 'H8'])),
 
   theory('Real people', 'Guess 2/3 of the average', 'do people play the equilibrium?', bars({ max: 100, sub: 'highest sensible guess after 0, 1, 2, … steps of thinking', list: [['0', 100, BLUE], ['1', 67, BLUE], ['2', 45, BLUE], ['3', 30, BLUE], ['4', 20, BLUE], ['…', 0, GOLD], ['people', 23, RED, '≈ 23']] }), [
     ['', 'Everyone picks a number from 0 to 100. The winner is closest to <b>2/3 of the average</b>. What do you pick?', 'b1', 'What would you pick?'],
@@ -97,6 +120,15 @@ export const THEORY = [
     ['The result', 'Both get 10, but <b>15 and 15 was possible</b>. A promise alone does not change his payoffs.', 'path', 'No trust: 10, 10'],
     ['Why do we trust in real life?', '<b>Reputation.</b> If we meet again, cheating today costs him tomorrow. And some people simply feel bad when they cheat.', '', 'We meet again → trust pays']],
   how('Does a promise help?', ['Ask: when the moment comes, does the player <b>want</b> to keep it?', 'If not, nobody believes it.'], ['R5', 'M10', 'H9'])),
+
+  theory('General knowledge', 'Five famous games', 'how to recognize them', seq([0, mat({ ...PD, sub: 'years in prison' })], [1, mat(CHICKEN)], [2, mat(DATE)], [3, mat(STAG)], [4, mat(KICK)]), [
+    ['', '<b>1. Prisoners’ dilemma.</b> Everybody has a dominant choice, and both lose. :: Cartels, pollution, doping', 'A B N o1,1', 'Prisoners’ dilemma'],
+    ['Number 2', '<b>2. Chicken</b> (also called Hawk and Dove). Do the opposite of the other. :: Conflicts, group projects', 'A B N', 'Chicken'],
+    ['Number 3', '<b>3. Battle of the sexes.</b> Both want to be together, but each has a different favourite. :: Technical standards, where to eat', 'A B N', 'Battle of the sexes'],
+    ['Number 4', '<b>4. Stag hunt.</b> Together you catch a stag, alone only a hare. It is a question of <b>trust</b>. :: Teamwork, bank runs', 'A B N', 'Stag hunt'],
+    ['Number 5', '<b>5. Matching pennies</b>, or penalty kicks. What I win, you lose. So <b>mix</b>. :: Sport, poker, inspections', 'A B', 'Matching pennies']],
+  how('Look at the underlines', ['One cell, another is better for both: <b>dilemma</b>.', 'Two cells, opposite choices: <b>chicken</b>.', 'Two cells, same choices: <b>coordination</b>.', 'No cell: <b>mix</b>.'], ['E5', 'M11', 'M1', 'M8', 'M3']),
+  more('Who was Nash?', '<ul><li><b>John Nash</b> wrote about this equilibrium in 1950, when he was 21. He got the Nobel Prize in 1994. The film: A Beautiful Mind.</li><li><b>Thomas Schelling</b> (Nobel Prize 2005) studied threats and commitment, like the steering wheel.</li></ul>')),
 
   theory('Before the problems', 'Which tool do I need?', 'matrix, tree or mixing', seq([0, mat(ADS)], [1, tree({ t: SURF_TREE })], [2, mat(KICK)]), [
     ['', '<b>Same time?</b> Draw a <b>matrix</b> and underline the best answers.', 'A B N', 'Same time → matrix'],
