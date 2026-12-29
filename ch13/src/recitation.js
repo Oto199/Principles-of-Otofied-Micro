@@ -1,6 +1,6 @@
 // Recitation questions of Chapter 13: Questions 1–5, with the answers of the recitation slides, in small steps.
-import { findp, mat, seq, tree } from './game.js?v=12';
-import { problems } from './deck.js?v=12';
+import { findp, mat, seq, tree } from './game.js?v=13';
+import { problems } from './deck.js?v=13';
 const one = (n, title, intro, items) => problems({ sec: 1, mark: 'R' + n, kicker: `Question ${n}`, title, intro, items: items.map((x) => ({ id: 'R' + n, ...x })) });
 
 const SLACK = { A: 'Alex', B: 'Sam', r: ['Work', 'Slack'], c: ['Work', 'Slack'], p: [[['?', '?'], ['?', '?']], [['?', '?'], ['?', '?']]].map((r) => r.map((c) => c.map((x) => [0, x]))), sub: 'grade value − cost of effort',

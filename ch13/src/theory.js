@@ -1,6 +1,6 @@
 // Theory from Lecture 13 (Game Theory and Strategic Play), with the lecture's games and numbers. Added classics with illustrative numbers: chicken, the bus inspector.
-import { BLUE, INK, RED, T, findp, free, mat, seq, tree } from './game.js?v=12';
-import { how, more, theory } from './deck.js?v=12';
+import { BLUE, INK, RED, T, findp, free, mat, seq, tree } from './game.js?v=13';
+import { how, more, theory } from './deck.js?v=13';
 
 const PD = { A: 'You', B: 'Josie', r: ['Confess', 'Hold out'], c: ['Confess', 'Hold out'], p: [[[-5, -5], [0, -10]], [[-10, 0], [-2, -2]]], sub: 'years in prison, with a minus' };
 const ADS = { A: 'Hang Ten', B: 'La Jolla', r: ['Advertise', 'Don’t'], c: ['Advertise', 'Don’t'], p: [[[400, 400], [700, 300]], [[300, 700], [800, 800]]], sub: 'profit in $' };

@@ -13,7 +13,7 @@ The home page is a small 3D solar system. Hover over a planet to see what the ch
 | 10 | 🔒 | | |
 | 11 | Monopoly (theory and all of Problem set 11) | [`ch11/`](ch11/) | [/ch11/](https://microbyoto.me/ch11/) |
 | 12 | Price Discrimination and Pricing Strategy (Lecture 12, Cowen & Tabarrok ch. 14, Problem set 12) | [`ch12/`](ch12/) | [/ch12/](https://microbyoto.me/ch12/) |
-| 13 | Game Theory (theory, recitation and the whole problem set) | [`ch13/`](ch13/) | [/ch13/](https://microbyoto.me/ch13/) (quiz: [/quiz/game-theory/](https://microbyoto.me/quiz/game-theory/)) |
+| 13 | Game Theory (theory, recitation and the problem set) | [`ch13/`](ch13/) | [/ch13/](https://microbyoto.me/ch13/) (quiz: [/quiz/game-theory/](https://microbyoto.me/quiz/game-theory/)) |
 
 ## Micro 1 (intermediate microeconomics)
 

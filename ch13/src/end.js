@@ -1,7 +1,7 @@
 // The cover, AISET and the goodbye. The New Year tree is a game tree.
-import { BLUE, GREEN, INK, RED, S, T, W, YEL, free } from './game.js?v=12';
-import { deck } from './deck.js?v=12';
-import { qr } from './quiz.js?v=12';
+import { BLUE, GREEN, INK, RED, S, T, W, YEL, free } from './game.js?v=13';
+import { deck } from './deck.js?v=13';
+import { qr } from './quiz.js?v=13';
 import { URL as EVAL, evaluation } from '../../feedback/evaluation.js?v=3';
 const ctx = { reduced: matchMedia('(prefers-reduced-motion: reduce)').matches }, PNK = '#ff9db0';
 

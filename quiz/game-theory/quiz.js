@@ -1,8 +1,8 @@
 // The phone version of the Ch. 13 summary quiz: the same questions on the same notepad. Picking an answer opens the whole solution. Nothing is tracked.
-import { deck, startDeck } from '../../ch13/src/deck.js?v=12';
-import { BLUE, INK, RED, T, W, free } from '../../ch13/src/game.js?v=12';
-import { questions } from '../../ch13/src/quiz.js?v=12';
-import { THEORY } from '../../ch13/src/theory.js?v=12';
+import { deck, startDeck } from '../../ch13/src/deck.js?v=13';
+import { BLUE, INK, RED, T, W, free } from '../../ch13/src/game.js?v=13';
+import { questions } from '../../ch13/src/quiz.js?v=13';
+import { THEORY } from '../../ch13/src/theory.js?v=13';
 import { evaluation } from '../../feedback/evaluation.js?v=3';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
