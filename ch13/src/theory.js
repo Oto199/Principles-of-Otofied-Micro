@@ -1,6 +1,6 @@
 // Theory from Lecture 13 (Game Theory and Strategic Play), with the lecture's games and numbers. Added classics with illustrative numbers: chicken, the bus inspector, five famous games.
-import { BLUE, GOLD, INK, RED, T, bars, findp, free, mat, seq, tree } from './game.js?v=7';
-import { how, more, theory } from './deck.js?v=7';
+import { BLUE, GOLD, INK, RED, T, bars, findp, free, mat, seq, tree } from './game.js?v=8';
+import { how, more, theory } from './deck.js?v=8';
 
 const PD = { A: 'You', B: 'Josie', r: ['Confess', 'Hold out'], c: ['Confess', 'Hold out'], p: [[[-5, -5], [0, -10]], [[-10, 0], [-2, -2]]], sub: 'years in prison, with a minus' };
 const ADS = { A: 'Hang Ten', B: 'La Jolla', r: ['Advertise', 'Don’t'], c: ['Advertise', 'Don’t'], p: [[[400, 400], [700, 300]], [[300, 700], [800, 800]]], sub: 'profit in $' };
@@ -14,9 +14,16 @@ const DATE = { A: 'Husband', B: 'Wife', r: ['Boxing', 'Opera'], c: ['Boxing', 'O
 // two cars on one road
 const car = (R, x, s, col) => { const X = (v) => x + s * v; return [R('path', [`M${X(-100)} 400 L${X(-100)} 352 L${X(-62)} 346 L${X(-36)} 304 L${X(30)} 304 L${X(58)} 346 L${X(104)} 356 L${X(108)} 400 Z`], col, { fill: col, fillStyle: 'hachure', fillWeight: 2.4, hachureGap: 9, strokeWidth: 3.4 }), ...[-58, 60].map((v) => R('circle', [X(v), 402, 48], INK, { fill: '#fff', fillStyle: 'solid', strokeWidth: 3.4 })), ...[330, 352, 376].map((y, i) => R('line', [X(-120), y, X(-160 - i * 12), y], col))]; };
 const ROAD = free(560, ({ put, R }) => { put(R('line', [20, 430, 880, 430], INK, { strokeWidth: 3.4 })); [...car(R, 215, 1, RED), ...car(R, 685, -1, BLUE)].forEach((c) => put(c)); put(T(215, 270, 'You', 46, RED)); put(T(685, 270, 'Giorgi', 46, BLUE)); put(R('path', ['M450 320 L462 352 L496 344 L474 370 L500 394 L464 390 L450 422 L436 390 L400 394 L426 370 L404 344 L438 352 Z'], '#c98a00', { fill: '#ffd23f', fillStyle: 'solid', strokeWidth: 3 })); put(T(450, 384, '?', 42, RED)); });
+// a table that compares two columns: rows [label, a, b] (a cell can have two lines: 'x|y'; b = null: a is for both), upTo[i] = rows visible at step i
+const table = (heads, rows, upTo, sub) => free(700, ({ list, put, R }) => { const n = upTo[list.length - 1] ?? rows.length, H = 104, Y = 132, cell = (x, y, s, col, z = 38) => { const L = s.split('|'); L.forEach((q, i) => put(T(x, y + 13 + (i - (L.length - 1) / 2) * 40, q, z, col))); };
+  cell(395, 100, heads[0], RED, 42); cell(715, 100, heads[1], BLUE, 42); put(R('line', [20, Y, 880, Y], INK, { strokeWidth: 3.4 }));
+  rows.slice(0, n).forEach(([l, a, b], i) => { const y = Y + H * (i + 0.5); put(T(24, y + 13, l, 36, '#5b6a9c', 'start')); if (b == null) cell(555, y, a, INK); else { cell(395, y, a, INK); cell(715, y, b, INK); } put(R('line', [20, Y + H * (i + 1), 880, Y + H * (i + 1)], '#b9c6e6', { strokeWidth: 2 }), 'row' + i); });
+  if (sub) put(T(450, 688, sub, 30, '#5b6a9c')); });
+const MAP62 = table(['The car game', 'Cuba, 1962'], [['Players', 'you and Giorgi', 'US and USSR'], ['Straight', 'keep driving', 'US: attack Cuba|USSR: keep the missiles'], ['Turn', 'turn away', 'US: step back|USSR: remove them'], ['Shame', '“chicken!”', 'look weak'], ['Crash', 'both cars crash', 'nuclear war']], [1, 3, 5]);
+const CUBA62 = { A: 'US', B: 'USSR', r: ['Step back', 'Attack'], c: ['Remove', 'Keep missiles'], p: CHICKEN.p, sub: 'the numbers of the car game (illustrative)', men: false };
+const NOW = table(['US', 'Cuba'], [['Happened', 'strikes a shipyard|in Havana', 'cuts diplomatic|ties'], ['Says', '“We’re not|finished”', 'will respond to|new attacks'], ['Straight', 'strike again', 'strike back'], ['Turn', 'stop and talk', 'stop and talk'], ['Crash', 'a bigger war', null]], [5], 'news of 28 December 2026');
+const Q = [[0, '?'], [0, '?']], CUBA26 = { A: 'US', B: 'Cuba', r: ['Stop', 'Strike again'], c: ['Talk', 'Strike back'], p: [[Q, Q], [Q, Q]], sub: 'you choose the numbers', men: false };
 export const SURF_TREE = { p: 'You', w: 0, k: [['Work', { p: 'Gina', w: 1, k: [['Work', [400, 400]], ['Surf', [300, 500]]] }], ['Surf', { p: 'Gina', w: 1, k: [['Work', [500, 300]], ['Surf', [200, 200]]] }]] };
-const CUBA62 = { A: 'US', B: 'USSR', r: ['Turn', 'Go on'], c: ['Turn', 'Go on'], p: CHICKEN.p, sub: 'the numbers of the car game (illustrative)', men: false };
-const Q = [[0, '?'], [0, '?']], CUBA26 = { A: 'US', B: 'Cuba', r: ['Turn', 'Go on'], c: ['Turn', 'Go on'], p: [[Q, Q], [Q, Q]], sub: 'you choose the numbers', men: false };
 const KEYS = { p: 'You', w: 0, k: [['Both work', [400, 400]], ['Both surf', [200, 200]]] };
 const TRUST = { p: 'You', w: 0, k: [['Don’t trust', [10, 10]], ['Trust', { p: 'Bernie', w: 1, k: [['Defect', [0, 30]], ['Cooperate', [15, 15]]] }]] };
 
@@ -58,18 +65,24 @@ export const THEORY = [
     ['The equilibria', '<b>One works, the other surfs.</b> Two equilibria, and each of you likes a different one.', 'N', 'Who will be the one to work?']],
   how('Same or opposite?', ['Both want the <b>same</b> choice: a coordination game.', 'Both want the <b>opposite</b>: a game of chicken (next page).'], ['R1', 'M11'])),
 
-  theory('A must-know classic', 'The game of chicken', 'do the opposite of the other', seq([0, ROAD], [1, mat(CHICKEN)], [6, mat(CUBA62)], [9, mat(CUBA26)]), [
+  theory('A must-know classic', 'The game of chicken', 'do the opposite of the other', seq([0, ROAD], [1, mat(CHICKEN)]), [
     ['', 'You and Giorgi drive <b>straight at each other</b>. The one who turns away loses face: “chicken!” If nobody turns, you crash.', '', 'Who turns first?'],
     ['The payoffs', 'Losing face is a little bad. A crash is <b>very</b> bad. :: −1 is much better than −10', 'f1,1', 'Nobody turns: crash'],
     ['If Giorgi goes straight?', 'Better a chicken than a crash. :: −1 > −10 → turn', 'A1', 'He goes straight: turn'],
     ['If Giorgi turns?', 'Then you can be the hero. :: 1 > 0 → straight', 'A0', 'He turns: go straight'],
     ['The equilibria', '<b>One turns, the other one goes straight.</b> Two Nash equilibria, no dominant strategy.', 'A B N', 'Do the opposite'],
-    ['The famous trick', 'Throw your <b>steering wheel</b> out of the window, so that Giorgi sees it. You can’t turn any more, so Giorgi must.', 'u xr0 A B N', 'You can’t turn, so you win'],
-    ['Real life: Cuba, 1962', 'The USSR put <b>nuclear missiles</b> in Cuba. The US Navy closed the sea around the island. Who turns first?', '', 'Cuba, October 1962'],
-    ['The crash', 'If nobody turns, it is <b>nuclear war</b>. The same game, with a much bigger crash.', 'f1,1', 'Nobody turns: nuclear war'],
-    ['How did it end?', '<b>Both turned.</b> The USSR took its missiles home. The US promised not to invade Cuba, and <b>secretly</b> agreed to take its own missiles out of Turkey. :: Secret, so that the US does not look like the chicken', 'A B N o0,0', 'Not an equilibrium: a deal'],
-    ['And today?', '<b>28 December 2026:</b> the US strikes a shipyard in Havana, and Cuba cuts diplomatic ties. Is this chicken too? :: What does “turn” mean for each? Whose threat is credible?', '', 'Your turn: fill it in']],
-  how('Chicken or prisoners’ dilemma?', ['Dilemma: one choice is <b>always</b> the best.', 'Chicken: do the <b>opposite</b> of the other.', 'At home: who washes the dishes?'], ['R1', 'M11', 'H8', 'H11'])),
+    ['The famous trick', 'Throw your <b>steering wheel</b> out of the window, so that Giorgi sees it. You can’t turn any more, so Giorgi must.', 'u xr0 A B N', 'You can’t turn, so you win']],
+  how('Chicken or prisoners’ dilemma?', ['Dilemma: one choice is <b>always</b> the best.', 'Chicken: do the <b>opposite</b> of the other.', 'Real life: who washes the dishes? Or the next page.'], ['R1', 'M11', 'H8', 'H11'])),
+
+  theory('Chicken in real life', 'Cuba: chicken with missiles', 'October 1962 and today', seq([0, MAP62], [3, mat(CUBA62)], [6, NOW], [7, mat(CUBA26)]), [
+    ['', 'October 1962. The USSR secretly puts <b>nuclear missiles</b> in Cuba, very close to the US. The US Navy closes the sea around the island. Two big countries now drive straight at each other.', '', 'Two cars, two countries'],
+    ['Straight or turn?', '<b>Straight</b> = do not give in. The US attacks Cuba, the USSR keeps its missiles. <b>Turn</b> = give in first.', '', 'What is “straight”?'],
+    ['What is the crash?', 'The one who gives in first <b>looks weak</b>: that is a little bad. But if nobody gives in, it is <b>nuclear war</b>: that is terrible for both.', '', 'What is the crash?'],
+    ['Put it in a table', 'The same game as with the cars. Look at the worst cell: the US attacks <b>and</b> the USSR keeps the missiles.', 'f1,1', 'Nobody turns: nuclear war'],
+    ['Best answers', 'If the other goes straight, you had better turn. :: −1 > −10 :: So each side tries to look like the one who will never turn.', 'A B N', 'One of them must turn'],
+    ['How did it end?', '<b>Both turned, by a deal.</b> The USSR removed the missiles. The US promised not to invade Cuba, and <b>secretly</b> agreed to take its own missiles out of Turkey. :: Secret, so that the US does not look like the chicken', 'o0,0', 'A deal: both turn'],
+    ['And today?', '<b>28 December 2026.</b> The US strikes a shipyard in Havana. It says the target was a drone and missile program; Cuba denies having offensive weapons. Now each side says it will not turn.', '', 'The US and Cuba today'],
+    ['Your turn', '<b>Is this chicken too?</b> Fill in the numbers. :: 1. Is the crash equally bad for both?<br>2. Whose threat is credible?<br>3. Which deal lets both turn?', '', 'Which numbers?']]),
 
   theory('Tragedy of the commons', 'Two firms, one canal', 'pollution and a tax', mat(POL), [
     ['', 'Clean filters cost money. Dirty water hurts both firms. Will they pollute?', '', ''],
