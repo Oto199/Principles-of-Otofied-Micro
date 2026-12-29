@@ -1,7 +1,7 @@
 // The problem set "Game Theory & Strategic Play": Easy 1–5, Medium 1–11, Hard 1–12 (the source numbers two problems "Hard 5": here 5a and 5b).
 // Questions, options and numbers from the problem set. It came without answers: the solutions were worked out here.
-import { BLUE, findp, mat, seq, tree } from './game.js?v=13';
-import { problems } from './deck.js?v=13';
+import { BLUE, findp, mat, seq, tree } from './game.js?v=14';
+import { problems } from './deck.js?v=14';
 const group = (lev, mark, nums, title, items) => problems({ sec: 2, mark, kicker: `${{ E: 'Easy', M: 'Medium', H: 'Hard' }[lev]} problems`, title, items: items.map((x) => ({ id: lev + x.l, ...x })) });
 const m2 = (A, B, r, c, p, sub = '', alt) => ({ A, B, r, c, p, sub, alt });
 
