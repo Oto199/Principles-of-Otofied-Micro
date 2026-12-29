@@ -85,6 +85,16 @@ The slides changed many times, always for the same reason: to make them easier t
 </tr>
 </table>
 
+## And then I made one for myself
+
+I liked learning this way so much that, after Principles, I built the same kind of site for **Micro 1**, the course I take as a student. It is for me and my classmates: short theory, then the problem sets, solved step by step.
+
+<div align="center">
+<a href="https://microbyoto.me/micro1/"><img src="docs/img/micro1.webp" alt="The Utility Mountain: every camp on the trail is a chapter of Micro 1" width="85%"></a>
+
+*[The Utility Mountain](https://microbyoto.me/micro1/): the contour lines are indifference curves, and every camp is a chapter.*
+</div>
+
 ## Sources and thanks
 
 The content follows the lectures, recitations and problem sets of the course, and *Modern Principles* by Cowen and Tabarrok. Invented examples are marked “illustrative” on the slides.
@@ -124,6 +134,7 @@ ch9/              International Trade: runs straight from src/, `npm run build:c
 ch11/             Monopoly: eleven theory slides and all of Problem set 11, reusing the ch12 engine, chart kit and style sheet
 ch12/             Price Discrimination: runs straight from src/, no build step (15 theory slides, 34 multiple-choice questions, problems 35–38)
 ch13/             Game Theory: a hand-drawn 2D notepad (rough.js and fonts from ask/vendor/), no build step
+micro1/           Micro 1: its own home page and chapters, no build step
 ```
 
 The home page borrows three.js, OrbitControls, CSS2DRenderer and GSAP from `ch9/vendor/`, so no build step is needed.
