@@ -1,9 +1,8 @@
-// Recitation questions of Chapter 13: the hook and Questions 1–5, with the answers of the recitation slides, in small steps.
-import { findp, mat, seq, tree } from './game.js?v=11';
-import { problems } from './deck.js?v=11';
-const one = (n, title, intro, items) => problems({ sec: 1, mark: 'R' + n, kicker: n ? `Question ${n}` : 'Warm-up', title, intro, items: items.map((x) => ({ id: 'R' + n, ...x })) });
+// Recitation questions of Chapter 13: Questions 1–5, with the answers of the recitation slides, in small steps.
+import { findp, mat, seq, tree } from './game.js?v=12';
+import { problems } from './deck.js?v=12';
+const one = (n, title, intro, items) => problems({ sec: 1, mark: 'R' + n, kicker: `Question ${n}`, title, intro, items: items.map((x) => ({ id: 'R' + n, ...x })) });
 
-const SPLIT = { A: 'You', B: 'Other', r: ['Split', 'Steal'], c: ['Split', 'Steal'], p: [[[50, 50], [0, 100]], [[100, 0], [0, 0]]], sub: 'in $1,000' };
 const SLACK = { A: 'Alex', B: 'Sam', r: ['Work', 'Slack'], c: ['Work', 'Slack'], p: [[['?', '?'], ['?', '?']], [['?', '?'], ['?', '?']]].map((r) => r.map((c) => c.map((x) => [0, x]))), sub: 'grade value − cost of effort',
   alt: { a: [[[6, 6], [[0, '?'], [0, '?']]], [[[0, '?'], [0, '?']], [[0, '?'], [0, '?']]]], b: [[[6, 6], [6, 10]], [[10, 6], [[0, '?'], [0, '?']]]], c: [[[6, 6], [6, 10]], [[10, 6], [0, 0]]] } };
 const VR = { A: 'Meta', B: 'Sony', r: ['Type-A', 'Type-B'], c: ['Type-A', 'Type-B'], p: [[[10, 10], [-5, -5]], [[-5, -5], [20, 20]]] };
@@ -12,12 +11,6 @@ const GOLD = { A: 'Alice', B: 'Bob', r: ['Quit', 'Keep job'], c: ['Quit', 'Keep 
 const HOLD = { p: 'PartsCo', w: 0, k: [['Don’t invest', [0, 0]], ['Invest $10m', { p: 'GM', w: 1, k: [['Fair price', [10, 10]], ['Squeeze', [-1, 21]]] }]] };
 
 export const RECITATION = [
-  one(0, 'Split or steal?', '', [{ l: '', th: [2, 4], scene: mat(SPLIT),
-    q: 'Two contestants have a pot of <b>$100,000</b>. Each one secretly chooses Split or Steal. Both split: $50,000 each. One steals: the stealer gets it all. Both steal: nobody gets anything. <b>If you don’t know the other person, what is the rational choice?</b>',
-    idea: 'You can’t see the other choice. So check both cases.',
-    s: [['<b>The other one splits.</b> :: 100 > 50 → steal', 'A0', 'They split: steal'], ['<b>The other one steals.</b> You get nothing either way. :: 0 = 0 → no difference', 'A1', 'They steal: no difference']],
-    fin: ['<b>Steal.</b> It is never worse, and sometimes better.', 'A', 'Steal is never worse'], why: 'Two rational players both steal, and the $100,000 is gone. Because of the tie, Steal is only <i>weakly</i> dominant.' }]),
-
   one(1, 'The slacker’s dilemma', 'Two students, <b>Alex</b> and <b>Sam</b>, have a group project. Each one can <b>Work hard</b> or <b>Slack off</b>. If at least one works, both get an A (value 10). If both slack, both get an F (value 0). Working costs 4. Slacking costs 0. Payoff = grade − cost.', [
     { l: '1', q: '<b>1.</b> Construct the payoff matrix.', th: [1], scene: mat(SLACK), idea: 'Four cells. For each cell: which grade, and who pays the cost?',
       s: [['<b>Both work.</b> A for both, both pay 4. :: 10 − 4 = 6 :: for each', '@a f0,0', 'Both work: 6, 6'], ['<b>Only one works.</b> Still an A for both, only the worker pays. :: 10 − 4 = 6 and 10 − 0 = 10', '@b', 'The slacker gets 10'], ['<b>Both slack.</b> F, no cost. :: 0 − 0 = 0', '@c f1,1', 'Both slack: 0, 0']], fin: ['The matrix is ready.', '@c', 'Payoffs: Alex, Sam'], why: 'The slacker does better than the worker, with the same grade. You know somebody like this.' },

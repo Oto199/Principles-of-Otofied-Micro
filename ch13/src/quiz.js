@@ -1,7 +1,7 @@
 // The summary quiz: a page with the QR code of the phone version, then the five questions (quizdata.js).
-import { INK, RED, S, T, W, free, mat, seq, tree, width } from './game.js?v=11';
-import { problems } from './deck.js?v=11';
-import { QUIZ } from './quizdata.js?v=11';
+import { INK, RED, S, T, W, free, mat, seq, tree, width } from './game.js?v=12';
+import { problems } from './deck.js?v=12';
+import { QUIZ } from './quizdata.js?v=12';
 
 export const qr = (url, x, y, size) => { const q = window.qrcode(0, 'M'); q.addData(url); q.make(); const n = q.getModuleCount(), k = size / (n + 4); let d = ''; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c + 2} ${r + 2}h1v1h-1z`;
   return S('g', { transform: `translate(${x} ${y}) scale(${k})` }, S('rect', { width: n + 4, height: n + 4, fill: '#fff' }), S('path', { d, fill: '#10183a', 'shape-rendering': 'crispEdges' })); };
