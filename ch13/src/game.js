@@ -1,4 +1,4 @@
-// The pictures of Chapter 13, drawn by hand with rough.js: payoff matrix, game tree, rounds for mixed strategies, bars.
+// The pictures of Chapter 13, drawn by hand with rough.js: payoff matrix, game tree, matrix with p and arrows, bars.
 // A picture is a factory (ctx) → { el, show(list, quick) }. show() gets the commands of every step so far, [[commands, headline], …], and works
 // out the state from the beginning, so any step can be opened directly. Best responses and equilibria are computed from the payoffs.
 import rough from '../../ask/vendor/rough.esm.js';
@@ -93,20 +93,27 @@ export const tree = ({ t: root, sub = '' }) => (ctx) => {
   });
 };
 
-// ---------- mixed strategies without algebra: n rounds, the other player does "hit" in k of them; both of my choices are added up ----------
-// rows: [[my choice, payoff in a hit round, payoff in a miss round], …]; command kN = N hit rounds
-export const tries = ({ n, who, hit, miss, rows, col = RED, sub = '' }) => (ctx) => {
-  const X = 176, TW = 150, CW = (W - X - TW - 14) / n, CH = 104, Y = 218, H = Y + 2 * CH + 74, z = Math.min(52, ...rows.flatMap((r) => [r[1], r[2]]).map((v) => ((CW - 12) / width(num(v), 100)) * 100));
-  return sheet(H, ctx.reduced, ({ list, put, R, head }) => {
-    const q = list.map(([c]) => /k(\d+)/.exec(c ?? '')?.[1]).filter((x) => x != null).at(-1), k = +(q ?? 0), sum = rows.map((r) => k * r[1] + (n - k) * r[2]), eq = sum[0] === sum[1], win = sum[0] > sum[1] ? 0 : 1;
-    put(T(X + (CW * n) / 2, 112, who, Math.min(36, (36 * CW * n) / width(who, 36)), INK)); put(T(W - TW / 2, Y - 24, 'total', 34, '#5b6a9c'));
-    const hz = Math.min(32, ...[hit, miss].map((t) => ((CW - 10) / width(t, 100)) * 100));
-    for (let i = 0; i < n; i++) { const on = i < k, x = X + CW * i; put(R('rectangle', [x + 3, Y - 74, CW - 6, 62], INK, { fill: on ? YEL : '#fff', fillStyle: 'solid', strokeWidth: 2 }), `h${i}${on}`); put(T(x + CW / 2, Y - 34, on ? hit : miss, hz, INK), `t${i}${on}`); }
-    rows.forEach(([name, a, b], r) => { const y = Y + r * CH, best = eq || r === win; if (best) put(S('rect', { x: W - TW + 4, y: y + 6, width: TW - 8, height: CH - 12, fill: eq ? YEL : PALE }));
-      put(R('line', [10, y, W, y], '#b9c6e6', { strokeWidth: 1.6 })); put(fit(X - 14, y + 64, name, 40, INK, 'end', 158));
-      for (let i = 0; i < n; i++) { const v = i < k ? a : b; put(T(X + CW * (i + 0.5), y + 68, num(v), z, v < 0 ? '#8792b3' : col), `c${r}${i}${i < k}`); }
-      put(T(W - TW / 2, y + 70, num(sum[r]), Math.min(56, (56 * (TW - 20)) / width(num(sum[r]), 56)), col), `s${r}${sum[r]}`, best ? 1 : 0.4); if (best && !eq) put(R('ellipse', [W - TW / 2, y + CH / 2, TW - 6, CH - 10], GREEN, { strokeWidth: 4.5 }), 'w' + r + k); });
-    put(R('line', [10, Y + 2 * CH, W, Y + 2 * CH], '#b9c6e6', { strokeWidth: 1.6 })); if (sub) put(T(W / 2, H - 14, sub, Math.min(31, (31 * 860) / width(sub, 31)), '#5b6a9c')); headline(put, head);
+// ---------- find p: the matrix with p and 1 − p next to the rows, arrows from p to the numbers and from the numbers to the equation ----------
+// p: rows of [a, b] (a is faded) or only b; v: the two labels, t: for each column the two terms of its sum, e: lines of the solution (the last one is the answer)
+// commands: p = write p and 1 − p · c0, c1 = build the sum of that column · = = make the two sums equal · eN = N lines of the solution
+export const findp = ({ A, B, r, c, p, v = ['p', '1 − p'], t, e, sub = '' }) => (ctx) => {
+  const X = 250, CW = 318, Y = 190, CH = 112, E = 506, cx = (j) => X + CW * (j + 0.5), cy = (i) => Y + CH * (i + 0.5), pair = Array.isArray(p[0][0]), nx = (j) => cx(j) + (pair ? 34 : 0), C = [GREEN, '#a33b94'], BG = ['#d9f3e4', '#f6dcf1'], z = 54;
+  return sheet(E + 74 + 52 * (e.length - 1) + 32, ctx.reduced, ({ list, put, R, head }) => {
+    const all = list.map(([q]) => q ?? '').join(' ').split(' ').filter(Boolean), now = (list.at(-1)[0] ?? '').split(' '), on = all.includes('p'), done = [0, 1].filter((j) => all.includes('c' + j)), cur = [0, 1].find((j) => now.includes('c' + j)), eqs = all.includes('='), ne = Math.max(0, ...all.map((q) => +(/^e(\d)$/.exec(q)?.[1] ?? 0)));
+    const arrow = (x0, y0, qx, qy, x1, y1, col, key) => { const a = Math.atan2(y1 - qy, x1 - qx), h = (d) => `${x1 - 19 * Math.cos(a + d)} ${y1 - 19 * Math.sin(a + d)}`; put(R('path', [`M${x0} ${y0} Q${qx} ${qy} ${x1} ${y1} M${h(0.5)} L${x1} ${y1} L${h(-0.5)}`], col, { strokeWidth: 4, roughness: 0.7, disableMultiStroke: true }), key); };
+    if (cur != null) put(S('rect', { x: X + CW * cur, y: Y, width: CW, height: CH * 2, fill: PALE }));
+    put(R('rectangle', [X, Y, CW * 2, CH * 2], INK, { strokeWidth: 3 })); put(R('line', [X, Y + CH, X + CW * 2, Y + CH])); put(R('line', [X + CW, Y, X + CW, Y + CH * 2]));
+    put(fit(X - 16, Y - 16, A, 40, RED, 'end', 225)); put(T(X + CW, Y - 62, B, 42, BLUE)); c.forEach((q, j) => put(fit(cx(j), Y - 16, q, 40, INK, 'middle', CW - 10)));
+    r.forEach((q, i) => { put(fit(X - 14, cy(i) + 13, q, 38, INK, 'end', on ? 124 : 220)); if (on) { put(R('rectangle', [10, cy(i) - 30, 96, 60], C[+(v[i][0] === '1')], { fill: BG[+(v[i][0] === '1')], fillStyle: 'solid', strokeWidth: 3 }), 'bb' + i); put(T(58, cy(i) + 14, v[i], 42, C[+(v[i][0] === '1')]), 'bt' + i); } });
+    for (const i of [0, 1]) for (const j of [0, 1]) { const q = p[i][j], b = pair ? q[1] : q, k = +(v[i][0] === '1'); if (pair) { put(T(cx(j) - 62, cy(i) + 17, num(q[0]), z, RED, 'middle'), null, on ? 0.22 : 1); put(T(cx(j) - 14, cy(i) + 17, ',', z, INK), null, on ? 0.2 : 0.7); }
+      if (j === cur) put(R('ellipse', [nx(j), cy(i), Math.max(84, width(num(b), z) + 42), 70], C[k], { strokeWidth: 3.6, fill: '#fff', fillStyle: 'solid' }), `o${i}${j}`); put(T(nx(j), cy(i) + 18, num(b), z, BLUE)); }
+    done.forEach((j) => { const [a, b] = t[j], f = 40, wa = width(a, f), wb = b ? width(b, f) + 12 : 0, x0 = cx(j) - (wa + wb) / 2, ks = b ? [+(v[0][0] === '1'), +(v[1][0] === '1')] : [null], half = ks.map((k, i) => (b ? (i ? x0 + wa + 12 + (wb - 12) / 2 : x0 + wa / 2) : cx(j) + (i ? 14 : -14)));
+      if (cur === j) [0, 1].forEach((i) => { const k = +(v[i][0] === '1'), w = Math.max(84, width(num(pair ? p[i][j][1] : p[i][j]), z) + 42) / 2; arrow(108, cy(i) - 18, (108 + nx(j)) / 2, cy(i) - 74, nx(j) - w * 0.6, cy(i) - 31, C[k], `a${i}${j}`);
+        const tx = b ? half[i] : cx(j) + (i ? 20 : -20); if (i) arrow(nx(j), cy(1) + 37, nx(j) + 8, E - 66, tx, E - 40, C[k], `d${i}${j}`); else arrow(nx(j) - w * 0.92, cy(0) + 16, cx(j) - CW * 0.52, cy(1) + 20, tx, E - 40, C[k], `d${i}${j}`); });
+      put(S('rect', { x: cx(j) - Math.max(130, wa + wb + 26) / 2, y: E - 36, width: Math.max(130, wa + wb + 26), height: 54, rx: 8, fill: '#eef3ff' }), 'eb' + j); put(T(x0, E + 4, a, f, b ? C[ks[0]] : INK, 'start'), 'ea' + j); if (b) put(T(x0 + wa + 12, E + 4, b, f, C[ks[1]], 'start'), 'ec' + j); });
+    if (eqs) put(T(X + CW, E + 6, '=', 58, RED), '=');
+    e.slice(0, ne).forEach((q, i) => { const y = E + 74 + 52 * i, last = i === e.length - 1, w = width(q, 44) + 40; if (last) put(R('rectangle', [X + CW - w / 2, y - 40, w, 56], '#c98a00', { fill: YEL, fillStyle: 'solid', strokeWidth: 3 }), 'lb'); put(T(X + CW, y, q, 44, INK), 'l' + i); });
+    if (sub && !done.length) put(T(X + CW, Y + CH * 2 + 44, sub, 31, '#5b6a9c')); headline(put, head);
   });
 };
 

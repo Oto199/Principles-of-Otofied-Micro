@@ -1,6 +1,6 @@
-// Theory from Lecture 13 (Game Theory and Strategic Play), with the lecture's games and numbers. Added classics with illustrative numbers: chicken, the ticket inspector, five famous games.
-import { BLUE, GOLD, INK, RED, T, bars, free, mat, seq, tree, tries } from './game.js?v=4';
-import { how, more, theory } from './deck.js?v=4';
+// Theory from Lecture 13 (Game Theory and Strategic Play), with the lecture's games and numbers. Added classics with illustrative numbers: chicken, the bus inspector, five famous games.
+import { BLUE, GOLD, INK, RED, T, bars, findp, free, mat, seq, tree } from './game.js?v=5';
+import { how, more, theory } from './deck.js?v=5';
 
 const PD = { A: 'You', B: 'Josie', r: ['Confess', 'Hold out'], c: ['Confess', 'Hold out'], p: [[[-5, -5], [0, -10]], [[-10, 0], [-2, -2]]], sub: 'years in prison, with a minus' };
 const ADS = { A: 'Hang Ten', B: 'La Jolla', r: ['Advertise', 'Don’t'], c: ['Advertise', 'Don’t'], p: [[[400, 400], [700, 300]], [[300, 700], [800, 800]]], sub: 'profit in $' };
@@ -8,6 +8,7 @@ const SURF = { A: 'You', B: 'Gina', r: ['Work', 'Surf'], c: ['Work', 'Surf'], p:
 const POL = { A: 'Firm 1', B: 'Firm 2', r: ['Pollute', 'Don’t'], c: ['Pollute', 'Don’t'], p: [[[50, 50], [90, 5]], [[5, 90], [70, 70]]], sub: 'weekly profit, in $1,000',
   alt: { tax: [[[[50, '50−T'], [50, '50−T']], [[90, '90−T'], 5]], [[5, [90, '90−T']], [70, 70]]], t50: [[[0, 0], [40, 5]], [[5, 40], [70, 70]]] } };
 const KICK = { A: 'Striker', B: 'Goalie', r: ['Left', 'Right'], c: ['Left', 'Right'], p: [[[-1, [1, '+1']], [[1, '+1'], -1]], [[[1, '+1'], -1], [-1, [1, '+1']]]], sub: '+1 for a goal or a save, −1 for the other player' };
+const BUS = { A: 'Inspector', B: 'You', r: ['Check', 'No check'], c: ['No ticket', 'Ticket'], p: [[-4, -1], [0, -1]], t: [['−4p', '+ 0(1 − p)'], ['−1']], e: ['p = 1/4'], sub: 'in GEL, illustrative numbers' };
 const CHICKEN = { A: 'You', B: 'Giorgi', r: ['Turn', 'Straight'], c: ['Turn', 'Straight'], p: [[[0, 0], [-1, 1]], [[1, -1], [-10, -10]]], sub: 'illustrative numbers' };
 const DATE = { A: 'Husband', B: 'Wife', r: ['Boxing', 'Opera'], c: ['Boxing', 'Opera'], p: [[[2, 1], [0, 0]], [[0, 0], [1, 2]]] }, STAG = { A: 'Hunter 1', B: 'Hunter 2', r: ['Stag', 'Hare'], c: ['Stag', 'Hare'], p: [[[10, 10], [0, 3]], [[3, 0], [3, 3]]] };
 // two cars on one road
@@ -72,22 +73,21 @@ export const THEORY = [
     ['Try T = 50', 'We need both conditions, so <b>T > 45</b>. With T = 50, clean is dominant.', '@t50 A B N', 'With T = 50: both are clean']],
   how('How big must the tax be?', ['Write the condition for each choice of the other player.', 'Take the stricter one.'], ['M2', 'H11', 'Q4'])),
 
-  theory('Zero-sum games', 'Be unpredictable', 'penalty kicks and mixed strategies', seq([0, mat(KICK)], [3, tries({ n: 4, col: BLUE, who: '4 kicks. How many go left?', hit: 'left', miss: 'right', rows: [['Dive left', 1, -1], ['Dive right', -1, 1]], sub: 'the goalie’s payoff for each kick' })]), [
+  theory('Zero-sum games', 'Be unpredictable', 'penalty kicks and mixed strategies', mat(KICK), [
     ['', 'What one player wins, the other one loses: a <b>zero-sum game</b>. The goalie wants the same side, the striker wants the other side.', '', ''],
     ['Best answers', 'Every cell has only <b>one</b> underline. Somebody always wants to change.', 'A B', 'No cell with two underlines'],
-    ['So what now?', '<b>If you are predictable, you lose.</b> So choose at random: a <b>mixed strategy</b>.', '', 'Mix: flip a coin'],
-    ['Mostly left?', 'You kick left <b>3 times of 4</b>. The goalie sees the pattern. :: 1 + 1 + 1 − 1 = 2 → dives left', 'k3', '3 of 4 left: the goalie wins'],
-    ['Half and half', 'You kick left <b>2 times of 4</b>. Now both sides are the same for the goalie. :: 0 = 0 → no pattern to use', 'k2', '2 of 4: nothing to use']],
-  how('Why do we mix?', ['A pattern helps the <b>other</b> player.', 'So mix until <b>both of their choices are equally good</b>.', 'That is why we count with <b>their</b> payoffs.'], ['M3', 'E4'])),
+    ['Always left?', 'The striker always kicks left. Then the goalie always dives left. :: the striker gets −1', 'f0,0', 'A pattern loses'],
+    ['So what now?', '<b>Choose at random:</b> a <b>mixed strategy</b>. Left with probability p, right with 1 − p. The next page shows how to find p.', '', 'Mix: p and 1 − p']],
+  how('Why do we mix?', ['A pattern helps the <b>other</b> player.', 'So mix until <b>both of their choices are equally good</b>.', 'That is why we use <b>their</b> payoffs.'], ['M3', 'E4'])),
 
-  theory('Probabilities without fear', 'How often should the inspector come?', 'find the probability by counting', tries({ n: 4, who: '4 bus rides. How often is there an inspector?', hit: 'check', miss: 'no check', rows: [['No ticket', -4, 0], ['Ticket', -1, -1]], sub: 'your payoff for each ride, in GEL (illustrative numbers)' }), [
-    ['', 'A ticket costs 1 GEL. The fine is 4 GEL. <b>Nobody ever checks.</b> What do you do? :: 0 > −4 → no ticket', 'k0', 'No checks: ride for free'],
-    ['Check every ride?', 'You pay the fine 4 times. :: −16 < −4 → buy a ticket', 'k4', '4 of 4: everybody buys'],
-    ['Check half?', 'Still a bad idea to ride for free. :: −8 < −4 → buy a ticket', 'k2', '2 of 4: still too many'],
-    ['Check 1 of 4?', '<b>Now both choices cost the same.</b> :: −4 = −4 → p = 1/4', 'k1', '1 of 4: exactly equal'],
-    ['And what is p?', '<b>p is only a short name for “1 of 4”.</b> The fine comes with probability p, the ticket always costs 1. :: 4 × p = 1 → p = 1/4', 'k1', '4 × p = 1'],
-    ['Why equal?', 'Fewer checks: everybody rides for free. More checks: everybody buys, and the inspector works for nothing. <b>Only at 1/4 nobody has a better choice.</b>', 'k1', 'Equal = nobody wants to change']],
-  how('Any probability question', ['Imagine 3, 4 or 10 rounds.', 'Add up the payoffs of <b>both</b> choices.', 'Equal? That is your p.', 'Multiple choice? Just try the options.'], ['R4, task 3', 'H2', 'H7', 'H8'])),
+  theory('Mixed strategies', 'How to find p', 'p, 1 − p and one equation', findp(BUS), [
+    ['', 'A ticket costs 1 GEL. Without a ticket the fine is 4 GEL. <b>How often should the inspector check?</b>', '', 'These are your payoffs'],
+    ['1. Write p', 'The inspector chooses, so <b>p</b> and <b>1 − p</b> go next to the inspector’s rows.', 'p', 'Check: p. No check: 1 − p'],
+    ['2. First column', '<b>Go down the column.</b> Each number × the p of its row, then add. :: −4 × p + 0 × (1 − p) = −4p', 'c0', 'No ticket'],
+    ['3. Second column', 'The same way. You always pay 1. :: −1 × p − 1 × (1 − p) = −1', 'c1', 'Ticket'],
+    ['4. Make them equal', '<b>First column = second column.</b> This is your equation. :: −4p = −1', '=', 'No ticket = Ticket'],
+    ['5. Solve', 'The inspector checks 1 ride of 4. With more or fewer checks, you would know what to do. :: p = 1 ÷ 4', 'e1', 'p = 1/4']],
+  how('Any p question', ['Who mixes? Write p and 1 − p next to <b>their</b> choices.', 'Take the <b>other</b> player’s numbers.', 'Number × its p, then add. Twice.', 'Make the two sums equal. Solve.'], ['R4, task 3', 'H2', 'H7', 'H8'])),
 
   theory('Real people', 'Guess 2/3 of the average', 'do people play the equilibrium?', bars({ max: 100, sub: 'highest sensible guess after 0, 1, 2, … steps of thinking', list: [['0', 100, BLUE], ['1', 67, BLUE], ['2', 45, BLUE], ['3', 30, BLUE], ['4', 20, BLUE], ['…', 0, GOLD], ['people', 23, RED, '≈ 23']] }), [
     ['', 'Everyone picks a number from 0 to 100. The winner is closest to <b>2/3 of the average</b>. What do you pick?', 'b1', 'What would you pick?'],
