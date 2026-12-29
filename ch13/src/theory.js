@@ -1,6 +1,6 @@
 // Twelve theory slides from Lecture 13 (Game Theory and Strategic Play). The games and the numbers are the lecture's.
-import { BLUE, GOLD, GREEN, RED, bars, cross, mat, seq, tree } from './game.js?v=1';
-import { how, more, theory } from './deck.js?v=1';
+import { BLUE, GOLD, GREEN, RED, bars, cross, mat, seq, tree } from './game.js?v=2';
+import { how, more, theory } from './deck.js?v=2';
 
 const PD = { A: 'You', B: 'Josie', r: ['Confess', 'Hold out'], c: ['Confess', 'Hold out'], p: [[[-5, -5], [0, -10]], [[-10, 0], [-2, -2]]], sub: 'years in prison, with a minus' };
 const ADS = { A: 'Hang Ten', B: 'La Jolla', r: ['Advertise', 'Don’t'], c: ['Advertise', 'Don’t'], p: [[[400, 400], [700, 300]], [[300, 700], [800, 800]]], sub: 'profit in $' };

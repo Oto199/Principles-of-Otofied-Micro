@@ -1,6 +1,6 @@
 // End-of-semester reminder, shown on both home pages and after feedback is sent.
 // URL is the evaluation form on Moodle. The reminder disappears by itself after UNTIL.
-const URL = 'https://moodle.iset.ge/mod/feedback/view.php?id=17253', UNTIL = '2027-02-01';
+export const URL = 'https://moodle.iset.ge/mod/feedback/view.php?id=17253', UNTIL = '2027-02-01';
 export const evaluation = Date.now() < new Date(UNTIL) ? `<b>End of semester:</b> if you can, please fill in <a href="${URL}" target="_blank" rel="noopener">the evaluation for Otar Kantidze</a>. Thank you!` : '';
 export function remind() {
   const KEY = 'evaluation:2:' + UNTIL; let seen = false; try { seen = !!localStorage.getItem(KEY); } catch {}

@@ -1,7 +1,8 @@
 // The cover, AISET and the goodbye. The New Year tree is a game tree.
-import { BLUE, GREEN, INK, RED, S, T, W, YEL, free } from './game.js?v=1';
-import { deck } from './deck.js?v=1';
-import { qr } from './quiz.js?v=1';
+import { BLUE, GREEN, INK, RED, S, T, W, YEL, free } from './game.js?v=2';
+import { deck } from './deck.js?v=2';
+import { qr } from './quiz.js?v=2';
+import { URL as EVAL, evaluation } from '../../feedback/evaluation.js?v=3';
 const ctx = { reduced: matchMedia('(prefers-reduced-motion: reduce)').matches }, PNK = '#ff9db0';
 
 export const COVER = { sec: 0, kicker: 'The last office hour', title: 'Game theory', create() {
@@ -10,6 +11,12 @@ export const COVER = { sec: 0, kicker: 'The last office hour', title: 'Game theo
     put(T(450, 160, 'I think that you think', 50, INK)); put(T(450, 214, 'that I think…', 50, INK)); })(ctx);
   return { art: z.el, enter: () => z.show([['', '']], true), html: () => '<p class="lead">Chapter 13 of Principles of Micro, on one notepad.</p><div class="how"><ol><li>The theory, in 12 small pages</li><li>Recitation questions</li><li>The whole problem set, step by step</li><li>A short quiz</li></ol></div><p class="note">Space = next step. Arrows = turn the page. By Otar Kantidze.</p>' };
 } };
+
+// the end-of-semester evaluation (the link and its last day are in feedback/evaluation.js; after that day the page is gone)
+const rate = { sec: 4, kicker: 'Before you go', title: 'The course evaluation', create() {
+  const z = free(720, ({ put, R, man }) => { put(R('rectangle', [240, 90, 420, 420], INK, { strokeWidth: 4 })); put(qr(EVAL, 252, 102, 396)); put(T(W / 2, 560, 'opens Moodle, sign in with your ISET account', 34, INK)); man('a', 125, 510, '', RED, { s: 1.5 }); man('b', 775, 510, '', BLUE, { s: 1.5 });
+    [0, 1, 2, 3, 4].forEach((i) => { let s = ''; for (let j = 0; j < 10; j++) { const a = -Math.PI / 2 + (j * Math.PI) / 5, r = j % 2 ? 13 : 31; s += `${j ? 'L' : 'M'}${330 + i * 60 + Math.cos(a) * r} ${630 + Math.sin(a) * r}`; } put(R('path', [s + 'Z'], '#c98a00', { fill: '#fff', fillStyle: 'solid' })); }); })(ctx);
+  return { art: z.el, enter: () => z.show([['', 'Scan it now']], true), html: () => `<p class="lead">Please fill in the evaluation for <b>Otar Kantidze</b>.</p><p>What helped you? What should be different next year? Good or bad, write what you really think.</p><div class="how"><b>Yes, it is also a game</b><ol><li>Everybody thinks: “the others will do it.”</li><li>Then nobody does. A free-rider problem.</li><li>Be the one who contributes.</li></ol></div><p><a class="btn" href="${EVAL}" target="_blank" rel="noopener">Open the evaluation</a></p>` }; } };
 
 const aiset = { sec: 4, kicker: 'One more thing', title: 'AISET', create() { const el = document.createElement('div'); el.className = 'photo'; el.innerHTML = '<a href="https://aiset.tech" target="_blank" rel="noopener"><img src="img/aiset.webp" alt="AISET: the ISET building with free and busy rooms" width="1600" height="1010"></a><svg viewBox="0 0 200 200" aria-label="QR code of aiset.tech"></svg>'; el.querySelector('svg').append(qr('https://aiset.tech', 0, 0, 200));
   return { art: el, html: () => '<p class="lead">A small project of mine, if you are interested.</p><p>Which room is free right now? This site draws the ISET building and shows you. Your class schedule, room booking and student chats are there too.</p><p><a class="btn" href="https://aiset.tech" target="_blank" rel="noopener">aiset.tech</a></p><p class="note">Unofficial, made by an ISETer.</p>' }; } };
@@ -22,4 +29,4 @@ const bye = { sec: 4, kicker: 'Goodbye', title: 'Thank you!', create() { let k =
     if (n > 2) { let s = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 17 : 44; s += `${i ? 'L' : 'M'}${450 + Math.cos(a) * r} ${116 + Math.sin(a) * r}`; } put(R('path', [s + 'Z'], '#c98a00', { fill: YEL, fillStyle: 'solid', strokeWidth: 3 }), 'star'); [[90, 180], [170, 330], [800, 170], [740, 320], [70, 400], [835, 410], [250, 130], [640, 140]].forEach(([x, y], i) => put(R('path', [`M${x - 13} ${y} L${x + 13} ${y} M${x - 7} ${y - 11} L${x + 7} ${y + 11} M${x + 7} ${y - 11} L${x - 7} ${y + 11}`], '#6f8fe0'), 'sn' + i)); }
     put(R('line', [40, 616, 860, 616], INK, { strokeWidth: 3 })); [[40, RED], [106, BLUE], [794, BLUE], [860, RED]].forEach(([x, c], i) => n > 1 && man('m' + i, x, 614, '', c, { s: 0.95 })); if (n > 2) put(T(W / 2, 700, 'Happy New Year 2027!', 72, RED, 'middle', { class: 'gochi' }), 'hny'); })(ctx), show = (q) => z.show([['', ''], ['', ''], ['', '']].slice(0, k + 1), q);
   return { art: z.el, enter() { k = 0; show(true); }, html: () => `<div class="say">${say[k]}</div><p class="note">Questions later? <a href="../feedback/">Write to me</a> any time.</p>`, foot: () => ({ n: 3, k, label: ['But…', 'One last tree'][k], jump: (i) => { const q = i !== k + 1; k = i; document.querySelector('.say').innerHTML = say[k]; show(q); deck.paint(); } }) }; } };
-export const END = [aiset, bye];
+export const END = [...(evaluation ? [rate] : []), aiset, bye];

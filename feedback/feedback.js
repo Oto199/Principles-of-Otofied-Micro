@@ -1,6 +1,6 @@
 // Questions, bug reports, chapter requests and ideas. The name is optional. Each message is one Umami event: `feedback · bug` with the text in its data.
 // ?about=ch10 (or micro1) opens the page with a chapter request already chosen; ?kind=bug picks another kind.
-import { evaluation } from './evaluation.js?v=2';
+import { evaluation } from './evaluation.js?v=3';
 const KINDS = { question: ['Ask a question', 'What is your question?', 'For example: why is MR below demand?'], bug: ['Something is broken', 'What went wrong, and on which slide?', 'For example: Chapter 12, slide 5, the graph is black on my phone'], request: ['Request a chapter', 'What should it cover? <small>(optional)</small>', 'For example: more problems like Problem 27'], idea: ['Other feedback', 'What would you like to say?', 'What helped you, and what should change?'] };
 const CH = { ch10: 'Principles Ch. 10', micro1: 'A Micro 1 chapter', other: 'Something else' };
 const app = document.getElementById('app'), $ = (s) => app.querySelector(s), q = new URLSearchParams(location.search);

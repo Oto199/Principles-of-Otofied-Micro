@@ -404,7 +404,7 @@ addEventListener('pageshow', (e) => {
 
 if (matchMedia('(pointer: coarse)').matches) document.querySelector('.sub').textContent = 'Every planet is a chapter. Tap one to fly in.';
 
-import('../feedback/evaluation.js?v=2').then((m) => m.remind());
+import('../feedback/evaluation.js?v=3').then((m) => m.remind());
 
 // ---------- layout + loop ----------
 function resize() {
